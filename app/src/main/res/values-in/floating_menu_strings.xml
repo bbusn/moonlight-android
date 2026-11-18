@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Aktifkan menu mengambang</string>
+    <string name="floating_menu_summary">Tampilkan menu yang dapat dipindahkan saat streaming.</string>
+    <string name="floating_menu_title">Menu</string>
+    <string name="floating_menu_open">Buka menu</string>
+    <string name="floating_menu_close">Tutup menu</string>
+    <string name="floating_menu_back">Kembali</string>
+    <string name="floating_menu_task_manager">Pengelola Tugas</string>
+    <string name="floating_menu_cursor">Kursor</string>
+    <string name="floating_menu_touch">Sentuh</string>
+    <string name="floating_touch_multi">Multisentuh</string>
+    <string name="floating_touch_direct">Sentuhan langsung</string>
+    <string name="floating_touch_trackpad">Panel sentuh (gim)</string>
+    <string name="floating_touch_natural">Panel sentuh (alami)</string>
+    <string name="floating_touch_disabled">Nonaktif</string>
+    <string name="floating_touch_swapped">Sentuhan langsung (tombol ditukar)</string>
+    <string name="floating_touch_fallback">Host ini tidak mendukung multisentuh. Menggunakan sentuhan langsung.</string>
+    <string name="floating_menu_cursor_unavailable">Kontrol kursor memerlukan Sunshine atau Apollo.</string>
+    <string name="floating_menu_disconnect">Putuskan koneksi</string>
+    <string name="floating_menu_close_session">Tutup sesi</string>
+</resources>

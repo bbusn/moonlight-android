@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight kunne ikke starte strømming fra PC-en. Kontroller at PC-en er tilgjengelig og at Sunshine eller Apollo kjører.</string>
+    <string name="stream_error_lost">Forbindelsen til PC-en ble avbrutt. Kontroller nettverket og at Sunshine eller Apollo fortsatt kjører.</string>
+    <string name="stream_error_timeout">PC-en svarte ikke i tide. Kontroller nettverket og prøv igjen.</string>
+    <string name="stream_error_refused">PC-en avviste forbindelsen. Kontroller at Sunshine eller Apollo kjører.</string>
+    <string name="stream_error_reset">Forbindelsen ble lukket av PC-en eller nettverket. Start økten på nytt.</string>
+    <string name="stream_error_unreachable">PC-en kan ikke nås fra dette nettverket. Kontroller adressen og nettverksforbindelsen din.</string>
+    <string name="stream_error_audio">Moonlight kunne ikke starte lydavspilling på denne enheten. Kontroller lydutgangen og prøv igjen.</string>
+</resources>

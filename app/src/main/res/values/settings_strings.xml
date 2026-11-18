@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="category_interface">Interface</string>
+    <string name="category_video">Video</string>
+    <string name="category_audio">Audio</string>
+    <string name="category_gamepad">Controller</string>
+    <string name="category_mouse">Mouse</string>
+    <string name="category_touch">Touch</string>
+    <string name="language_default">System language</string>
+    <string name="title_hide_cursor">Hide cursor</string>
+    <string name="summary_hide_cursor">Hide the PC cursor in the video with Sunshine or Apollo, and restore it when leaving. If the host restarts or another client changes it, press Ctrl+Alt+Shift+N to correct its state.</string>
+    <string name="title_vsync">V-Sync</string>
+    <string name="summary_vsync">On: steadier pacing, with more latency. Off: removes Moonlight’s synchronization wait; Android still applies its own timing.</string>
+    <string name="vsync_auto">Automatic (use frame pacing)</string>
+    <string name="vsync_on">On</string>
+    <string name="vsync_off">Off</string>
+    <string name="title_async_lfr">Async LFR (latest frame rendering)</string>
+    <string name="summary_async_lfr">Use asynchronous decoder callbacks and keep the newest ready frame. May reduce latency by dropping older frames. Experimental; disable if the video becomes unstable.</string>
+    <string name="summary_async_unavailable">Asynchronous decoding requires Android 6.0 or later.</string>
+    <string name="title_ultra_low_latency">Ultra low latency</string>
+    <string name="summary_ultra_low_latency">Request additional low latency decoder options, including MediaTek’s ultra low latency mode. Depends on the hardware; may increase power use. Standard options are retried if configuration fails.</string>
+    <string name="summary_pacing_override">Controlled by V-Sync or Async LFR. Select automatic V-Sync and disable Async LFR to use this setting.</string>
+    <string name="summary_hdr_firmware">Update your NVIDIA SHIELD Android TV firmware to enable HDR.</string>
+    <string name="performance_title">Balance</string>
+    <string name="performance_faster">Better performance</string>
+    <string name="performance_quality">Better quality</string>
+    <string name="performance_gauge_description">Performance to quality balance: %1$d / 100 toward quality</string>
+    <string name="effect_quality_increased">Quality increases when this setting increases.</string>
+    <string name="effect_quality_enabled">Quality increases when enabled.</string>
+    <string name="effect_quality_selected">Selected mode: prioritize smoothness.</string>
+    <string name="effect_performance_selected">Selected mode: prioritize responsiveness.</string>
+    <string name="effect_codec_performance">Newer codecs may reduce network load.</string>
+    <string name="effect_performance_down_enabled">Performance decreases when enabled, through increased latency.</string>
+    <string name="effect_performance_up_enabled">Performance may improve when enabled, through reduced latency.</string>
+    <string name="perf_overlay_lite">%1$.1f Mbps | Ping %2$s ms | Decode %3$s ms | Dropped %4$.1f%% | %5$.1f FPS</string>
+    <string name="stats_unavailable">—</string>
+</resources>

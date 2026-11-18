@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">PC에서 스트리밍을 시작하지 못했습니다. PC에 연결할 수 있는지, Sunshine 또는 Apollo가 실행 중인지 확인하세요.</string>
+    <string name="stream_error_lost">PC와의 연결이 끊겼습니다. 네트워크를 확인하고 Sunshine 또는 Apollo가 계속 실행 중인지 확인하세요.</string>
+    <string name="stream_error_timeout">PC가 제시간에 응답하지 않았습니다. 네트워크를 확인하고 다시 시도하세요.</string>
+    <string name="stream_error_refused">PC가 연결을 거부했습니다. Sunshine 또는 Apollo가 실행 중인지 확인하세요.</string>
+    <string name="stream_error_reset">PC 또는 네트워크에서 연결을 종료했습니다. 세션을 다시 시작하세요.</string>
+    <string name="stream_error_unreachable">이 네트워크에서 PC에 연결할 수 없습니다. PC 주소와 네트워크 연결을 확인하세요.</string>
+    <string name="stream_error_audio">이 기기에서 오디오 재생을 시작하지 못했습니다. 오디오 출력을 확인하고 다시 시도하세요.</string>
+</resources>

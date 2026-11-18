@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight не успя да стартира поточното предаване от компютъра. Проверете дали компютърът е достъпен и Sunshine или Apollo работи.</string>
+    <string name="stream_error_lost">Връзката с компютъра беше прекъсната. Проверете мрежата и дали Sunshine или Apollo все още работи.</string>
+    <string name="stream_error_timeout">Компютърът не отговори навреме. Проверете мрежата и опитайте отново.</string>
+    <string name="stream_error_refused">Компютърът отказа връзката. Уверете се, че Sunshine или Apollo работи.</string>
+    <string name="stream_error_reset">Връзката беше затворена от компютъра или мрежата. Стартирайте сесията отново.</string>
+    <string name="stream_error_unreachable">Компютърът не е достъпен от тази мрежа. Проверете адреса му и мрежовата връзка.</string>
+    <string name="stream_error_audio">Moonlight не успя да стартира звука на това устройство. Проверете аудиоизхода и опитайте отново.</string>
+</resources>

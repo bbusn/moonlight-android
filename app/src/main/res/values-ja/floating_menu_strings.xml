@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">フローティングメニューを有効にする</string>
+    <string name="floating_menu_summary">ストリーミング中に移動可能なメニューを表示します。</string>
+    <string name="floating_menu_title">メニュー</string>
+    <string name="floating_menu_open">メニューを開く</string>
+    <string name="floating_menu_close">メニューを閉じる</string>
+    <string name="floating_menu_back">戻る</string>
+    <string name="floating_menu_task_manager">タスクマネージャー</string>
+    <string name="floating_menu_cursor">カーソル</string>
+    <string name="floating_menu_touch">タッチ</string>
+    <string name="floating_touch_multi">マルチタッチ</string>
+    <string name="floating_touch_direct">直接タッチ</string>
+    <string name="floating_touch_trackpad">タッチパッド（ゲーム）</string>
+    <string name="floating_touch_natural">タッチパッド（ナチュラル）</string>
+    <string name="floating_touch_disabled">無効</string>
+    <string name="floating_touch_swapped">直接タッチ（ボタン入れ替え）</string>
+    <string name="floating_touch_fallback">このホストはマルチタッチに対応していません。直接タッチを使用します。</string>
+    <string name="floating_menu_cursor_unavailable">カーソルの制御には Sunshine または Apollo が必要です。</string>
+    <string name="floating_menu_disconnect">切断</string>
+    <string name="floating_menu_close_session">セッションを終了</string>
+</resources>

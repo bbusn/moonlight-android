@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight nu a putut porni transmisia de pe PC. Verifică dacă PC-ul este accesibil și dacă Sunshine sau Apollo rulează.</string>
+    <string name="stream_error_lost">Conexiunea cu PC-ul a fost întreruptă. Verifică rețeaua și asigură-te că Sunshine sau Apollo rulează în continuare.</string>
+    <string name="stream_error_timeout">PC-ul nu a răspuns la timp. Verifică rețeaua și încearcă din nou.</string>
+    <string name="stream_error_refused">PC-ul a refuzat conexiunea. Asigură-te că Sunshine sau Apollo rulează.</string>
+    <string name="stream_error_reset">Conexiunea a fost închisă de PC sau de rețea. Pornește din nou sesiunea.</string>
+    <string name="stream_error_unreachable">PC-ul nu poate fi accesat din această rețea. Verifică adresa lui și conexiunea ta la rețea.</string>
+    <string name="stream_error_audio">Moonlight nu a putut porni redarea audio pe acest dispozitiv. Verifică ieșirea audio și încearcă din nou.</string>
+</resources>

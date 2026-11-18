@@ -492,7 +492,24 @@ public class MediaCodecHelper {
                 !isAdreno620;
     }
 
-    public static boolean setDecoderLowLatencyOptions(MediaFormat videoFormat, MediaCodecInfo decoderInfo, int tryNumber) {
+    public static boolean setDecoderLowLatencyOptions(MediaFormat videoFormat, MediaCodecInfo decoderInfo,
+                                                       boolean ultraLowLatency, int tryNumber) {
+        // Keep the original automatic tuning when the optional aggressive attempt is
+        // disabled or rejected. Each retry gets a fresh MediaFormat.
+        if (ultraLowLatency && tryNumber == 0) {
+            setDecoderLowLatencyOptions(videoFormat, decoderInfo, false, 0);
+            videoFormat.setInteger("low-latency", 1);
+            String name = decoderInfo.getName().toLowerCase(java.util.Locale.ROOT);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                    (name.startsWith("omx.mtk.") || name.startsWith("c2.mtk."))) {
+                videoFormat.setInteger("vendor.mtk.vdec.low-latency.mode", 1);
+                videoFormat.setInteger("vendor.mtk.vdec.ultra-low-latency", 1);
+            }
+            return true;
+        }
+        if (ultraLowLatency) {
+            tryNumber--;
+        }
         // Options here should be tried in the order of most to least risky. The decoder will use
         // the first MediaFormat that doesn't fail in configure().
 

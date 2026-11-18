@@ -120,10 +120,24 @@ public class ServerHelper {
                               final NvApp app,
                               final ComputerManagerService.ComputerManagerBinder managerBinder,
                               final Runnable onComplete) {
+        final com.limelight.nvstream.HostSessionLifecycle.Ticket close =
+                com.limelight.nvstream.HostSessionLifecycle.beginClose(
+                        com.limelight.nvstream.HostSessionLifecycle.hostKey(computer.uuid,
+                                computer.activeAddress != null ? computer.activeAddress.address : computer.name));
         Toast.makeText(parent, parent.getResources().getString(R.string.applist_quit_app) + " " + app.getAppName() + "...", Toast.LENGTH_SHORT).show();
         new Thread(new Runnable() {
             @Override
             public void run() {
+                if (!close.isOwner()) {
+                    try {
+                        close.await();
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    } finally {
+                        if (onComplete != null) onComplete.run();
+                    }
+                    return;
+                }
                 NvHTTP httpConn;
                 String message;
                 try {
@@ -151,6 +165,7 @@ public class ServerHelper {
                     message = e.getMessage();
                     e.printStackTrace();
                 } finally {
+                    close.complete();
                     if (onComplete != null) {
                         onComplete.run();
                     }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">چالاککردنی مێنیوی هەڵواسراو</string>
+    <string name="floating_menu_summary">پیشاندانی مێنیویەکی جووڵاو لە کاتی ستریمدا.</string>
+    <string name="floating_menu_title">مینیو</string>
+    <string name="floating_menu_open">کردنەوەی مینیو</string>
+    <string name="floating_menu_close">داخستنی مێنیو</string>
+    <string name="floating_menu_back">گەڕانەوە</string>
+    <string name="floating_menu_task_manager">بەڕێوەبەری ئەرکەکان</string>
+    <string name="floating_menu_cursor">نیشاندەر</string>
+    <string name="floating_menu_touch">دەستلێدان</string>
+    <string name="floating_touch_multi">فرە دەستلێدان</string>
+    <string name="floating_touch_direct">دەستلێدانی ڕاستەوخۆ</string>
+    <string name="floating_touch_trackpad">تەختەی دەستلێدان (یاری)</string>
+    <string name="floating_touch_natural">تەختەی دەستلێدان (سروشتی)</string>
+    <string name="floating_touch_disabled">ناچالاک</string>
+    <string name="floating_touch_swapped">دەستلێدانی ڕاستەوخۆ (دوگمە گۆڕاوەکان)</string>
+    <string name="floating_touch_fallback">ئەم میواندارە پشتگیری فرە دەستلێدان ناکات. دەستلێدانی ڕاستەوخۆ بەکاردێت.</string>
+    <string name="floating_menu_cursor_unavailable">کۆنترۆڵی نیشاندەر پێویستی بە Sunshine یان Apollo هەیە.</string>
+    <string name="floating_menu_disconnect">پچڕاندنی پەیوەندی</string>
+    <string name="floating_menu_close_session">داخستنی دانیشتن</string>
+</resources>

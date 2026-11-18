@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Paramètres</string>
+    <string name="category_interface">Interface</string>
+    <string name="category_video">Vidéo</string>
+    <string name="category_audio">Audio</string>
+    <string name="category_gamepad">Manette</string>
+    <string name="category_mouse">Souris</string>
+    <string name="category_touch">Tactile</string>
+    <string name="language_default">Langue du système</string>
+    <string name="title_hide_cursor">Masquer le curseur</string>
+    <string name="summary_hide_cursor">Masque le curseur du PC dans la vidéo avec Sunshine ou Apollo et le rétablit à la fermeture du flux. Si le serveur redémarre ou si un autre client le modifie, utilisez Ctrl+Alt+Maj+N pour corriger son état.</string>
+    <string name="title_vsync">Synchronisation verticale (V-Sync)</string>
+    <string name="summary_vsync">Activée : cadence plus régulière, avec davantage de latence. Désactivée : supprime l’attente côté Moonlight ; Android conserve sa propre synchronisation.</string>
+    <string name="vsync_auto">Automatique (selon la cadence vidéo)</string>
+    <string name="vsync_on">Activée</string>
+    <string name="vsync_off">Désactivée</string>
+    <string name="title_async_lfr">Async LFR (afficher l’image la plus récente)</string>
+    <string name="summary_async_lfr">Utilise les notifications asynchrones du décodeur et conserve la dernière image prête. Peut réduire la latence en abandonnant les images plus anciennes. Expérimental : à désactiver si la vidéo devient instable.</string>
+    <string name="summary_async_unavailable">Le décodage asynchrone nécessite Android 6.0 ou une version ultérieure.</string>
+    <string name="title_ultra_low_latency">Ultra faible latence</string>
+    <string name="summary_ultra_low_latency">Demande des optimisations supplémentaires au décodeur, dont le mode ultra faible latence de MediaTek. Dépend du matériel et peut consommer davantage. Les options standard sont réessayées si la configuration échoue.</string>
+    <string name="summary_pacing_override">Réglage piloté par V-Sync ou Async LFR. Choisissez V-Sync automatique et désactivez Async LFR pour utiliser ce réglage.</string>
+    <string name="summary_hdr_firmware">Mettez à jour le micrologiciel de votre NVIDIA SHIELD Android TV pour activer le HDR.</string>
+    <string name="performance_title">Équilibre</string>
+    <string name="performance_faster">Meilleures performances</string>
+    <string name="performance_quality">Meilleure qualité</string>
+    <string name="performance_gauge_description">Équilibre performances et qualité : %1$d sur 100 vers la qualité</string>
+    <string name="effect_quality_increased">Qualité en hausse lorsque ce réglage augmente.</string>
+    <string name="effect_quality_enabled">Qualité en hausse à l’activation.</string>
+    <string name="effect_quality_selected">Mode choisi : priorité à la fluidité.</string>
+    <string name="effect_performance_selected">Mode choisi : priorité à la réactivité.</string>
+    <string name="effect_codec_performance">Les codecs récents peuvent réduire la charge réseau.</string>
+    <string name="effect_performance_down_enabled">Performances en baisse à l’activation, par une latence accrue.</string>
+    <string name="effect_performance_up_enabled">Performances potentiellement en hausse à l’activation, par une latence réduite.</string>
+    <string name="perf_overlay_lite">%1$.1f Mbps | Ping %2$s ms | Déc. %3$s ms | Perdues %4$.1f%% | %5$.1f FPS</string>
+    <string name="stats_unavailable">—</string>
+    <string name="title_show_guide_button">Afficher le bouton Guide</string>
+    <string name="summary_show_guide_button">Affiche le bouton Guide de la manette virtuelle à l’écran</string>
+</resources>

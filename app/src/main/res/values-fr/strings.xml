@@ -124,12 +124,12 @@
     <string name="summary_resolution_list">Augmentez pour une meilleure clarté de l\'image. Réduisez pour de meilleures performances sur les appareils bas de gamme et les réseaux lents.</string>
     <string name="title_fps_list">Fréquence d\'images vidéo</string>
     <string name="summary_fps_list">Augmentez pour un flux vidéo plus fluide. Diminuez pour de meilleures performances sur les appareils bas de gamme.</string>
-    <string name="title_seekbar_bitrate">Bitrate vidéo</string>
+    <string name="title_seekbar_bitrate">Débit vidéo</string>
     <string name="summary_seekbar_bitrate">Augmentez pour une meilleure qualité d’image. Diminuez pour améliorer les performances sur les connexions plus lentes.</string>
     <string name="title_checkbox_stretch_video">Étirer la vidéo en plein écran</string>
     <string name="title_checkbox_disable_warnings">Désactiver les messages d\'avertissement</string>
-    <string name="title_checkbox_enable_pip">Activer le mode observateur</string>
-    <string name="summary_checkbox_enable_pip">Permet de visualiser le stream (sans le contrôler) tout en utilisant une autre appli</string>
+    <string name="title_checkbox_enable_pip">Activer le mode image dans l’image</string>
+    <string name="summary_checkbox_enable_pip">Réduit le flux vidéo dans une fenêtre flottante lorsque vous utilisez une autre application</string>
     <string name="category_audio_settings">Paramètres audio</string>
     <string name="title_audio_config_list">Configuration son surround</string>
     <string name="summary_audio_config_list">Activer le son surround 5.1 ou 7.1 pour les systèmes home cinéma</string>
@@ -153,8 +153,8 @@
     <string name="title_checkbox_flip_face_buttons">Inverser les boutons en façade</string>
     <string name="summary_checkbox_flip_face_buttons">Commute les boutons de face A/B et X/Y pour les manettes et les commandes à l\'écran</string>
     <string name="category_on_screen_controls_settings">Paramètres des commandes à l\'écran</string>
-    <string name="title_checkbox_show_onscreen_controls">Afficher les commandes à l\'écran</string>
-    <string name="summary_checkbox_show_onscreen_controls">Affiche une manette virtuelle sur l\'écran tacile</string>
+    <string name="title_checkbox_show_onscreen_controls">Afficher la manette virtuelle</string>
+    <string name="summary_checkbox_show_onscreen_controls">Affiche une manette virtuelle sur l’écran tactile</string>
     <string name="title_checkbox_vibrate_osc">Activer les vibrations</string>
     <string name="summary_checkbox_vibrate_osc">Fait vibrer votre appareil pour émuler les vibrations des commandes à l\'écran</string>
     <string name="title_only_l3r3">Montrer seulement L3 et R3</string>
@@ -188,8 +188,8 @@
     <string name="summary_video_format">Les nouveaux codecs peuvent réduire la bande passante vidéo requise si votre appareil les prend en charge. Les codecs séléctionnés peuvent être ignorés si ils ne sont pas prises en charge par le logiciel hôte ou le GPU.</string>
     <string name="title_enable_hdr">Activer le HDR (expérimental)</string>
     <string name="summary_enable_hdr">Streamer en HDR lorsque le jeu et le GPU du PC le prennent en charge. Le HDR nécessite un GPU pouvant encoder en HEVC Main 10.</string>
-    <string name="title_enable_perf_overlay">Afficher les statistiques de performance lors du stream</string>
-    <string name="summary_enable_perf_overlay">Affiche des informations sur les performances en temps réel du stream</string>
+    <string name="title_enable_perf_overlay">Afficher les statistiques</string>
+    <string name="summary_enable_perf_overlay">Affiche en haut du flux : débit vidéo reçu en Mbps, ping, décodage en ms, images perdues et FPS.</string>
     <string name="title_enable_post_stream_toast">Afficher la latence moyenne après un stream</string>
     <string name="summary_enable_post_stream_toast">Affiche un message d’information sur la latence après la fin du stream</string>
     <string name="no_video_received_error">Aucune vidéo reçue de l\'hôte.</string>
@@ -227,8 +227,8 @@
     <string name="audioconf_71surround">Son surround 7.1</string>
     <string name="videoformat_auto">Automatique (recommandé)</string>
     <string name="videoformat_hevcalways">Préférer le HEVC</string>
-    <string name="title_frame_pacing">Frame-pacing vidéo</string>
-    <string name="summary_frame_pacing">Spécifiez comment équilibrer latence et fluidité de la vidéo</string>
+    <string name="title_frame_pacing">Cadence des images vidéo</string>
+    <string name="summary_frame_pacing">Choisir l’équilibre entre la latence et la fluidité de la vidéo</string>
     <string name="pacing_latency">Préférer une latence plus faible</string>
     <string name="pacing_balanced">Équilibré</string>
     <string name="resolution_720p">720p</string>
@@ -269,7 +269,7 @@
     <string name="title_checkbox_gamepad_motion_sensors">Autoriser l\'utilisation des capteurs de mouvement de la manette</string>
     <string name="videoformat_av1always">Préférer l\'AV1 (expérimental)</string>
     <string name="videoformat_h264always">Préférer le H.264</string>
-    <string name="title_checkbox_gamepad_touchpad_as_mouse">Toujours controller la souris avec le pavé tactile</string>
+    <string name="title_checkbox_gamepad_touchpad_as_mouse">Toujours contrôler la souris avec le pavé tactile</string>
     <string name="summary_checkbox_gamepad_touchpad_as_mouse">Force le pavé tactile de la manette à contrôler la souris de l\'hôte, même quand une manette avec pavé tactile est émulée.</string>
     <string name="summary_checkbox_gamepad_motion_sensors">Permet aux hôtes compatibles de demander les données du capteur de mouvement lors de l\'émulation d\'une manette compatible. Désactiver ce paramètre peut réduire légèrement l\'utilisation de la batterie et du réseau si les capteurs de mouvement ne sont pas utilisés en jeu.</string>
     <string name="toast_controller_type_changed">Le type de manette peut être différent dû à l\'émulation du capteur de mouvement</string>

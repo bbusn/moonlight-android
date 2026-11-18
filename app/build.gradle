@@ -14,6 +14,8 @@ android {
         versionName "12.2"
         versionCode = 315
 
+        testInstrumentationRunner "com.limelight.binding.video.DecoderInstrumentation"
+
         // Generate native debug symbols to allow Google Play to symbolicate our native crashes
         ndk.debugSymbolLevel = 'FULL'
     }

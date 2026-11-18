@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">הפעלת תפריט צף</string>
+    <string name="floating_menu_summary">הצגת תפריט ניתן להזזה במהלך ההזרמה.</string>
+    <string name="floating_menu_title">תפריט</string>
+    <string name="floating_menu_open">פתיחת תפריט</string>
+    <string name="floating_menu_close">סגירת התפריט</string>
+    <string name="floating_menu_back">חזרה</string>
+    <string name="floating_menu_task_manager">מנהל המשימות</string>
+    <string name="floating_menu_cursor">סמן</string>
+    <string name="floating_menu_touch">מגע</string>
+    <string name="floating_touch_multi">מולטי־טאץ׳</string>
+    <string name="floating_touch_direct">מגע ישיר</string>
+    <string name="floating_touch_trackpad">משטח מגע (משחקים)</string>
+    <string name="floating_touch_natural">משטח מגע (טבעי)</string>
+    <string name="floating_touch_disabled">מושבת</string>
+    <string name="floating_touch_swapped">מגע ישיר (לחצנים הפוכים)</string>
+    <string name="floating_touch_fallback">מחשב זה אינו תומך במולטי־טאץ׳. נעשה שימוש במגע ישיר.</string>
+    <string name="floating_menu_cursor_unavailable">שליטה בסמן דורשת Sunshine או Apollo.</string>
+    <string name="floating_menu_disconnect">ניתוק</string>
+    <string name="floating_menu_close_session">סיום ההפעלה</string>
+</resources>

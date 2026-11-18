@@ -68,6 +68,12 @@ public class SeekBarPreference extends DialogPreference
     }
 
     @Override
+    protected void onBindView(View view) {
+        super.onBindView(view);
+        SettingEffects.bind(this, view);
+    }
+
+    @Override
     protected View onCreateDialogView() {
 
         LinearLayout.LayoutParams params;

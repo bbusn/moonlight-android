@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Включить плавающее меню</string>
+    <string name="floating_menu_summary">Показывать перемещаемое меню во время трансляции.</string>
+    <string name="floating_menu_title">Меню</string>
+    <string name="floating_menu_open">Открыть меню</string>
+    <string name="floating_menu_close">Закрыть меню</string>
+    <string name="floating_menu_back">Назад</string>
+    <string name="floating_menu_task_manager">Диспетчер задач</string>
+    <string name="floating_menu_cursor">Курсор</string>
+    <string name="floating_menu_touch">Сенсорное управление</string>
+    <string name="floating_touch_multi">Мультитач</string>
+    <string name="floating_touch_direct">Прямое касание</string>
+    <string name="floating_touch_trackpad">Тачпад (игровой)</string>
+    <string name="floating_touch_natural">Тачпад (естественный)</string>
+    <string name="floating_touch_disabled">Отключено</string>
+    <string name="floating_touch_swapped">Прямое касание (кнопки поменяны)</string>
+    <string name="floating_touch_fallback">Этот компьютер не поддерживает мультитач. Используется прямое касание.</string>
+    <string name="floating_menu_cursor_unavailable">Для управления курсором требуется Sunshine или Apollo.</string>
+    <string name="floating_menu_disconnect">Отключиться</string>
+    <string name="floating_menu_close_session">Завершить сеанс</string>
+</resources>

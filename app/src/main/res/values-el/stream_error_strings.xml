@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Το Moonlight δεν μπόρεσε να ξεκινήσει τη μετάδοση από τον υπολογιστή. Ελέγξτε ότι ο υπολογιστής είναι προσβάσιμος και ότι εκτελείται το Sunshine ή το Apollo.</string>
+    <string name="stream_error_lost">Η σύνδεση με τον υπολογιστή διακόπηκε. Ελέγξτε το δίκτυο και ότι το Sunshine ή το Apollo εξακολουθεί να εκτελείται.</string>
+    <string name="stream_error_timeout">Ο υπολογιστής δεν απάντησε εγκαίρως. Ελέγξτε το δίκτυο και δοκιμάστε ξανά.</string>
+    <string name="stream_error_refused">Ο υπολογιστής αρνήθηκε τη σύνδεση. Βεβαιωθείτε ότι εκτελείται το Sunshine ή το Apollo.</string>
+    <string name="stream_error_reset">Η σύνδεση έκλεισε από τον υπολογιστή ή το δίκτυο. Ξεκινήστε ξανά τη συνεδρία.</string>
+    <string name="stream_error_unreachable">Ο υπολογιστής δεν είναι προσβάσιμος από αυτό το δίκτυο. Ελέγξτε τη διεύθυνσή του και τη σύνδεσή σας στο δίκτυο.</string>
+    <string name="stream_error_audio">Το Moonlight δεν μπόρεσε να ξεκινήσει την αναπαραγωγή ήχου σε αυτή τη συσκευή. Ελέγξτε την έξοδο ήχου και δοκιμάστε ξανά.</string>
+</resources>

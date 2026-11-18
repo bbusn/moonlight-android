@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight kon het streamen vanaf de pc niet starten. Controleer of de pc bereikbaar is en Sunshine of Apollo actief is.</string>
+    <string name="stream_error_lost">De verbinding met de pc is verbroken. Controleer het netwerk en of Sunshine of Apollo nog actief is.</string>
+    <string name="stream_error_timeout">De pc reageerde niet op tijd. Controleer het netwerk en probeer het opnieuw.</string>
+    <string name="stream_error_refused">De pc heeft de verbinding geweigerd. Zorg dat Sunshine of Apollo actief is.</string>
+    <string name="stream_error_reset">De verbinding is door de pc of het netwerk gesloten. Start de sessie opnieuw.</string>
+    <string name="stream_error_unreachable">De pc is niet bereikbaar vanuit dit netwerk. Controleer het adres en je netwerkverbinding.</string>
+    <string name="stream_error_audio">Moonlight kon de audioweergave op dit apparaat niet starten. Controleer de audio-uitvoer en probeer het opnieuw.</string>
+</resources>

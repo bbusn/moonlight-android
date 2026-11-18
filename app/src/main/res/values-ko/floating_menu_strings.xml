@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">플로팅 메뉴 활성화</string>
+    <string name="floating_menu_summary">스트리밍 중 이동 가능한 메뉴를 표시합니다.</string>
+    <string name="floating_menu_title">메뉴</string>
+    <string name="floating_menu_open">메뉴 열기</string>
+    <string name="floating_menu_close">메뉴 닫기</string>
+    <string name="floating_menu_back">뒤로</string>
+    <string name="floating_menu_task_manager">작업 관리자</string>
+    <string name="floating_menu_cursor">커서</string>
+    <string name="floating_menu_touch">터치</string>
+    <string name="floating_touch_multi">멀티터치</string>
+    <string name="floating_touch_direct">직접 터치</string>
+    <string name="floating_touch_trackpad">터치패드 (게임)</string>
+    <string name="floating_touch_natural">터치패드 (자연스러운)</string>
+    <string name="floating_touch_disabled">사용 안 함</string>
+    <string name="floating_touch_swapped">직접 터치 (버튼 반전)</string>
+    <string name="floating_touch_fallback">이 호스트는 멀티터치를 지원하지 않습니다. 직접 터치를 사용합니다.</string>
+    <string name="floating_menu_cursor_unavailable">커서 제어에는 Sunshine 또는 Apollo가 필요합니다.</string>
+    <string name="floating_menu_disconnect">연결 끊기</string>
+    <string name="floating_menu_close_session">세션 종료</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Enable floating menu</string>
+    <string name="floating_menu_summary">Show a draggable menu while streaming.</string>
+    <string name="floating_menu_title">Menu</string>
+    <string name="floating_menu_open">Open menu</string>
+    <string name="floating_menu_close">Close menu</string>
+    <string name="floating_menu_back">Back</string>
+    <string name="floating_menu_task_manager">Task Manager</string>
+    <string name="floating_menu_cursor">Cursor</string>
+    <string name="floating_menu_touch">Touch</string>
+    <string name="floating_touch_multi">Multi-touch</string>
+    <string name="floating_touch_direct">Direct touch</string>
+    <string name="floating_touch_trackpad">Trackpad (gaming)</string>
+    <string name="floating_touch_natural">Trackpad (natural)</string>
+    <string name="floating_touch_disabled">Disabled</string>
+    <string name="floating_touch_swapped">Direct touch (swapped buttons)</string>
+    <string name="floating_touch_fallback">This host does not support multi-touch. Using direct touch instead.</string>
+    <string name="floating_menu_cursor_unavailable">Cursor control requires Sunshine or Apollo.</string>
+    <string name="floating_menu_disconnect">Disconnect</string>
+    <string name="floating_menu_close_session">Close session</string>
+</resources>

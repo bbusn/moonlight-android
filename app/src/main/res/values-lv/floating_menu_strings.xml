@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Iespējot peldošo izvēlni</string>
+    <string name="floating_menu_summary">Straumēšanas laikā rādīt pārvietojamu izvēlni.</string>
+    <string name="floating_menu_title">Izvēlne</string>
+    <string name="floating_menu_open">Atvērt izvēlni</string>
+    <string name="floating_menu_close">Aizvērt izvēlni</string>
+    <string name="floating_menu_back">Atpakaļ</string>
+    <string name="floating_menu_task_manager">Uzdevumu pārvaldnieks</string>
+    <string name="floating_menu_cursor">Kursors</string>
+    <string name="floating_menu_touch">Skāriens</string>
+    <string name="floating_touch_multi">Daudzskārienu vadība</string>
+    <string name="floating_touch_direct">Tiešais skāriens</string>
+    <string name="floating_touch_trackpad">Skārienpaliktnis (spēlēm)</string>
+    <string name="floating_touch_natural">Skārienpaliktnis (dabisks)</string>
+    <string name="floating_touch_disabled">Atspējots</string>
+    <string name="floating_touch_swapped">Tiešais skāriens (samainītas pogas)</string>
+    <string name="floating_touch_fallback">Šis dators neatbalsta daudzskārienu vadību. Tiek izmantots tiešais skāriens.</string>
+    <string name="floating_menu_cursor_unavailable">Kursora vadībai nepieciešams Sunshine vai Apollo.</string>
+    <string name="floating_menu_disconnect">Atvienot</string>
+    <string name="floating_menu_close_session">Aizvērt sesiju</string>
+</resources>
