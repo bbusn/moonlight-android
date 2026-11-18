@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Sanal klavye</string>
+    <string name="floating_bitrate">Bit hızı</string>
+    <string name="floating_resolution">Çözünürlük</string>
+    <string name="floating_fps">Kare hızı</string>
+    <string name="floating_download">Dosya indir</string>
+    <string name="floating_apply">Uygula</string>
+    <string name="floating_quality_reconnect">Video kısa süreliğine yeniden bağlanır.</string>
+    <string name="floating_quality_failed">Kalite değiştirilemedi</string>
+    <string name="floating_download_failed">İndirme başarısız</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Vibeshine içinde bu istemci için dosya indirmeye izin verin.</string>
+</resources>

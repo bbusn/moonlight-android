@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Activer le menu flottant</string>
+    <string name="floating_menu_summary">Afficher un menu déplaçable pendant le streaming.</string>
+    <string name="floating_menu_title">Menu</string>
+    <string name="floating_menu_open">Ouvrir le menu</string>
+    <string name="floating_menu_close">Fermer le menu</string>
+    <string name="floating_menu_back">Retour</string>
+    <string name="floating_menu_task_manager">Gestionnaire de tâches</string>
+    <string name="floating_menu_cursor">Curseur</string>
+    <string name="floating_menu_touch">Tactile</string>
+    <string name="floating_touch_multi">Multi-touch</string>
+    <string name="floating_touch_direct">Tactile direct</string>
+    <string name="floating_touch_trackpad">Pavé tactile (jeu)</string>
+    <string name="floating_touch_natural">Pavé tactile (naturel)</string>
+    <string name="floating_touch_disabled">Désactivé</string>
+    <string name="floating_touch_swapped">Tactile direct (boutons inversés)</string>
+    <string name="floating_touch_fallback">Cet hôte ne prend pas en charge le multi-touch. Le tactile direct est utilisé.</string>
+    <string name="floating_menu_cursor_unavailable">Le contrôle du curseur nécessite Sunshine ou Apollo.</string>
+    <string name="floating_menu_disconnect">Se déconnecter</string>
+    <string name="floating_menu_close_session">Fermer la session</string>
+</resources>

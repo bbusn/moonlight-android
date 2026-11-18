@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Екранна клавіатура</string>
+    <string name="floating_bitrate">Бітрейт</string>
+    <string name="floating_resolution">Роздільність</string>
+    <string name="floating_fps">Частота кадрів</string>
+    <string name="floating_download">Завантажити файл</string>
+    <string name="floating_apply">Застосувати</string>
+    <string name="floating_quality_reconnect">Коротке перепідключення відео.</string>
+    <string name="floating_quality_failed">Не вдалося змінити якість</string>
+    <string name="floating_download_failed">Помилка завантаження</string>
+    <string name="floating_fps_value">%1$d кадр/с</string>
+    <string name="floating_download_permission">Дозвольте завантаження файлів для цього клієнта у Vibeshine.</string>
+</resources>

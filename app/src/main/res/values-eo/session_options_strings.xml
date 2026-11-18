@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Ekrana klavaro</string>
+    <string name="floating_bitrate">Bitrapido</string>
+    <string name="floating_resolution">Distingivo</string>
+    <string name="floating_fps">Bildrapido</string>
+    <string name="floating_download">Elŝuti dosieron</string>
+    <string name="floating_apply">Apliki</string>
+    <string name="floating_quality_reconnect">Mallonga rekonekto de video.</string>
+    <string name="floating_quality_failed">Ne eblas ŝanĝi kvaliton</string>
+    <string name="floating_download_failed">Elŝuto malsukcesis</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Permesu dosierelŝutojn por ĉi tiu kliento en Vibeshine.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">虚拟键盘</string>
+    <string name="floating_bitrate">码率</string>
+    <string name="floating_resolution">分辨率</string>
+    <string name="floating_fps">帧率</string>
+    <string name="floating_download">下载文件</string>
+    <string name="floating_apply">应用</string>
+    <string name="floating_quality_reconnect">视频将短暂重新连接。</string>
+    <string name="floating_quality_failed">无法更改画质</string>
+    <string name="floating_download_failed">下载失败</string>
+    <string name="floating_fps_value">%1$d 帧/秒</string>
+    <string name="floating_download_permission">请在 Vibeshine 中允许此客户端下载文件。</string>
+</resources>

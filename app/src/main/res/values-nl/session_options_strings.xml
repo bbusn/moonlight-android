@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Virtueel toetsenbord</string>
+    <string name="floating_bitrate">Bitsnelheid</string>
+    <string name="floating_resolution">Resolutie</string>
+    <string name="floating_fps">Beeldsnelheid</string>
+    <string name="floating_download">Bestand downloaden</string>
+    <string name="floating_apply">Toepassen</string>
+    <string name="floating_quality_reconnect">Korte videoherverbinding.</string>
+    <string name="floating_quality_failed">Kwaliteit wijzigen mislukt</string>
+    <string name="floating_download_failed">Download mislukt</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Sta downloads voor deze client toe in Vibeshine.</string>
+</resources>

@@ -12,7 +12,9 @@ android {
         targetSdk 36
 
         versionName "12.2"
-        versionCode = 315
+        versionCode = 325
+
+        testInstrumentationRunner "com.limelight.binding.video.DecoderInstrumentation"
 
         // Generate native debug symbols to allow Google Play to symbolicate our native crashes
         ndk.debugSymbolLevel = 'FULL'
@@ -46,6 +48,10 @@ android {
             externalNativeBuild {
                 ndkBuild {
                     arguments "PRODUCT_FLAVOR=nonRoot"
+                    // See moonlight-core/Android.mk: -PfecValidation=0 for network measurements.
+                    if (project.hasProperty('fecValidation')) {
+                        arguments "MOONLIGHT_FEC_VALIDATION=${project.property('fecValidation')}"
+                    }
                 }
             }
 
@@ -81,11 +87,23 @@ android {
         }
     }
 
+    signingConfigs {
+        localRelease {
+            def keystorePath = System.getenv('MOONLIGHT_KEYSTORE')
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv('MOONLIGHT_SIGNING_PASSWORD')
+                keyAlias 'moonlight'
+                keyPassword System.getenv('MOONLIGHT_SIGNING_PASSWORD')
+            }
+        }
+    }
+
     buildTypes {
         debug {
-            applicationIdSuffix ".debug"
-            resValue "string", "app_label", "Moonlight (Debug)"
-            resValue "string", "app_label_root", "Moonlight (Root Debug)"
+            applicationIdSuffix ".microphone.debug"
+            resValue "string", "app_label", "Moonlight"
+            resValue "string", "app_label_root", "Moonlight"
         }
         release {
             // To whomever is releasing/using an APK in release mode with
@@ -118,9 +136,10 @@ android {
             // is to please change the applicationId before you publish.
             //
             // TL;DR: Leave the following line alone!
-            applicationIdSuffix ".unofficial"
+            applicationIdSuffix ".microphone"
             resValue "string", "app_label", "Moonlight"
-            resValue "string", "app_label_root", "Moonlight (Root)"
+            resValue "string", "app_label_root", "Moonlight"
+            signingConfig signingConfigs.localRelease
 
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

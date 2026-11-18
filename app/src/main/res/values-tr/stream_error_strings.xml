@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight bilgisayardan yayını başlatamadı. Bilgisayara erişilebildiğini ve Sunshine veya Apollo uygulamasının çalıştığını kontrol edin.</string>
+    <string name="stream_error_lost">Bilgisayarla bağlantı kesildi. Ağı kontrol edin ve Sunshine veya Apollo uygulamasının hâlâ çalıştığından emin olun.</string>
+    <string name="stream_error_timeout">Bilgisayar zamanında yanıt vermedi. Ağı kontrol edip yeniden deneyin.</string>
+    <string name="stream_error_refused">Bilgisayar bağlantıyı reddetti. Sunshine veya Apollo uygulamasının çalıştığından emin olun.</string>
+    <string name="stream_error_reset">Bağlantı bilgisayar veya ağ tarafından kapatıldı. Oturumu yeniden başlatın.</string>
+    <string name="stream_error_unreachable">Bu ağdan bilgisayara erişilemiyor. Bilgisayarın adresini ve ağ bağlantınızı kontrol edin.</string>
+    <string name="stream_error_audio">Moonlight bu cihazda ses oynatmayı başlatamadı. Ses çıkışını kontrol edip yeniden deneyin.</string>
+</resources>

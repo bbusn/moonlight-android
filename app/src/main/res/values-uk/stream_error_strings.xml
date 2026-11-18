@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight не вдалося розпочати трансляцію з ПК. Перевірте доступність ПК і переконайтеся, що Sunshine або Apollo запущено.</string>
+    <string name="stream_error_lost">З’єднання з ПК було перервано. Перевірте мережу й переконайтеся, що Sunshine або Apollo досі працює.</string>
+    <string name="stream_error_timeout">ПК не відповів вчасно. Перевірте мережу та повторіть спробу.</string>
+    <string name="stream_error_refused">ПК відхилив з’єднання. Переконайтеся, що Sunshine або Apollo запущено.</string>
+    <string name="stream_error_reset">З’єднання було закрито ПК або мережею. Запустіть сеанс знову.</string>
+    <string name="stream_error_unreachable">ПК недоступний із цієї мережі. Перевірте його адресу та своє мережеве з’єднання.</string>
+    <string name="stream_error_audio">Moonlight не вдалося почати відтворення звуку на цьому пристрої. Перевірте аудіовихід і повторіть спробу.</string>
+</resources>

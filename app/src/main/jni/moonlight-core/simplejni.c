@@ -4,7 +4,32 @@
 #include <android/log.h>
 
 #include <arpa/inet.h>
+#include <netdb.h>
 #include <string.h>
+
+#include "stream_telemetry.h"
+
+// Read only while the established connection owns this address. This avoids a second
+// DNS selection putting the microphone on a different IPv4/IPv6 route than the stream.
+extern struct sockaddr_storage RemoteAddr;
+
+JNIEXPORT jstring JNICALL
+Java_com_limelight_nvstream_jni_MoonBridge_getHostAddress(JNIEnv *env, jclass clazz) {
+    char address[NI_MAXHOST];
+    socklen_t length;
+    if (RemoteAddr.ss_family == AF_INET) {
+        length = sizeof(struct sockaddr_in);
+    } else if (RemoteAddr.ss_family == AF_INET6) {
+        length = sizeof(struct sockaddr_in6);
+    } else {
+        return NULL;
+    }
+    if (getnameinfo((const struct sockaddr *)&RemoteAddr, length, address, sizeof(address),
+                    NULL, 0, NI_NUMERICHOST) != 0) {
+        return NULL;
+    }
+    return (*env)->NewStringUTF(env, address);
+}
 
 #include "minisdl.h"
 #include "controller_type.h"
@@ -113,10 +138,13 @@ Java_com_limelight_nvstream_jni_MoonBridge_sendMouseHighResHScroll(JNIEnv *env, 
 }
 
 JNIEXPORT void JNICALL
-Java_com_limelight_nvstream_jni_MoonBridge_sendUtf8Text(JNIEnv *env, jclass clazz, jstring text) {
-    const char* utf8Text = (*env)->GetStringUTFChars(env, text, NULL);
-    LiSendUtf8TextEvent(utf8Text, strlen(utf8Text));
-    (*env)->ReleaseStringUTFChars(env, text, utf8Text);
+Java_com_limelight_nvstream_jni_MoonBridge_sendUtf8TextNative(JNIEnv *env, jclass clazz, jbyteArray text) {
+    jsize length = (*env)->GetArrayLength(env, text);
+    if (length == 0) return;
+    jbyte* utf8Text = (*env)->GetByteArrayElements(env, text, NULL);
+    if (utf8Text == NULL) return;
+    LiSendUtf8TextEvent((const char*)utf8Text, length);
+    (*env)->ReleaseByteArrayElements(env, text, utf8Text, JNI_ABORT);
 }
 
 JNIEXPORT void JNICALL
@@ -210,6 +238,28 @@ Java_com_limelight_nvstream_jni_MoonBridge_getEstimatedRttInfo(JNIEnv *env, jcla
     }
 
     return ((uint64_t)rtt << 32U) | variance;
+}
+
+JNIEXPORT jint JNICALL
+Java_com_limelight_nvstream_jni_MoonBridge_sendRuntimeBitrate(JNIEnv *env, jclass clazz, jint bitrateKbps) {
+    if (bitrateKbps <= 0) {
+        return -1;
+    }
+
+    return LiSendRuntimeBitrate((uint32_t)bitrateKbps);
+}
+
+JNIEXPORT jboolean JNICALL
+Java_com_limelight_nvstream_jni_MoonBridge_takeStreamTelemetry(JNIEnv *env, jclass clazz, jlongArray out) {
+    int64_t values[TELEMETRY_FIELDS];
+
+    if (out == NULL || (*env)->GetArrayLength(env, out) < TELEMETRY_FIELDS) {
+        return JNI_FALSE;
+    }
+
+    TelemetryTake(values);
+    (*env)->SetLongArrayRegion(env, out, 0, TELEMETRY_FIELDS, (const jlong*)values);
+    return JNI_TRUE;
 }
 
 JNIEXPORT jstring JNICALL

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">가상 키보드</string>
+    <string name="floating_bitrate">비트레이트</string>
+    <string name="floating_resolution">해상도</string>
+    <string name="floating_fps">프레임 속도</string>
+    <string name="floating_download">파일 다운로드</string>
+    <string name="floating_apply">적용</string>
+    <string name="floating_quality_reconnect">영상이 잠시 다시 연결됩니다.</string>
+    <string name="floating_quality_failed">화질을 변경할 수 없습니다</string>
+    <string name="floating_download_failed">다운로드 실패</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Vibeshine에서 이 클라이언트의 파일 다운로드를 허용하세요.</string>
+</resources>

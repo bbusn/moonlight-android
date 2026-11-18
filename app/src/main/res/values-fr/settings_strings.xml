@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Paramètres</string>
+    <string name="category_interface">Interface</string>
+    <string name="category_video">Vidéo</string>
+    <string name="category_audio">Audio</string>
+    <string name="category_gamepad">Manette</string>
+    <string name="category_mouse">Souris</string>
+    <string name="category_touch">Tactile</string>
+    <string name="language_default">Langue du système</string>
+    <string name="title_hide_cursor">Masquer le curseur</string>
+    <string name="summary_hide_cursor">Masque le curseur du PC dans la vidéo avec Sunshine ou Apollo et le rétablit à la fermeture du flux. Si le serveur redémarre ou si un autre client le modifie, utilisez Ctrl+Alt+Maj+N pour corriger son état.</string>
+    <string name="title_vsync">Synchronisation verticale (V-Sync)</string>
+    <string name="summary_vsync">Activée : cadence plus régulière, avec davantage de latence. Désactivée : supprime l’attente côté Moonlight ; Android conserve sa propre synchronisation.</string>
+    <string name="vsync_auto">Automatique (selon la cadence vidéo)</string>
+    <string name="vsync_on">Activée</string>
+    <string name="vsync_off">Désactivée</string>
+    <string name="title_async_lfr">Async LFR (afficher l’image la plus récente)</string>
+    <string name="summary_async_lfr">Utilise les notifications asynchrones du décodeur et conserve la dernière image prête. Peut réduire la latence en abandonnant les images plus anciennes. Expérimental : à désactiver si la vidéo devient instable.</string>
+    <string name="summary_async_unavailable">Le décodage asynchrone nécessite Android 6.0 ou une version ultérieure.</string>
+    <string name="title_ultra_low_latency">Ultra faible latence</string>
+    <string name="summary_ultra_low_latency">Demande des optimisations supplémentaires au décodeur, dont le mode ultra faible latence de MediaTek. Dépend du matériel et peut consommer davantage. Les options standard sont réessayées si la configuration échoue.</string>
+    <string name="summary_pacing_override">Réglage piloté par V-Sync ou Async LFR. Choisissez V-Sync automatique et désactivez Async LFR pour utiliser ce réglage.</string>
+    <string name="summary_hdr_firmware">Mettez à jour le micrologiciel de votre NVIDIA SHIELD Android TV pour activer le HDR.</string>
+    <string name="performance_title">Équilibre</string>
+    <string name="performance_faster">Meilleures performances</string>
+    <string name="performance_quality">Meilleure qualité</string>
+    <string name="performance_gauge_description">Équilibre performances et qualité : %1$d sur 100 vers la qualité</string>
+    <string name="effect_quality_increased">Qualité en hausse lorsque ce réglage augmente.</string>
+    <string name="effect_quality_enabled">Qualité en hausse à l’activation.</string>
+    <string name="effect_quality_selected">Mode choisi : priorité à la fluidité.</string>
+    <string name="effect_performance_selected">Mode choisi : priorité à la réactivité.</string>
+    <string name="effect_codec_performance">Les codecs récents peuvent réduire la charge réseau.</string>
+    <string name="effect_performance_down_enabled">Performances en baisse à l’activation, par une latence accrue.</string>
+    <string name="effect_performance_up_enabled">Performances potentiellement en hausse à l’activation, par une latence réduite.</string>
+    <string name="perf_overlay_lite">%1$.1f Mbps | Ping %2$s ms | Déc. %3$s ms | Perdues %4$.1f%% | %5$.1f FPS</string>
+    <string name="stats_unavailable">—</string>
+    <string name="perf_overlay_adaptive_bitrate">" | Auto %1$.1f Mbps"</string>
+    <string name="perf_overlay_encoded_size">" | Encodé %1$dx%2$d"</string>
+    <string name="title_adaptive_bitrate">Débit adaptatif</string>
+    <string name="summary_adaptive_bitrate">Réduit automatiquement le débit quand la connexion sature, puis le rétablit. Le débit vidéo réglé ci-dessus reste le maximum. Nécessite un hôte capable de changer de débit pendant le flux, comme Vibeshine.</string>
+    <string name="title_show_guide_button">Afficher le bouton Guide</string>
+    <string name="summary_show_guide_button">Affiche le bouton Guide de la manette virtuelle à l’écran</string>
+    <string name="mode_turbo">Performance max</string>
+    <string name="mode_performance">Performance</string>
+    <string name="mode_quality">Qualité</string>
+    <string name="mode_max_quality">Qualité max</string>
+    <string name="mode_custom">Personnalisé</string>
+    <string name="mode_summary_turbo">Performance max : tient un flux sur la connexion la plus faible. Débit minimal, toutes les économies de données au plus fort, décodage à faible latence.</string>
+    <string name="mode_summary_performance">Performance : stable et réactif au quotidien. Débit réduit, avec des économies difficiles à voir.</string>
+    <string name="mode_summary_quality">Qualité : une belle image à débit modéré, sans les options coûteuses qui ne se voient pas.</string>
+    <string name="mode_summary_max_quality">Qualité max : 1920x1080 à 90 images par seconde et tout ce qui améliore l’image, pour une très bonne connexion.</string>
+    <string name="mode_summary_custom">Personnalisé : vos propres réglages.</string>
+    <string name="mode_values">%1$s · %2$d FPS · %3$s Mbps</string>
+    <string name="mode_summary_locked">Ce mode fixe les réglages de qualité et de performance ci-dessous. Personnalisé les reprend pour les modifier.</string>
+    <string name="mode_summary_free">Tous les réglages ci-dessous sont modifiables.</string>
+    <string name="mode_summary_restore">Tous les réglages ci-dessous sont modifiables. Appui long sur Personnalisé pour retrouver vos réglages personnalisés précédents.</string>
+    <string name="mode_custom_restored">Réglages personnalisés précédents rétablis</string>
+    <string name="effect_data_saved_enabled">Moins de données à l’activation, ce qui aide la latence sur une connexion étroite.</string>
+    <string name="effect_quality_capped">Qualité d’image maximale en baisse lorsque ce réglage augmente, pour économiser des données.</string>
+    <string name="title_adaptive_resolution">Résolution adaptative</string>
+    <string name="summary_adaptive_resolution">Quand le débit est trop faible pour l’image, l’hôte encode moins de pixels et cet appareil les étire : moins de blocs et de bavures sur une mauvaise connexion, une image plus douce tant que cela dure. La pleine résolution revient dès que le débit le permet. Nécessite un hôte capable de le faire.</string>
+    <string name="title_quality_cap">Plafond de qualité</string>
+    <string name="summary_quality_cap">N’envoie pas les bits qui n’améliorent plus l’image : les scènes faciles consomment beaucoup moins de données, les scènes exigeantes ne changent pas. Les niveaux forts économisent davantage et adoucissent les détails fins. Nécessite un hôte capable de le faire.</string>
+    <string-array name="quality_cap_names">
+        <item>Désactivé</item>
+        <item>Léger</item>
+        <item>Moyen</item>
+        <item>Fort</item>
+    </string-array>
+    <string name="title_microphone_opus">Microphone compressé</string>
+    <string name="summary_microphone_opus">Envoie le microphone en Opus plutôt qu’en audio brut : environ 0,1 Mbps montant au lieu de 0,8. Nécessite un hôte capable de le faire.</string>
+</resources>

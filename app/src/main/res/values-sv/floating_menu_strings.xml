@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Aktivera flytande meny</string>
+    <string name="floating_menu_summary">Visa en flyttbar meny under strömning.</string>
+    <string name="floating_menu_title">Meny</string>
+    <string name="floating_menu_open">Öppna meny</string>
+    <string name="floating_menu_close">Stäng meny</string>
+    <string name="floating_menu_back">Tillbaka</string>
+    <string name="floating_menu_task_manager">Aktivitetshanteraren</string>
+    <string name="floating_menu_cursor">Markör</string>
+    <string name="floating_menu_touch">Pekstyrning</string>
+    <string name="floating_touch_multi">Multitouch</string>
+    <string name="floating_touch_direct">Direkt pekstyrning</string>
+    <string name="floating_touch_trackpad">Styrplatta (spel)</string>
+    <string name="floating_touch_natural">Styrplatta (naturlig)</string>
+    <string name="floating_touch_disabled">Inaktiverat</string>
+    <string name="floating_touch_swapped">Direkt pekstyrning (ombytta knappar)</string>
+    <string name="floating_touch_fallback">Denna värd stöder inte multitouch. Direkt pekstyrning används.</string>
+    <string name="floating_menu_cursor_unavailable">Markörstyring kräver Sunshine eller Apollo.</string>
+    <string name="floating_menu_disconnect">Koppla från</string>
+    <string name="floating_menu_close_session">Avsluta session</string>
+</resources>

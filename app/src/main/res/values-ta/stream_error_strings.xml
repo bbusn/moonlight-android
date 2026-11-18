@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">கணினியிலிருந்து ஸ்ட்ரீமிங்கைத் தொடங்க Moonlight ஆல் முடியவில்லை. கணினியை அணுக முடிகிறதா, Sunshine அல்லது Apollo இயங்குகிறதா எனச் சரிபார்க்கவும்.</string>
+    <string name="stream_error_lost">கணினியுடனான இணைப்பு துண்டிக்கப்பட்டது. பிணையத்தைச் சரிபார்த்து, Sunshine அல்லது Apollo இன்னும் இயங்குவதை உறுதிசெய்யவும்.</string>
+    <string name="stream_error_timeout">கணினி உரிய நேரத்தில் பதிலளிக்கவில்லை. பிணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="stream_error_refused">கணினி இணைப்பை மறுத்துவிட்டது. Sunshine அல்லது Apollo இயங்குவதை உறுதிசெய்யவும்.</string>
+    <string name="stream_error_reset">கணினி அல்லது பிணையம் இணைப்பை மூடியது. அமர்வை மீண்டும் தொடங்கவும்.</string>
+    <string name="stream_error_unreachable">இந்தப் பிணையத்திலிருந்து கணினியை அணுக முடியவில்லை. அதன் முகவரியையும் உங்கள் பிணைய இணைப்பையும் சரிபார்க்கவும்.</string>
+    <string name="stream_error_audio">இந்தச் சாதனத்தில் ஒலி இயக்கத்தைத் தொடங்க Moonlight ஆல் முடியவில்லை. ஒலி வெளியீட்டைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+</resources>

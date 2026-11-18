@@ -10,6 +10,8 @@
 
 #include <cpu-features.h>
 
+#include "stream_telemetry.h"
+
 static OpusMSDecoder* Decoder;
 static OPUS_MULTISTREAM_CONFIGURATION OpusConfig;
 
@@ -120,6 +122,8 @@ int BridgeDrSetup(int videoFormat, int width, int height, int redrawRate, void* 
     // Use a 32K frame buffer that will increase if needed
     DecodedFrameBuffer = (*env)->NewGlobalRef(env, (*env)->NewByteArray(env, 32768));
 
+    TelemetryReset();
+
     return 0;
 }
 
@@ -146,6 +150,8 @@ void BridgeDrCleanup(void) {
 int BridgeDrSubmitDecodeUnit(PDECODE_UNIT decodeUnit) {
     JNIEnv* env = GetThreadEnv();
     int ret;
+
+    TelemetryOnDecodeUnit(decodeUnit);
 
     // Increase the size of our frame data buffer if our frame won't fit
     if ((*env)->GetArrayLength(env, DecodedFrameBuffer) < decodeUnit->fullLength) {

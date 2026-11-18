@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">啟用浮動選單</string>
+    <string name="floating_menu_summary">串流時顯示可拖曳的選單。</string>
+    <string name="floating_menu_title">選單</string>
+    <string name="floating_menu_open">開啟選單</string>
+    <string name="floating_menu_close">關閉選單</string>
+    <string name="floating_menu_back">返回</string>
+    <string name="floating_menu_task_manager">工作管理員</string>
+    <string name="floating_menu_cursor">游標</string>
+    <string name="floating_menu_touch">觸控</string>
+    <string name="floating_touch_multi">多點觸控</string>
+    <string name="floating_touch_direct">直接觸控</string>
+    <string name="floating_touch_trackpad">觸控板（遊戲）</string>
+    <string name="floating_touch_natural">觸控板（自然）</string>
+    <string name="floating_touch_disabled">已停用</string>
+    <string name="floating_touch_swapped">直接觸控（交換按鍵）</string>
+    <string name="floating_touch_fallback">此主機不支援多點觸控，將使用直接觸控。</string>
+    <string name="floating_menu_cursor_unavailable">游標控制需要 Sunshine 或 Apollo。</string>
+    <string name="floating_menu_disconnect">中斷連線</string>
+    <string name="floating_menu_close_session">結束工作階段</string>
+</resources>

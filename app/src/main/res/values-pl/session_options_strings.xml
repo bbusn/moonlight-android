@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Klawiatura ekranowa</string>
+    <string name="floating_bitrate">Przepływność</string>
+    <string name="floating_resolution">Rozdzielczość</string>
+    <string name="floating_fps">Liczba klatek</string>
+    <string name="floating_download">Pobierz plik</string>
+    <string name="floating_apply">Zastosuj</string>
+    <string name="floating_quality_reconnect">Krótkie ponowne połączenie wideo.</string>
+    <string name="floating_quality_failed">Nie można zmienić jakości</string>
+    <string name="floating_download_failed">Pobieranie nie powiodło się</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Zezwól na pobieranie plików dla tego klienta w Vibeshine.</string>
+</resources>

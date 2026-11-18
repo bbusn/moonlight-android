@@ -10,6 +10,7 @@ import android.view.Display;
 import com.limelight.nvstream.jni.MoonBridge;
 
 public class PreferenceConfiguration {
+    public enum VsyncMode { AUTO, ON, OFF }
     public enum FormatOption {
         AUTO,
         FORCE_AV1,
@@ -136,6 +137,15 @@ public class PreferenceConfiguration {
     public boolean enableHdr;
     public boolean enablePip;
     public boolean enablePerfOverlay;
+    public boolean hideCursor;
+    public boolean floatingMenu;
+    public boolean asyncLfr;
+    public boolean ultraLowLatency;
+    public boolean adaptiveBitrate;
+    public boolean microphoneOpus;
+    public boolean adaptiveResolution;
+    public int qualityCap;
+    public VsyncMode vsyncMode;
     public boolean enableLatencyToast;
     public boolean bindAllUsb;
     public boolean mouseEmulation;
@@ -427,6 +437,8 @@ public class PreferenceConfiguration {
                 .remove(ENABLE_HDR_PREF_STRING)
                 .remove(UNLOCK_FPS_STRING)
                 .remove(FULL_RANGE_PREF_STRING)
+                // A preset would put the values that were just reset straight back.
+                .remove(PerformancePresets.PREFERENCE)
                 .apply();
     }
 
@@ -561,6 +573,31 @@ public class PreferenceConfiguration {
 
         config.videoFormat = getVideoFormatValue(context);
         config.framePacing = getFramePacingValue(context);
+        config.hideCursor = prefs.getBoolean("checkbox_hide_cursor", false);
+        config.floatingMenu = prefs.getBoolean("checkbox_floating_menu", false);
+        config.asyncLfr = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
+                prefs.getBoolean("checkbox_async_lfr", false);
+        config.ultraLowLatency = prefs.getBoolean("checkbox_ultra_low_latency", false);
+        config.adaptiveBitrate = prefs.getBoolean("checkbox_adaptive_bitrate", true);
+        config.microphoneOpus = prefs.getBoolean("checkbox_microphone_opus", true);
+        config.adaptiveResolution = prefs.getBoolean("checkbox_adaptive_resolution", false);
+        try {
+            config.qualityCap = Integer.parseInt(prefs.getString("list_quality_cap", "0"));
+        } catch (NumberFormatException e) {
+            config.qualityCap = 0;
+        }
+        String vsync = prefs.getString("list_vsync", "auto");
+        config.vsyncMode = "off".equals(vsync) ? VsyncMode.OFF :
+                "on".equals(vsync) ? VsyncMode.ON : VsyncMode.AUTO;
+        if (config.vsyncMode == VsyncMode.OFF) {
+            config.framePacing = FRAME_PACING_MIN_LATENCY;
+        }
+        else if (config.vsyncMode == VsyncMode.ON) {
+            config.framePacing = FRAME_PACING_BALANCED;
+        }
+        else if (config.asyncLfr) {
+            config.framePacing = FRAME_PACING_MIN_LATENCY;
+        }
 
         config.analogStickForScrolling = getAnalogStickForScrollingValue(context);
 

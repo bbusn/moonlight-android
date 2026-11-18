@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">A Moonlight nem tudta elindítani a közvetítést a számítógépről. Ellenőrizze, hogy a számítógép elérhető-e, és fut-e a Sunshine vagy az Apollo.</string>
+    <string name="stream_error_lost">A kapcsolat a számítógéppel megszakadt. Ellenőrizze a hálózatot, és hogy a Sunshine vagy az Apollo továbbra is fut-e.</string>
+    <string name="stream_error_timeout">A számítógép nem válaszolt időben. Ellenőrizze a hálózatot, majd próbálja újra.</string>
+    <string name="stream_error_refused">A számítógép elutasította a kapcsolatot. Győződjön meg arról, hogy a Sunshine vagy az Apollo fut.</string>
+    <string name="stream_error_reset">A számítógép vagy a hálózat lezárta a kapcsolatot. Indítsa újra a munkamenetet.</string>
+    <string name="stream_error_unreachable">A számítógép erről a hálózatról nem érhető el. Ellenőrizze a címét és a hálózati kapcsolatot.</string>
+    <string name="stream_error_audio">A Moonlight nem tudta elindítani a hanglejátszást ezen az eszközön. Ellenőrizze a hangkimenetet, majd próbálja újra.</string>
+</resources>

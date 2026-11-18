@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="performance_green">#58D5A2</color>
+    <color name="performance_amber">#F3C66A</color>
+    <color name="performance_red">#F07883</color>
+</resources>

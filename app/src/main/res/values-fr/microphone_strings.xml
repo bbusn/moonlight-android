@@ -1,0 +1,11 @@
+<resources>
+    <string name="microphone_title">Microphone</string>
+    <string name="microphone_on">Activé</string>
+    <string name="microphone_off">Désactivé</string>
+    <string name="microphone_reconnecting">Connexion…</string>
+    <string name="microphone_permission">Autorisation micro nécessaire</string>
+    <string name="microphone_busy">Microphone occupé</string>
+    <string name="microphone_unavailable">Apollo Microphone indisponible</string>
+    <string name="microphone_allow">Autoriser</string>
+    <string name="microphone_retry">Réessayer</string>
+</resources>

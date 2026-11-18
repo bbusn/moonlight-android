@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Виртуална клавиатура</string>
+    <string name="floating_bitrate">Битрейт</string>
+    <string name="floating_resolution">Резолюция</string>
+    <string name="floating_fps">Кадрова честота</string>
+    <string name="floating_download">Изтегляне на файл</string>
+    <string name="floating_apply">Прилагане</string>
+    <string name="floating_quality_reconnect">Кратко повторно свързване на видеото.</string>
+    <string name="floating_quality_failed">Качеството не може да се промени</string>
+    <string name="floating_download_failed">Неуспешно изтегляне</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Разрешете изтеглянето на файлове за този клиент във Vibeshine.</string>
+</resources>

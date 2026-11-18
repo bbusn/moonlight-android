@@ -65,6 +65,7 @@ public class PcView extends Activity implements AdapterFragmentCallbacks {
     private ShortcutHelper shortcutHelper;
     private ComputerManagerService.ComputerManagerBinder managerBinder;
     private boolean freezeUpdates, runningPolling, inForeground, completeOnCreateCalled;
+    private final java.util.concurrent.atomic.AtomicBoolean pairingInProgress = new java.util.concurrent.atomic.AtomicBoolean();
     private final ServiceConnection serviceConnection = new ServiceConnection() {
         public void onServiceConnected(ComponentName className, IBinder binder) {
             final ComputerManagerService.ComputerManagerBinder localBinder =
@@ -403,6 +404,9 @@ public class PcView extends Activity implements AdapterFragmentCallbacks {
         }
 
         Toast.makeText(PcView.this, getResources().getString(R.string.pairing), Toast.LENGTH_SHORT).show();
+        if (!pairingInProgress.compareAndSet(false, true)) {
+            return;
+        }
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -472,6 +476,7 @@ public class PcView extends Activity implements AdapterFragmentCallbacks {
                     message = e.getMessage();
                 }
 
+                pairingInProgress.set(false);
                 Dialog.closeDialogs();
 
                 final String toastMessage = message;

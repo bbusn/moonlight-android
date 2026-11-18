@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight לא הצליח להתחיל הזרמה מהמחשב. יש לבדוק שהמחשב נגיש וש־Sunshine או Apollo פועל.</string>
+    <string name="stream_error_lost">החיבור למחשב נותק. יש לבדוק את הרשת ולוודא ש־Sunshine או Apollo עדיין פועל.</string>
+    <string name="stream_error_timeout">המחשב לא הגיב בזמן. יש לבדוק את הרשת ולנסות שוב.</string>
+    <string name="stream_error_refused">המחשב סירב לחיבור. יש לוודא ש־Sunshine או Apollo פועל.</string>
+    <string name="stream_error_reset">החיבור נסגר על ידי המחשב או הרשת. יש להתחיל את ההפעלה מחדש.</string>
+    <string name="stream_error_unreachable">לא ניתן להגיע למחשב מרשת זו. יש לבדוק את כתובתו ואת החיבור לרשת.</string>
+    <string name="stream_error_audio">Moonlight לא הצליח להתחיל השמעת שמע במכשיר זה. יש לבדוק את פלט השמע ולנסות שוב.</string>
+</resources>

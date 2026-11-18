@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Bàn phím ảo</string>
+    <string name="floating_bitrate">Tốc độ bit</string>
+    <string name="floating_resolution">Độ phân giải</string>
+    <string name="floating_fps">Tốc độ khung hình</string>
+    <string name="floating_download">Tải tệp xuống</string>
+    <string name="floating_apply">Áp dụng</string>
+    <string name="floating_quality_reconnect">Kết nối lại video trong giây lát.</string>
+    <string name="floating_quality_failed">Không thể đổi chất lượng</string>
+    <string name="floating_download_failed">Tải xuống thất bại</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Cho phép tải tệp cho máy khách này trong Vibeshine.</string>
+</resources>

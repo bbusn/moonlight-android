@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Tastatură virtuală</string>
+    <string name="floating_bitrate">Rată de biți</string>
+    <string name="floating_resolution">Rezoluție</string>
+    <string name="floating_fps">Frecvența cadrelor</string>
+    <string name="floating_download">Descarcă un fișier</string>
+    <string name="floating_apply">Aplică</string>
+    <string name="floating_quality_reconnect">Reconectare video scurtă.</string>
+    <string name="floating_quality_failed">Calitatea nu poate fi modificată</string>
+    <string name="floating_download_failed">Descărcare eșuată</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Permiteți descărcarea fișierelor pentru acest client în Vibeshine.</string>
+</resources>

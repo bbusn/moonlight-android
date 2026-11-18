@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">启用悬浮菜单</string>
+    <string name="floating_menu_summary">串流时显示可拖动的菜单。</string>
+    <string name="floating_menu_title">菜单</string>
+    <string name="floating_menu_open">打开菜单</string>
+    <string name="floating_menu_close">关闭菜单</string>
+    <string name="floating_menu_back">返回</string>
+    <string name="floating_menu_task_manager">任务管理器</string>
+    <string name="floating_menu_cursor">光标</string>
+    <string name="floating_menu_touch">触控</string>
+    <string name="floating_touch_multi">多点触控</string>
+    <string name="floating_touch_direct">直接触控</string>
+    <string name="floating_touch_trackpad">触控板（游戏）</string>
+    <string name="floating_touch_natural">触控板（自然）</string>
+    <string name="floating_touch_disabled">已禁用</string>
+    <string name="floating_touch_swapped">直接触控（交换按键）</string>
+    <string name="floating_touch_fallback">此主机不支持多点触控，将使用直接触控。</string>
+    <string name="floating_menu_cursor_unavailable">光标控制需要 Sunshine 或 Apollo。</string>
+    <string name="floating_menu_disconnect">断开连接</string>
+    <string name="floating_menu_close_session">结束会话</string>
+</resources>

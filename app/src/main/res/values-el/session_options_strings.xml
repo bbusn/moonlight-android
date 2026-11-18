@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Εικονικό πληκτρολόγιο</string>
+    <string name="floating_bitrate">Ρυθμός bit</string>
+    <string name="floating_resolution">Ανάλυση</string>
+    <string name="floating_fps">Ρυθμός καρέ</string>
+    <string name="floating_download">Λήψη αρχείου</string>
+    <string name="floating_apply">Εφαρμογή</string>
+    <string name="floating_quality_reconnect">Σύντομη επανασύνδεση βίντεο.</string>
+    <string name="floating_quality_failed">Αδυναμία αλλαγής ποιότητας</string>
+    <string name="floating_download_failed">Η λήψη απέτυχε</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Επιτρέψτε λήψεις αρχείων για αυτόν τον πελάτη στο Vibeshine.</string>
+</resources>

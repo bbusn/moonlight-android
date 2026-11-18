@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight nemohl spustit streamování z počítače. Zkontrolujte, zda je počítač dostupný a zda je spuštěn Sunshine nebo Apollo.</string>
+    <string name="stream_error_lost">Spojení s počítačem bylo přerušeno. Zkontrolujte síť a zda Sunshine nebo Apollo stále běží.</string>
+    <string name="stream_error_timeout">Počítač neodpověděl včas. Zkontrolujte síť a zkuste to znovu.</string>
+    <string name="stream_error_refused">Počítač odmítl spojení. Ujistěte se, že je spuštěn Sunshine nebo Apollo.</string>
+    <string name="stream_error_reset">Počítač nebo síť ukončily spojení. Spusťte relaci znovu.</string>
+    <string name="stream_error_unreachable">Počítač není z této sítě dostupný. Zkontrolujte jeho adresu a své síťové připojení.</string>
+    <string name="stream_error_audio">Moonlight nemohl na tomto zařízení spustit přehrávání zvuku. Zkontrolujte zvukový výstup a zkuste to znovu.</string>
+</resources>

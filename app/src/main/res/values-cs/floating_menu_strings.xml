@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Zapnout plovoucí nabídku</string>
+    <string name="floating_menu_summary">Zobrazit přesouvatelnou nabídku během streamování.</string>
+    <string name="floating_menu_title">Nabídka</string>
+    <string name="floating_menu_open">Otevřít nabídku</string>
+    <string name="floating_menu_close">Zavřít nabídku</string>
+    <string name="floating_menu_back">Zpět</string>
+    <string name="floating_menu_task_manager">Správce úloh</string>
+    <string name="floating_menu_cursor">Kurzor</string>
+    <string name="floating_menu_touch">Dotyk</string>
+    <string name="floating_touch_multi">Vícedotykové ovládání</string>
+    <string name="floating_touch_direct">Přímý dotyk</string>
+    <string name="floating_touch_trackpad">Touchpad (hraní)</string>
+    <string name="floating_touch_natural">Touchpad (přirozený)</string>
+    <string name="floating_touch_disabled">Vypnuto</string>
+    <string name="floating_touch_swapped">Přímý dotyk (prohozená tlačítka)</string>
+    <string name="floating_touch_fallback">Hostitel nepodporuje vícedotykové ovládání. Použije se přímý dotyk.</string>
+    <string name="floating_menu_cursor_unavailable">Ovládání kurzoru vyžaduje Sunshine nebo Apollo.</string>
+    <string name="floating_menu_disconnect">Odpojit</string>
+    <string name="floating_menu_close_session">Ukončit relaci</string>
+</resources>

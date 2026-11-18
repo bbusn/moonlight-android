@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">מקלדת וירטואלית</string>
+    <string name="floating_bitrate">קצב סיביות</string>
+    <string name="floating_resolution">רזולוציה</string>
+    <string name="floating_fps">קצב פריימים</string>
+    <string name="floating_download">הורדת קובץ</string>
+    <string name="floating_apply">החל</string>
+    <string name="floating_quality_reconnect">חיבור הווידאו יחודש לרגע.</string>
+    <string name="floating_quality_failed">לא ניתן לשנות איכות</string>
+    <string name="floating_download_failed">ההורדה נכשלה</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">יש לאפשר הורדת קבצים ללקוח הזה ב־Vibeshine.</string>
+</resources>

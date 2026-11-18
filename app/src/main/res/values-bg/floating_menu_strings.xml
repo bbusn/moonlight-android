@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Активиране на плаващото меню</string>
+    <string name="floating_menu_summary">Показване на подвижно меню по време на поточно предаване.</string>
+    <string name="floating_menu_title">Меню</string>
+    <string name="floating_menu_open">Отваряне на менюто</string>
+    <string name="floating_menu_close">Затваряне на менюто</string>
+    <string name="floating_menu_back">Назад</string>
+    <string name="floating_menu_task_manager">Диспечер на задачите</string>
+    <string name="floating_menu_cursor">Курсор</string>
+    <string name="floating_menu_touch">Докосване</string>
+    <string name="floating_touch_multi">Мултитъч</string>
+    <string name="floating_touch_direct">Директно докосване</string>
+    <string name="floating_touch_trackpad">Тъчпад (игри)</string>
+    <string name="floating_touch_natural">Тъчпад (естествен)</string>
+    <string name="floating_touch_disabled">Изключено</string>
+    <string name="floating_touch_swapped">Директно докосване (разменени бутони)</string>
+    <string name="floating_touch_fallback">Хостът не поддържа мултитъч. Използва се директно докосване.</string>
+    <string name="floating_menu_cursor_unavailable">Управлението на курсора изисква Sunshine или Apollo.</string>
+    <string name="floating_menu_disconnect">Прекъсване на връзката</string>
+    <string name="floating_menu_close_session">Затваряне на сесията</string>
+</resources>

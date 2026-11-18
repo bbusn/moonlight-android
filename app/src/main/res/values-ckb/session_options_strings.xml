@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">تەختەکلیلی مەجازی</string>
+    <string name="floating_bitrate">ڕێژەی بیت</string>
+    <string name="floating_resolution">ڕوونی</string>
+    <string name="floating_fps">ڕێژەی فریم</string>
+    <string name="floating_download">داگرتنی پەڕگە</string>
+    <string name="floating_apply">جێبەجێکردن</string>
+    <string name="floating_quality_reconnect">ڤیدیۆ بۆ ماوەیەکی کورت پەیوەندی دەکاتەوە.</string>
+    <string name="floating_quality_failed">ناتوانرێت کوالیتی بگۆڕدرێت</string>
+    <string name="floating_download_failed">داگرتن سەرکەوتوو نەبوو</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">لە Vibeshine دا ڕێگە بە داگرتنی پەڕگە بۆ ئەم کڕیارە بدە.</string>
+</resources>

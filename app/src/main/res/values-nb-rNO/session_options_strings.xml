@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Skjermtastatur</string>
+    <string name="floating_bitrate">Bithastighet</string>
+    <string name="floating_resolution">Oppløsning</string>
+    <string name="floating_fps">Bildefrekvens</string>
+    <string name="floating_download">Last ned en fil</string>
+    <string name="floating_apply">Bruk</string>
+    <string name="floating_quality_reconnect">Kort ny tilkobling av video.</string>
+    <string name="floating_quality_failed">Kunne ikke endre kvalitet</string>
+    <string name="floating_download_failed">Nedlasting mislyktes</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Tillat filnedlastinger for denne klienten i Vibeshine.</string>
+</resources>

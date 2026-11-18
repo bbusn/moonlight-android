@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight 无法开始从电脑串流。请检查电脑是否可访问，以及 Sunshine 或 Apollo 是否正在运行。</string>
+    <string name="stream_error_lost">与电脑的连接已中断。请检查网络，并确认 Sunshine 或 Apollo 仍在运行。</string>
+    <string name="stream_error_timeout">电脑未及时响应。请检查网络后重试。</string>
+    <string name="stream_error_refused">电脑拒绝了连接。请确认 Sunshine 或 Apollo 正在运行。</string>
+    <string name="stream_error_reset">电脑或网络关闭了连接。请重新启动会话。</string>
+    <string name="stream_error_unreachable">无法从此网络访问电脑。请检查电脑地址和网络连接。</string>
+    <string name="stream_error_audio">无法在此设备上开始播放音频。请检查音频输出后重试。</string>
+</resources>

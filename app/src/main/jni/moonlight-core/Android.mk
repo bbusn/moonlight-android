@@ -22,7 +22,7 @@ LOCAL_SRC_FILES := moonlight-common-c/src/AudioStream.c \
                    moonlight-common-c/src/PlatformSockets.c \
                    moonlight-common-c/src/RtpAudioQueue.c \
                    moonlight-common-c/src/RtpVideoQueue.c \
-                   moonlight-common-c/src/RtspConnection.c \
+                   rtsp_connection_compat.c \
                    moonlight-common-c/src/RtspParser.c \
                    moonlight-common-c/src/SdpGenerator.c \
                    moonlight-common-c/src/SimpleStun.c \
@@ -42,6 +42,8 @@ LOCAL_SRC_FILES := moonlight-common-c/src/AudioStream.c \
                    moonlight-common-c/enet/win32.c \
                    simplejni.c \
                    callbacks.c \
+                   stream_telemetry.c \
+                   voice_encoder.c \
                    minisdl.c \
 
 
@@ -54,6 +56,12 @@ LOCAL_CFLAGS := -DHAS_SOCKLEN_T=1 -DLC_ANDROID -DHAVE_CLOCK_GETTIME=1
 
 ifeq ($(NDK_DEBUG),1)
 LOCAL_CFLAGS += -DLC_DEBUG
+# Debug builds drop a packet from every video block to exercise FEC recovery,
+# which leaves no parity for real loss. Network measurements build with
+# -PfecValidation=0 to get the release behaviour.
+ifeq ($(MOONLIGHT_FEC_VALIDATION),0)
+LOCAL_CFLAGS += -DLC_NO_FEC_VALIDATION
+endif
 endif
 
 LOCAL_LDLIBS := -llog

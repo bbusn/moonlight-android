@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Увімкнути плаваюче меню</string>
+    <string name="floating_menu_summary">Показувати пересувне меню під час трансляції.</string>
+    <string name="floating_menu_title">Меню</string>
+    <string name="floating_menu_open">Відкрити меню</string>
+    <string name="floating_menu_close">Закрити меню</string>
+    <string name="floating_menu_back">Назад</string>
+    <string name="floating_menu_task_manager">Диспетчер завдань</string>
+    <string name="floating_menu_cursor">Курсор</string>
+    <string name="floating_menu_touch">Сенсорне керування</string>
+    <string name="floating_touch_multi">Мультитач</string>
+    <string name="floating_touch_direct">Прямий дотик</string>
+    <string name="floating_touch_trackpad">Тачпад (ігровий)</string>
+    <string name="floating_touch_natural">Тачпад (природний)</string>
+    <string name="floating_touch_disabled">Вимкнено</string>
+    <string name="floating_touch_swapped">Прямий дотик (кнопки поміняно)</string>
+    <string name="floating_touch_fallback">Цей комп’ютер не підтримує мультитач. Використовується прямий дотик.</string>
+    <string name="floating_menu_cursor_unavailable">Керування курсором потребує Sunshine або Apollo.</string>
+    <string name="floating_menu_disconnect">Від’єднатися</string>
+    <string name="floating_menu_close_session">Завершити сеанс</string>
+</resources>

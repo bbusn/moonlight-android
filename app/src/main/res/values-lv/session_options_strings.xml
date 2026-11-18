@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Virtuālā tastatūra</string>
+    <string name="floating_bitrate">Bitu pārraides ātrums</string>
+    <string name="floating_resolution">Izšķirtspēja</string>
+    <string name="floating_fps">Kadru ātrums</string>
+    <string name="floating_download">Lejupielādēt failu</string>
+    <string name="floating_apply">Lietot</string>
+    <string name="floating_quality_reconnect">Īsa video atkārtota savienošana.</string>
+    <string name="floating_quality_failed">Nevar mainīt kvalitāti</string>
+    <string name="floating_download_failed">Lejupielāde neizdevās</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Atļaujiet šim klientam lejupielādēt failus Vibeshine.</string>
+</resources>

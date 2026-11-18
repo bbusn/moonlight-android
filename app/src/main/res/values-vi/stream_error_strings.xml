@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight không thể bắt đầu truyền từ PC. Kiểm tra xem có thể kết nối tới PC và Sunshine hoặc Apollo đang chạy hay không.</string>
+    <string name="stream_error_lost">Kết nối với PC đã bị gián đoạn. Kiểm tra mạng và bảo đảm Sunshine hoặc Apollo vẫn đang chạy.</string>
+    <string name="stream_error_timeout">PC không phản hồi kịp thời. Kiểm tra mạng và thử lại.</string>
+    <string name="stream_error_refused">PC đã từ chối kết nối. Bảo đảm Sunshine hoặc Apollo đang chạy.</string>
+    <string name="stream_error_reset">PC hoặc mạng đã đóng kết nối. Hãy bắt đầu lại phiên.</string>
+    <string name="stream_error_unreachable">Không thể truy cập PC từ mạng này. Kiểm tra địa chỉ PC và kết nối mạng của bạn.</string>
+    <string name="stream_error_audio">Moonlight không thể bắt đầu phát âm thanh trên thiết bị này. Kiểm tra đầu ra âm thanh và thử lại.</string>
+</resources>

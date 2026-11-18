@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight kunde inte starta strömningen från datorn. Kontrollera att datorn är nåbar och att Sunshine eller Apollo körs.</string>
+    <string name="stream_error_lost">Anslutningen till datorn avbröts. Kontrollera nätverket och att Sunshine eller Apollo fortfarande körs.</string>
+    <string name="stream_error_timeout">Datorn svarade inte i tid. Kontrollera nätverket och försök igen.</string>
+    <string name="stream_error_refused">Datorn nekade anslutningen. Kontrollera att Sunshine eller Apollo körs.</string>
+    <string name="stream_error_reset">Anslutningen stängdes av datorn eller nätverket. Starta sessionen igen.</string>
+    <string name="stream_error_unreachable">Datorn kan inte nås från det här nätverket. Kontrollera dess adress och din nätverksanslutning.</string>
+    <string name="stream_error_audio">Moonlight kunde inte starta ljuduppspelning på den här enheten. Kontrollera ljudutgången och försök igen.</string>
+</resources>

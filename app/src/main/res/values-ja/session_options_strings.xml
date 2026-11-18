@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">仮想キーボード</string>
+    <string name="floating_bitrate">ビットレート</string>
+    <string name="floating_resolution">解像度</string>
+    <string name="floating_fps">フレームレート</string>
+    <string name="floating_download">ファイルをダウンロード</string>
+    <string name="floating_apply">適用</string>
+    <string name="floating_quality_reconnect">映像を短時間再接続します。</string>
+    <string name="floating_quality_failed">画質を変更できませんでした</string>
+    <string name="floating_download_failed">ダウンロード失敗</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Vibeshine でこのクライアントのダウンロードを許可してください。</string>
+</resources>

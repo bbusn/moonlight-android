@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="category_interface">Interface</string>
+    <string name="category_video">Video</string>
+    <string name="category_audio">Audio</string>
+    <string name="category_gamepad">Controller</string>
+    <string name="category_mouse">Mouse</string>
+    <string name="category_touch">Touch</string>
+    <string name="language_default">System language</string>
+    <string name="title_hide_cursor">Hide cursor</string>
+    <string name="summary_hide_cursor">Hide the PC cursor in the video with Sunshine or Apollo, and restore it when leaving. If the host restarts or another client changes it, press Ctrl+Alt+Shift+N to correct its state.</string>
+    <string name="title_vsync">V-Sync</string>
+    <string name="summary_vsync">On: steadier pacing, with more latency. Off: removes Moonlight’s synchronization wait; Android still applies its own timing.</string>
+    <string name="vsync_auto">Automatic (use frame pacing)</string>
+    <string name="vsync_on">On</string>
+    <string name="vsync_off">Off</string>
+    <string name="title_async_lfr">Async LFR (latest frame rendering)</string>
+    <string name="summary_async_lfr">Use asynchronous decoder callbacks and keep the newest ready frame. May reduce latency by dropping older frames. Experimental; disable if the video becomes unstable.</string>
+    <string name="summary_async_unavailable">Asynchronous decoding requires Android 6.0 or later.</string>
+    <string name="title_ultra_low_latency">Ultra low latency</string>
+    <string name="summary_ultra_low_latency">Request additional low latency decoder options, including MediaTek’s ultra low latency mode. Depends on the hardware; may increase power use. Standard options are retried if configuration fails.</string>
+    <string name="summary_pacing_override">Controlled by V-Sync or Async LFR. Select automatic V-Sync and disable Async LFR to use this setting.</string>
+    <string name="summary_hdr_firmware">Update your NVIDIA SHIELD Android TV firmware to enable HDR.</string>
+    <string name="performance_title">Balance</string>
+    <string name="performance_faster">Better performance</string>
+    <string name="performance_quality">Better quality</string>
+    <string name="performance_gauge_description">Performance to quality balance: %1$d / 100 toward quality</string>
+    <string name="effect_quality_increased">Quality increases when this setting increases.</string>
+    <string name="effect_quality_enabled">Quality increases when enabled.</string>
+    <string name="effect_quality_selected">Selected mode: prioritize smoothness.</string>
+    <string name="effect_performance_selected">Selected mode: prioritize responsiveness.</string>
+    <string name="effect_codec_performance">Newer codecs may reduce network load.</string>
+    <string name="effect_performance_down_enabled">Performance decreases when enabled, through increased latency.</string>
+    <string name="effect_performance_up_enabled">Performance may improve when enabled, through reduced latency.</string>
+    <string name="perf_overlay_lite">%1$.1f Mbps | Ping %2$s ms | Decode %3$s ms | Dropped %4$.1f%% | %5$.1f FPS</string>
+    <string name="stats_unavailable">—</string>
+    <string name="perf_overlay_adaptive_bitrate">" | Auto %1$.1f Mbps"</string>
+    <string name="perf_overlay_encoded_size">" | Encoded %1$dx%2$d"</string>
+    <string name="title_adaptive_bitrate">Adaptive bitrate</string>
+    <string name="summary_adaptive_bitrate">Lower the bitrate automatically when the connection saturates, then restore it. The video bitrate above remains the maximum. Requires a host that can change bitrate during a stream, such as Vibeshine.</string>
+    <string name="mode_turbo">Max performance</string>
+    <string name="mode_performance">Performance</string>
+    <string name="mode_quality">Quality</string>
+    <string name="mode_max_quality">Max quality</string>
+    <string name="mode_custom">Custom</string>
+    <string name="mode_summary_turbo">Max performance: holds a stream on the weakest connection. Minimal bitrate, every data saving at its strongest, low latency decoding.</string>
+    <string name="mode_summary_performance">Performance: stable and responsive for everyday use. Reduced bitrate, with savings that are hard to see.</string>
+    <string name="mode_summary_quality">Quality: a fine picture at a moderate bitrate, without the costly options that do not show.</string>
+    <string name="mode_summary_max_quality">Max quality: 1920x1080 at 90 frames per second and everything that improves the picture, for a very good connection.</string>
+    <string name="mode_summary_custom">Custom: your own settings.</string>
+    <string name="mode_values">%1$s · %2$d FPS · %3$s Mbps</string>
+    <string name="mode_summary_locked">This mode sets the quality and performance settings below. Custom takes them over for editing.</string>
+    <string name="mode_summary_free">Every setting below can be changed.</string>
+    <string name="mode_summary_restore">Every setting below can be changed. Press and hold Custom to bring back your previous custom settings.</string>
+    <string name="mode_custom_restored">Previous custom settings restored</string>
+    <string name="effect_data_saved_enabled">Uses less data when enabled, which helps latency on a narrow connection.</string>
+    <string name="effect_quality_capped">Peak picture quality decreases as this setting increases, to save data.</string>
+    <string name="title_adaptive_resolution">Adaptive resolution</string>
+    <string name="summary_adaptive_resolution">When the bitrate is too low for the picture, the host encodes fewer pixels and this device stretches them back: fewer blocks and smears on a poor connection, a softer picture while it lasts. The full resolution returns when the bitrate allows. Requires a host that supports it.</string>
+    <string name="title_quality_cap">Quality cap</string>
+    <string name="summary_quality_cap">Leaves unsent the bits that no longer improve the picture: easy scenes use much less data, demanding ones are unchanged. Stronger levels save more and soften fine detail. Requires a host that supports it.</string>
+    <string-array name="quality_cap_names">
+        <item>Off</item>
+        <item>Light</item>
+        <item>Medium</item>
+        <item>Strong</item>
+    </string-array>
+    <string-array name="quality_cap_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="title_microphone_opus">Compressed microphone</string>
+    <string name="summary_microphone_opus">Sends the microphone as Opus instead of raw audio: about 0.1 Mbps of upload instead of 0.8. Requires a host that supports it.</string>
+</resources>

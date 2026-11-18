@@ -1,0 +1,22 @@
+<resources>
+    <item name="floatingMenuButton" type="id" />
+    <item name="floatingCursor" type="id" />
+    <item name="floatingTouch" type="id" />
+    <item name="floatingDisconnect" type="id" />
+    <item name="floatingCloseSession" type="id" />
+    <item name="floatingMicrophone" type="id" />
+    <item name="floatingMicrophoneStatus" type="id" />
+    <item name="floatingMicrophoneRetry" type="id" />
+    <item name="floatingKeyboard" type="id" />
+    <item name="floatingCopy" type="id" />
+    <item name="floatingPaste" type="id" />
+    <item name="floatingBitrate" type="id" />
+    <item name="floatingResolution" type="id" />
+    <item name="floatingFps" type="id" />
+    <item name="floatingTaskManager" type="id" />
+    <item name="floatingDownload" type="id" />
+    <item name="floatingUpload" type="id" />
+    <item name="floatingControlClick" type="id" />
+    <item name="floatingBitrateSlider" type="id" />
+    <item name="floatingApplyQuality" type="id" />
+</resources>

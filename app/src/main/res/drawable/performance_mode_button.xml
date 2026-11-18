@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A mode button under the balance gauge, in the application's own Material
+     style: a flat grey button like the dialogs', filled with the accent colour
+     of the checkboxes and category titles when it is the active mode. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?android:attr/colorControlHighlight">
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <shape android:shape="rectangle">
+                    <corners android:radius="2dp" />
+                    <solid android:color="?android:attr/colorAccent" />
+                </shape>
+            </item>
+            <item android:state_focused="true">
+                <shape android:shape="rectangle">
+                    <corners android:radius="2dp" />
+                    <solid android:color="?android:attr/colorButtonNormal" />
+                    <stroke android:width="2dp" android:color="?android:attr/colorAccent" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="2dp" />
+                    <solid android:color="?android:attr/colorButtonNormal" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

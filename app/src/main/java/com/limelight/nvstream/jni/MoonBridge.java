@@ -5,6 +5,7 @@ import com.limelight.nvstream.av.audio.AudioRenderer;
 import com.limelight.nvstream.av.video.VideoDecoderRenderer;
 
 public class MoonBridge {
+    public static native String getHostAddress();
     /* See documentation in Limelight.h for information about these functions and constants */
 
     public static final AudioConfiguration AUDIO_CONFIGURATION_STEREO = new AudioConfiguration(2, 0x3);
@@ -389,7 +390,10 @@ public class MoonBridge {
 
     public static native void sendMouseHighResHScroll(short scrollAmount);
 
-    public static native void sendUtf8Text(String text);
+    public static void sendUtf8Text(String text) {
+        if(text!=null && !text.isEmpty())sendUtf8TextNative(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+    private static native void sendUtf8TextNative(byte[] text);
 
     public static native String getStageName(int stage);
 
@@ -409,6 +413,39 @@ public class MoonBridge {
 
     // The RTT is in the top 32 bits, and the RTT variance is in the bottom 32 bits
     public static native long getEstimatedRttInfo();
+
+    // Indexes into the array filled by takeStreamTelemetry(); mirrors stream_telemetry.h
+    public static final int TELEMETRY_WINDOW_FRAMES = 0;
+    public static final int TELEMETRY_WINDOW_LOST_FRAMES = 1;
+    public static final int TELEMETRY_WINDOW_BYTES = 2;
+    public static final int TELEMETRY_WINDOW_MIN_DELAY_US = 3;
+    public static final int TELEMETRY_WINDOW_MAX_DELAY_US = 4;
+    public static final int TELEMETRY_WINDOW_SUM_DELAY_US = 5;
+    public static final int TELEMETRY_TOTAL_DATA_PACKETS = 6;
+    public static final int TELEMETRY_TOTAL_RECOVERED_PACKETS = 7;
+    public static final int TELEMETRY_TOTAL_FAILED_BLOCKS = 8;
+    public static final int TELEMETRY_TOTAL_PARITY_PACKETS = 9;
+    public static final int TELEMETRY_WINDOW_TIMED_FRAMES = 10;
+    public static final int TELEMETRY_TOTAL_NETWORK_LOST_FRAMES = 11;
+    public static final int TELEMETRY_FIELDS = 12;
+
+    // Copies the video transport measurements gathered since the previous call into
+    // out, which must hold TELEMETRY_FIELDS values, and starts a new window.
+    public static native boolean takeStreamTelemetry(long[] out);
+
+    // Asks the host over the reliable control channel for a new total bitrate budget.
+    // Returns 0 when queued. Only call while a connection is running and when the host
+    // advertised support for it.
+    public static native int sendRuntimeBitrate(int bitrateKbps);
+
+    // Opus encoder for the microphone uplink (mono, 48 kHz). Create returns 0 on
+    // failure. Encode compresses one 10 ms frame into out and returns its size in
+    // bytes, or a negative value. A handle belongs to one thread at a time.
+    public static native long voiceEncoderCreate(int bitrate);
+
+    public static native int voiceEncoderEncode(long handle, short[] pcm, int samples, byte[] out);
+
+    public static native void voiceEncoderDestroy(long handle);
 
     public static native String getLaunchUrlQueryParameters();
 

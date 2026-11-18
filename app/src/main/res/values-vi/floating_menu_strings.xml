@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Bật menu nổi</string>
+    <string name="floating_menu_summary">Hiển thị menu có thể di chuyển khi phát trực tuyến.</string>
+    <string name="floating_menu_title">Menu</string>
+    <string name="floating_menu_open">Mở menu</string>
+    <string name="floating_menu_close">Đóng menu</string>
+    <string name="floating_menu_back">Quay lại</string>
+    <string name="floating_menu_task_manager">Trình quản lý tác vụ</string>
+    <string name="floating_menu_cursor">Con trỏ</string>
+    <string name="floating_menu_touch">Cảm ứng</string>
+    <string name="floating_touch_multi">Đa điểm chạm</string>
+    <string name="floating_touch_direct">Chạm trực tiếp</string>
+    <string name="floating_touch_trackpad">Bàn di chuột (chơi game)</string>
+    <string name="floating_touch_natural">Bàn di chuột (tự nhiên)</string>
+    <string name="floating_touch_disabled">Tắt</string>
+    <string name="floating_touch_swapped">Chạm trực tiếp (đổi nút)</string>
+    <string name="floating_touch_fallback">Máy chủ này không hỗ trợ đa điểm chạm. Sử dụng chạm trực tiếp.</string>
+    <string name="floating_menu_cursor_unavailable">Điều khiển con trỏ cần Sunshine hoặc Apollo.</string>
+    <string name="floating_menu_disconnect">Ngắt kết nối</string>
+    <string name="floating_menu_close_session">Đóng phiên</string>
+</resources>

@@ -62,6 +62,7 @@ import okhttp3.ResponseBody;
 
 public class NvHTTP {
     private String uniqueId;
+    private final String pairingUniqueId;
     private PairingManager pm;
 
     private static final int DEFAULT_HTTPS_PORT = 47984;
@@ -173,6 +174,7 @@ public class NvHTTP {
         };
 
         httpClientLongConnectTimeout = new OkHttpClient.Builder()
+                .socketFactory(new StreamSocketFactory())
                 .connectionPool(new ConnectionPool(0, 1, TimeUnit.MILLISECONDS))
                 .hostnameVerifier(hv)
                 .readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS)
@@ -204,6 +206,9 @@ public class NvHTTP {
         // Use the same UID for all Moonlight clients so we can quit games
         // started by other Moonlight clients.
         this.uniqueId = "0123456789ABCDEF";
+        // Pairing is scoped to this installation. The shared streaming UID
+        // remains compatible with hosts that use it for cross-client quit.
+        this.pairingUniqueId = uniqueId;
 
         this.serverCert = serverCert;
 
@@ -414,7 +419,7 @@ public class NvHTTP {
         return baseUrl.newBuilder()
                 .addPathSegment(path)
                 .query(query)
-                .addQueryParameter("uniqueid", uniqueId)
+                .addQueryParameter("uniqueid", "pair".equals(path) || "unpair".equals(path) ? pairingUniqueId : uniqueId)
                 .addQueryParameter("uuid", UUID.randomUUID().toString())
                 .build();
     }
@@ -461,13 +466,13 @@ public class NvHTTP {
             String respString = resp.string();
             resp.close();
 
-            if (verbose && !path.equals("serverinfo")) {
+            if (verbose && !path.equals("serverinfo") && !path.equals("launch") && !path.equals("resume")) {
                 LimeLog.info(getCompleteUrl(baseUrl, path, query)+" -> "+respString);
             }
 
             return respString;
         } catch (IOException e) {
-            if (verbose && !path.equals("serverinfo")) {
+            if (verbose && !path.equals("serverinfo") && !path.equals("launch") && !path.equals("resume")) {
                 LimeLog.warning(getCompleteUrl(baseUrl, path, query)+" -> "+e.getMessage());
                 e.printStackTrace();
             }
@@ -705,7 +710,11 @@ public class NvHTTP {
     }
 
     String executePairingCommand(String additionalArguments, boolean enableReadTimeout) throws HostHttpResponseException, IOException {
-        return openHttpConnectionToString(enableReadTimeout ? httpClientLongConnectTimeout : httpClientLongConnectNoReadTimeout,
+        // These GETs advance the pairing protocol and must not be replayed by
+        // OkHttp while the user is approving the PIN on the host.
+        OkHttpClient pairingClient = (enableReadTimeout ? httpClientLongConnectTimeout : httpClientLongConnectNoReadTimeout)
+                .newBuilder().retryOnConnectionFailure(false).build();
+        return openHttpConnectionToString(pairingClient,
                 baseUrlHttp, "pair", "devicename=roth&updateState=1&" + additionalArguments);
     }
 
@@ -789,11 +798,28 @@ public class NvHTTP {
             "&remoteControllersBitmap=" + context.streamConfig.getAttachedGamepadMask() +
             "&gcmap=" + context.streamConfig.getAttachedGamepadMask() +
             "&gcpersist="+(context.streamConfig.getPersistGamepadsAfterDisconnect() ? 1 : 0) +
-            MoonBridge.getLaunchUrlQueryParameters());
+            MoonBridge.getLaunchUrlQueryParameters() +
+            (context.microphoneSupported ? "&apolloMic=1" : "") +
+            (context.streamConfig.getStreamOptions() != 0 ?
+                    "&streamOptions=" + context.streamConfig.getStreamOptions() : ""));
         if ((verb.equals("launch") && !getXmlString(xmlStr, "gamesession", true).equals("0") ||
                 (verb.equals("resume") && !getXmlString(xmlStr, "resume", true).equals("0")))) {
             // sessionUrl0 will be missing for older GFE versions
             context.rtspSessionUrl = getXmlString(xmlStr, "sessionUrl0", false);
+            context.microphoneToken = getXmlString(xmlStr, "ApolloMicrophoneToken", false);
+            context.microphonePort = 0;
+            String microphonePort = getXmlString(xmlStr, "ApolloMicrophonePort", false);
+            if (context.microphoneToken != null && microphonePort != null) {
+                try {
+                    int port = Integer.parseInt(microphonePort);
+                    if (port > 0 && port <= 65535 && context.microphoneToken.matches("[0-9a-fA-F]{32}")) {
+                        context.microphonePort = port;
+                    }
+                } catch (NumberFormatException ignored) {}
+            }
+            if (context.microphonePort == 0) {
+                context.microphoneToken = null;
+            }
             return true;
         }
         else {
@@ -801,11 +827,126 @@ public class NvHTTP {
         }
     }
     
+    public static boolean hasTaskManagerShortcut(String serverInfo) throws IOException, XmlPullParserException {
+        return "1".equals(getXmlString(serverInfo, "TaskManagerShortcut", false));
+    }
+
+    public static boolean hasMicrophone(String serverInfo) throws IOException, XmlPullParserException {
+        return "1".equals(getXmlString(serverInfo, "ApolloMicrophone", false));
+    }
+
+    public static boolean hasMicrophoneOpus(String serverInfo) throws IOException, XmlPullParserException {
+        return "1".equals(getXmlString(serverInfo, "ApolloMicrophoneOpus", false));
+    }
+
+    public static boolean hasClipboardCopy(String info) throws IOException, XmlPullParserException {
+        return "1".equals(getXmlString(info,"HostClipboardCopy",false));
+    }
+
+    public String copyHostSelection() throws IOException {
+        if(serverCert==null) throw new IOException("Pairing required");
+        HttpUrl url=getHttpsUrl(true).newBuilder().addPathSegment("clipboard").addPathSegment("copy").build();
+        Request request=new Request.Builder().url(url).post(okhttp3.RequestBody.create(new byte[0],null)).build();
+        OkHttpClient client=httpClientLongConnectTimeout.newBuilder().retryOnConnectionFailure(false)
+                .followRedirects(false).followSslRedirects(false).readTimeout(40,TimeUnit.SECONDS).callTimeout(45,TimeUnit.SECONDS).build();
+        try(okhttp3.Response response=performAndroidTlsHack(client).newCall(request).execute()) {
+            if(response.code()==204) return null;
+            if(!response.isSuccessful()) throw new HostHttpResponseException(response.code(),"Copy failed");
+            if(response.body()==null) throw new IOException("Missing clipboard response");
+            try {return new org.json.JSONObject(response.body().string()).getString("text");}
+            catch(org.json.JSONException error) {throw new IOException("Invalid clipboard response",error);}
+        }
+    }
+
+    public static boolean hasFileDownload(String info) throws IOException, XmlPullParserException {
+        return "1".equals(getXmlString(info, "HostFileDownload", false));
+    }
+
+    public static boolean hasFileDownloadSupport(String info) throws IOException, XmlPullParserException {
+        return getXmlString(info,"HostFileDownload",false)!=null;
+    }
+
+    /** This client may send files to the host. */
+    public static boolean hasFileUpload(String info) throws IOException, XmlPullParserException {
+        return "1".equals(getXmlString(info, "HostFileUpload", false));
+    }
+
+    /** The host can receive files at all, whoever is allowed to send them. */
+    public static boolean hasFileUploadSupport(String info) throws IOException, XmlPullParserException {
+        return getXmlString(info, "HostFileUpload", false) != null;
+    }
+
+    public static boolean hasRuntimeBitrate(String info) throws IOException, XmlPullParserException {
+        return "1".equals(getXmlString(info, "RuntimeBitrate", false));
+    }
+
+    /** The host also accepts bitrate changes on the stream's control channel. */
+    public static boolean hasRuntimeBitrateControl(String info) throws IOException, XmlPullParserException {
+        return "1".equals(getXmlString(info, "RuntimeBitrateControl", false));
+    }
+
+    public int setBitrate(int bitrate) throws IOException, XmlPullParserException {
+        String xml = openHttpConnectionToString(httpClientLongConnectTimeout, getHttpsUrl(true), "bitrate", "bitrate="+bitrate);
+        return Integer.parseInt(getXmlString(xml,"bitrate",true));
+    }
+
+    /** File transfers use the same pinned certificate and client identity as streaming. */
+    public okhttp3.Call fileRequest(String operation, String token, long offset) throws IOException {
+        if (serverCert == null) throw new IOException("Pairing required");
+        HttpUrl.Builder url = getHttpsUrl(true).newBuilder().addPathSegment("host-file").addPathSegment(operation);
+        if (token != null) url.addQueryParameter("id", token);
+        Request.Builder request = new Request.Builder().url(url.build());
+        if (operation.equals("pick") || operation.equals("release")) {
+            request.post(okhttp3.RequestBody.create(new byte[0], null));
+        } else request.get();
+        if (offset>0) request.header("Range", "bytes="+offset+"-");
+        OkHttpClient client = httpClientLongConnectTimeout.newBuilder()
+                .retryOnConnectionFailure(false).followRedirects(false).followSslRedirects(false)
+                .readTimeout(15,TimeUnit.SECONDS).build();
+        return performAndroidTlsHack(client).newCall(request.build());
+    }
+
+    /**
+     * A client for the many requests of one file transfer. The per-call clients
+     * above each make a new TLS context, hence a new connection and handshake;
+     * this one keeps its connection from one chunk to the next.
+     */
+    public OkHttpClient fileTransferClient() {
+        return performAndroidTlsHack(httpClientLongConnectTimeout.newBuilder()
+                .connectionPool(new okhttp3.ConnectionPool(1, 30, TimeUnit.SECONDS))
+                .retryOnConnectionFailure(false).followRedirects(false).followSslRedirects(false)
+                .readTimeout(30, TimeUnit.SECONDS).writeTimeout(30, TimeUnit.SECONDS).build());
+    }
+
+    /** One chunk of a file for the host's Downloads folder; see HostFileUploadService. */
+    public okhttp3.Call fileUploadChunk(OkHttpClient client, String id, String name, long size, long offset,
+                                        byte[] data, int length, boolean last) throws IOException {
+        if (serverCert == null) throw new IOException("Pairing required");
+        HttpUrl.Builder url = getHttpsUrl(true).newBuilder().addPathSegment("host-file").addPathSegment("upload")
+                .addQueryParameter("id", id).addQueryParameter("offset", Long.toString(offset))
+                .addQueryParameter("last", last ? "1" : "0");
+        if (size >= 0) url.addQueryParameter("size", Long.toString(size));
+        // The host names the file when it creates it, with the first chunk.
+        if (offset == 0) url.addQueryParameter("name", name);
+        return client.newCall(new Request.Builder().url(url.build()).post(okhttp3.RequestBody.create(
+                data, okhttp3.MediaType.parse("application/octet-stream"), 0, length)).build());
+    }
+
+    /** Tells the host to drop an unfinished transfer and its partial file. */
+    public okhttp3.Call fileUploadDiscard(OkHttpClient client, String id) throws IOException {
+        if (serverCert == null) throw new IOException("Pairing required");
+        HttpUrl url = getHttpsUrl(true).newBuilder().addPathSegment("host-file").addPathSegment("discard")
+                .addQueryParameter("id", id).build();
+        return client.newCall(new Request.Builder().url(url).post(okhttp3.RequestBody.create(new byte[0], null)).build());
+    }
+
     public boolean quitApp() throws IOException, XmlPullParserException {
         String xmlStr = openHttpConnectionToString(httpClientLongConnectNoReadTimeout, getHttpsUrl(true), "cancel");
         if (getXmlString(xmlStr, "cancel", true).equals("0")) {
             return false;
         }
+
+        if ("1".equals(getXmlString(xmlStr, "cancel_complete", false))) return true;
 
         // Newer GFE versions will just return success even if quitting fails
         // if we're not the original requestor.

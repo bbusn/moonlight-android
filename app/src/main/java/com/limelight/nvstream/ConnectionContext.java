@@ -10,6 +10,10 @@ public class ConnectionContext {
     public ComputerDetails.AddressTuple serverAddress;
     public int httpsPort;
     public boolean isNvidiaServerSoftware;
+    public boolean microphoneSupported;
+    public boolean microphoneOpus;
+    public String microphoneToken;
+    public int microphonePort;
     public X509Certificate serverCert;
     public StreamConfiguration streamConfig;
     public NvConnectionListener connListener;

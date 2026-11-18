@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_copy">Copier</string>
+    <string name="floating_copy_failed">Copie impossible</string>
+    <string name="floating_copy_permission">Autoriser la copie de texte pour ce client dans Vibeshine.</string>
+    <string name="floating_paste">Coller</string>
+    <string name="floating_keyboard">Clavier virtuel</string>
+    <string name="floating_bitrate">Débit</string>
+    <string name="floating_resolution">Résolution</string>
+    <string name="floating_fps">Fréquence d’images</string>
+    <string name="floating_download">Télécharger un fichier</string>
+    <string name="floating_apply">Appliquer</string>
+    <string name="floating_quality_reconnect">Reconnexion vidéo brève.</string>
+    <string name="floating_fps_restart">Relance le flux sur le PC, ce qui prend quelques secondes.</string>
+    <string name="floating_quality_failed">Modification impossible</string>
+    <string name="floating_download_failed">Échec du téléchargement</string>
+    <string name="floating_fps_value">%1$d images/s</string>
+    <string name="floating_download_permission">Autoriser les téléchargements pour ce client dans Vibeshine.</string>
+    <string name="floating_control_click">Ctrl + clic = clic droit</string>
+    <string name="floating_upload">Envoyer un fichier</string>
+    <string name="floating_upload_permission">Autoriser les transferts de fichiers pour ce client dans Vibeshine.</string>
+    <string name="floating_upload_sending">Envoi de %1$s</string>
+    <string name="floating_upload_done">%1$s est dans les Téléchargements du PC</string>
+    <string name="floating_upload_failed">Échec de l’envoi</string>
+    <string name="floating_upload_picker_missing">Aucun sélecteur de fichiers n’est disponible sur cet appareil.</string>
+</resources>

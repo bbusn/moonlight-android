@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Bildschirmtastatur</string>
+    <string name="floating_bitrate">Bitrate</string>
+    <string name="floating_resolution">Auflösung</string>
+    <string name="floating_fps">Bildrate</string>
+    <string name="floating_download">Datei herunterladen</string>
+    <string name="floating_apply">Anwenden</string>
+    <string name="floating_quality_reconnect">Kurze Video-Neuverbindung.</string>
+    <string name="floating_quality_failed">Qualität konnte nicht geändert werden</string>
+    <string name="floating_download_failed">Download fehlgeschlagen</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Dateidownloads für diesen Client in Vibeshine erlauben.</string>
+</resources>

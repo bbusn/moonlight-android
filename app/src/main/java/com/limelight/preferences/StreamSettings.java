@@ -16,6 +16,7 @@ import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
 import android.preference.PreferenceFragment;
+import android.preference.PreferenceGroup;
 import android.preference.PreferenceManager;
 import android.preference.PreferenceScreen;
 import android.util.DisplayMetrics;
@@ -26,6 +27,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.widget.ListView;
+import android.widget.Toast;
 
 import com.limelight.LimeLog;
 import com.limelight.PcView;
@@ -36,6 +39,8 @@ import com.limelight.utils.UiHelper;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class StreamSettings extends Activity {
     private PreferenceConfiguration previousPrefs;
@@ -121,9 +126,182 @@ public class StreamSettings extends Activity {
         }
     }
 
-    public static class SettingsFragment extends PreferenceFragment {
+    public static class SettingsFragment extends PreferenceFragment implements SharedPreferences.OnSharedPreferenceChangeListener {
         private int nativeResolutionStartIndex = Integer.MAX_VALUE;
         private boolean nativeFramerateShown = false;
+
+        private void allowMultilineTitles(PreferenceGroup group) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                for (int i = 0; i < group.getPreferenceCount(); i++) {
+                    Preference preference = group.getPreference(i);
+                    preference.setSingleLineTitle(false);
+                    if (preference instanceof PreferenceGroup) {
+                        allowMultilineTitles((PreferenceGroup) preference);
+                    }
+                }
+            }
+        }
+
+        @Override
+        public void onResume() {
+            super.onResume();
+            PreferenceManager.getDefaultSharedPreferences(getActivity())
+                    .registerOnSharedPreferenceChangeListener(this);
+            updatePerformancePreferences();
+        }
+
+        @Override
+        public void onPause() {
+            PreferenceManager.getDefaultSharedPreferences(getActivity())
+                    .unregisterOnSharedPreferenceChangeListener(this);
+            super.onPause();
+        }
+
+        @Override
+        public void onSharedPreferenceChanged(SharedPreferences preferences, String key) {
+            updatePerformancePreferences();
+        }
+
+        private void updatePerformancePreferences() {
+            ((PerformancePreference) findPreference("performance_estimate")).refresh();
+            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
+            boolean automatic = "auto".equals(prefs.getString("list_vsync", "auto")) &&
+                    !(Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
+                            prefs.getBoolean("checkbox_async_lfr", false));
+            findPreference("frame_pacing").setSummary(automatic ? R.string.summary_frame_pacing : R.string.summary_pacing_override);
+
+            // A preset decides the quality and performance settings: they are
+            // shown greyed out, with their values, until the custom mode takes over.
+            boolean locked = PerformancePresets.isPreset(currentMode(prefs));
+            for (String key : PerformancePresets.KEYS) {
+                Preference preference = findPreference(key);
+                if (preference == null) {
+                    continue;
+                }
+                boolean applies = true;
+                if ("frame_pacing".equals(key)) {
+                    applies = automatic;
+                }
+                else if ("checkbox_async_lfr".equals(key)) {
+                    applies = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M;
+                }
+                else if (PerformancePresets.HDR.equals(key)) {
+                    applies = !PreferenceConfiguration.isShieldAtvFirmwareWithBrokenHdr();
+                }
+                preference.setEnabled(applies && !locked);
+            }
+        }
+
+        private static String currentMode(SharedPreferences prefs) {
+            return PerformancePresets.normalise(prefs.getString(PerformancePresets.PREFERENCE, PerformancePresets.CUSTOM));
+        }
+
+        private PerformancePresets.Device presetDevice() {
+            ListPreference resolutions = (ListPreference) findPreference(PreferenceConfiguration.RESOLUTION_PREF_STRING);
+            ListPreference frameRates = (ListPreference) findPreference(PreferenceConfiguration.FPS_PREF_STRING);
+            return new PerformancePresets.Device(
+                    strings(resolutions.getEntryValues()), strings(frameRates.getEntryValues()),
+                    findPreference(PerformancePresets.HDR) != null && !PreferenceConfiguration.isShieldAtvFirmwareWithBrokenHdr());
+        }
+
+        private static String[] strings(CharSequence[] values) {
+            String[] result = new String[values.length];
+            for (int i = 0; i < values.length; i++) {
+                result[i] = values[i].toString();
+            }
+            return result;
+        }
+
+        /** The current value of every setting the presets decide. */
+        static Map<String, Object> presetSettings(SharedPreferences prefs, Context context) {
+            Map<String, ?> stored = prefs.getAll();
+            Map<String, Object> values = new LinkedHashMap<>();
+            for (String key : PerformancePresets.KEYS) {
+                Object value = stored.get(key);
+                if (PerformancePresets.BITRATE.equals(key) && !(value instanceof Integer)) {
+                    value = PreferenceConfiguration.readPreferences(context).bitrate;
+                }
+                if (value != null) {
+                    values.put(key, value);
+                }
+            }
+            return values;
+        }
+
+        /** Store these settings and show them, without the dialogs and bitrate resets of a manual change. */
+        private void applyPresetSettings(Map<String, Object> values, SharedPreferences.Editor editor) {
+            for (Map.Entry<String, Object> entry : values.entrySet()) {
+                Preference preference = findPreference(entry.getKey());
+                Object value = entry.getValue();
+                if (value instanceof Boolean) {
+                    editor.putBoolean(entry.getKey(), (Boolean) value);
+                    if (preference instanceof CheckBoxPreference) {
+                        ((CheckBoxPreference) preference).setChecked((Boolean) value);
+                    }
+                }
+                else if (value instanceof Integer) {
+                    editor.putInt(entry.getKey(), (Integer) value);
+                    if (preference instanceof SeekBarPreference) {
+                        ((SeekBarPreference) preference).setProgress((Integer) value);
+                    }
+                }
+                else if (value instanceof String) {
+                    if (preference instanceof ListPreference) {
+                        ListPreference list = (ListPreference) preference;
+                        // A value this device does not offer (a saved resolution after a display change) is left out.
+                        if (list.findIndexOfValue((String) value) < 0) {
+                            continue;
+                        }
+                        list.setValue((String) value);
+                    }
+                    editor.putString(entry.getKey(), (String) value);
+                }
+            }
+        }
+
+        private void chooseMode(String mode) {
+            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
+            String previous = currentMode(prefs);
+            if (mode.equals(previous)) {
+                return;
+            }
+            SharedPreferences.Editor editor = prefs.edit();
+            if (PerformancePresets.CUSTOM.equals(previous)) {
+                // Kept so that a preset tried by mistake does not cost the user their own values.
+                editor.putString(PerformancePresets.SAVED_CUSTOM_PREFERENCE,
+                        PerformancePresets.encode(presetSettings(prefs, getActivity())));
+            }
+            if (PerformancePresets.isPreset(mode)) {
+                applyPresetSettings(presetValues(mode), editor);
+            }
+            // The custom mode starts from the values of the mode it replaces.
+            editor.putString(PerformancePresets.PREFERENCE, mode).apply();
+            updatePerformancePreferences();
+        }
+
+        private static final PerformancePresets.DefaultBitrate BITRATE_TABLE = new PerformancePresets.DefaultBitrate() {
+            @Override
+            public int kbps(String resolution, String fps) {
+                return PreferenceConfiguration.getDefaultBitrate(resolution, fps);
+            }
+        };
+
+        private Map<String, Object> presetValues(String mode) {
+            return PerformancePresets.values(mode, presetDevice(), BITRATE_TABLE);
+        }
+
+        private void restoreCustomValues() {
+            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
+            Map<String, Object> saved = PerformancePresets.decode(prefs.getString(PerformancePresets.SAVED_CUSTOM_PREFERENCE, null));
+            if (saved.isEmpty() || PerformancePresets.isPreset(currentMode(prefs))) {
+                return;
+            }
+            SharedPreferences.Editor editor = prefs.edit();
+            applyPresetSettings(saved, editor);
+            editor.remove(PerformancePresets.SAVED_CUSTOM_PREFERENCE).apply();
+            updatePerformancePreferences();
+            Toast.makeText(getActivity(), R.string.mode_custom_restored, Toast.LENGTH_SHORT).show();
+        }
 
         private void setValue(String preferenceKey, String value) {
             ListPreference pref = (ListPreference) findPreference(preferenceKey);
@@ -267,6 +445,11 @@ public class StreamSettings extends Activity {
         public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
             View view = super.onCreateView(inflater, container, savedInstanceState);
             UiHelper.applyStatusBarPadding(view);
+            // The mode buttons live inside a row: let a keyboard or a remote reach them.
+            View list = view.findViewById(android.R.id.list);
+            if (list instanceof ListView) {
+                ((ListView) list).setItemsCanFocus(true);
+            }
             return view;
         }
 
@@ -276,6 +459,13 @@ public class StreamSettings extends Activity {
 
             addPreferencesFromResource(R.xml.preferences);
             PreferenceScreen screen = getPreferenceScreen();
+            allowMultilineTitles(screen);
+
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+                Preference async = findPreference("checkbox_async_lfr");
+                async.setEnabled(false);
+                async.setSummary(R.string.summary_async_unavailable);
+            }
 
             // hide on-screen controls category on non touch screen devices
             if (!getActivity().getPackageManager().hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)) {
@@ -289,7 +479,7 @@ public class StreamSettings extends Activity {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
                     getActivity().getPackageManager().hasSystemFeature("com.nvidia.feature.shield")) {
                 PreferenceCategory category =
-                        (PreferenceCategory) findPreference("category_input_settings");
+                        (PreferenceCategory) findPreference("category_mouse_settings");
                 category.removePreference(findPreference("checkbox_absolute_mouse_mode"));
             }
 
@@ -521,31 +711,10 @@ public class StreamSettings extends Activity {
                 addNativeResolutionEntries(width, height, false);
             }
 
-            if (!PreferenceConfiguration.readPreferences(this.getActivity()).unlockFps) {
-                // We give some extra room in case the FPS is rounded down
-                if (maxSupportedFps < 118) {
-                    removeValue(PreferenceConfiguration.FPS_PREF_STRING, "120", new Runnable() {
-                        @Override
-                        public void run() {
-                            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(SettingsFragment.this.getActivity());
-                            setValue(PreferenceConfiguration.FPS_PREF_STRING, "90");
-                            resetBitrateToDefault(prefs, null, null);
-                        }
-                    });
-                }
-                if (maxSupportedFps < 88) {
-                    // 1080p is unsupported
-                    removeValue(PreferenceConfiguration.FPS_PREF_STRING, "90", new Runnable() {
-                        @Override
-                        public void run() {
-                            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(SettingsFragment.this.getActivity());
-                            setValue(PreferenceConfiguration.FPS_PREF_STRING, "60");
-                            resetBitrateToDefault(prefs, null, null);
-                        }
-                    });
-                }
-                // Never remove 30 FPS or 60 FPS
-            }
+            // 90 and 120 FPS stay selectable whatever the display reports. Tablets that
+            // expose only 60 Hz modes until their own smoothness setting is raised would
+            // otherwise never offer them, and a stream faster than the panel still shows
+            // the newest frame at each refresh.
             addNativeFrameRateEntry(maxSupportedFps);
 
             // Android L introduces the drop duplicate behavior of releaseOutputBuffer()
@@ -576,7 +745,7 @@ public class StreamSettings extends Activity {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
                 LimeLog.info("Excluding HDR toggle based on OS");
                 PreferenceCategory category =
-                        (PreferenceCategory) findPreference("category_advanced_settings");
+                        (PreferenceCategory) findPreference("category_video_settings");
                 category.removePreference(findPreference("checkbox_enable_hdr"));
             }
             else {
@@ -597,17 +766,17 @@ public class StreamSettings extends Activity {
                 if (!foundHdr10) {
                     LimeLog.info("Excluding HDR toggle based on display capabilities");
                     PreferenceCategory category =
-                            (PreferenceCategory) findPreference("category_advanced_settings");
+                            (PreferenceCategory) findPreference("category_video_settings");
                     category.removePreference(findPreference("checkbox_enable_hdr"));
                 }
                 else if (PreferenceConfiguration.isShieldAtvFirmwareWithBrokenHdr()) {
                     LimeLog.info("Disabling HDR toggle on old broken SHIELD TV firmware");
                     PreferenceCategory category =
-                            (PreferenceCategory) findPreference("category_advanced_settings");
+                            (PreferenceCategory) findPreference("category_video_settings");
                     CheckBoxPreference hdrPref = (CheckBoxPreference) category.findPreference("checkbox_enable_hdr");
                     hdrPref.setEnabled(false);
                     hdrPref.setChecked(false);
-                    hdrPref.setSummary("Update the firmware on your NVIDIA SHIELD Android TV to enable HDR");
+                    hdrPref.setSummary(R.string.summary_hdr_firmware);
                 }
             }
 
@@ -667,6 +836,35 @@ public class StreamSettings extends Activity {
                     return true;
                 }
             });
+
+            ((PerformancePreference) findPreference("performance_estimate")).setGaugeAnchors(
+                    PerformancePresets.anchors(presetDevice(), BITRATE_TABLE));
+            ((PerformancePreference) findPreference("performance_estimate")).setModeListener(new PerformancePreference.ModeListener() {
+                @Override
+                public void onModeChosen(String mode) {
+                    chooseMode(mode);
+                }
+
+                @Override
+                public void onRestoreCustomValues() {
+                    restoreCustomValues();
+                }
+            });
+
+            // A preset stays what its name says: after an update that changed it,
+            // or on another display, its values are brought back in line.
+            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
+            String mode = currentMode(prefs);
+            if (PerformancePresets.isPreset(mode)) {
+                Map<String, Object> wanted = presetValues(mode);
+                Map<String, Object> current = presetSettings(prefs, getActivity());
+                wanted.entrySet().removeAll(current.entrySet());
+                if (!wanted.isEmpty()) {
+                    SharedPreferences.Editor editor = prefs.edit();
+                    applyPresetSettings(wanted, editor);
+                    editor.apply();
+                }
+            }
         }
     }
 }

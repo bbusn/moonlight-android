@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight konnte das Streaming vom PC nicht starten. Prüfe, ob der PC erreichbar ist und Sunshine oder Apollo läuft.</string>
+    <string name="stream_error_lost">Die Verbindung zum PC wurde unterbrochen. Prüfe das Netzwerk und ob Sunshine oder Apollo noch läuft.</string>
+    <string name="stream_error_timeout">Der PC hat nicht rechtzeitig geantwortet. Prüfe das Netzwerk und versuche es erneut.</string>
+    <string name="stream_error_refused">Der PC hat die Verbindung abgelehnt. Stelle sicher, dass Sunshine oder Apollo läuft.</string>
+    <string name="stream_error_reset">Die Verbindung wurde vom PC oder vom Netzwerk geschlossen. Starte die Sitzung erneut.</string>
+    <string name="stream_error_unreachable">Der PC ist aus diesem Netzwerk nicht erreichbar. Prüfe seine Adresse und deine Netzwerkverbindung.</string>
+    <string name="stream_error_audio">Moonlight konnte die Audiowiedergabe auf diesem Gerät nicht starten. Prüfe die Audioausgabe und versuche es erneut.</string>
+</resources>

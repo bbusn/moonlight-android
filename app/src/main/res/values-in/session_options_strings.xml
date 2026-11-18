@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Keyboard virtual</string>
+    <string name="floating_bitrate">Bitrate</string>
+    <string name="floating_resolution">Resolusi</string>
+    <string name="floating_fps">Laju bingkai</string>
+    <string name="floating_download">Unduh berkas</string>
+    <string name="floating_apply">Terapkan</string>
+    <string name="floating_quality_reconnect">Video tersambung ulang sebentar.</string>
+    <string name="floating_quality_failed">Kualitas tidak dapat diubah</string>
+    <string name="floating_download_failed">Unduhan gagal</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Izinkan unduhan berkas untuk klien ini di Vibeshine.</string>
+</resources>

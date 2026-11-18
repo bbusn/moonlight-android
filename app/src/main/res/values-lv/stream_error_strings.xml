@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight neizdevās sākt straumēšanu no datora. Pārbaudiet, vai dators ir sasniedzams un darbojas Sunshine vai Apollo.</string>
+    <string name="stream_error_lost">Savienojums ar datoru tika pārtraukts. Pārbaudiet tīklu un pārliecinieties, ka Sunshine vai Apollo joprojām darbojas.</string>
+    <string name="stream_error_timeout">Dators neatbildēja laikā. Pārbaudiet tīklu un mēģiniet vēlreiz.</string>
+    <string name="stream_error_refused">Dators noraidīja savienojumu. Pārliecinieties, ka darbojas Sunshine vai Apollo.</string>
+    <string name="stream_error_reset">Dators vai tīkls aizvēra savienojumu. Sāciet sesiju vēlreiz.</string>
+    <string name="stream_error_unreachable">Dators nav sasniedzams no šī tīkla. Pārbaudiet tā adresi un savu tīkla savienojumu.</string>
+    <string name="stream_error_audio">Moonlight neizdevās sākt skaņas atskaņošanu šajā ierīcē. Pārbaudiet skaņas izvadi un mēģiniet vēlreiz.</string>
+</resources>

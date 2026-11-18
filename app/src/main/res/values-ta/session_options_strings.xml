@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">மெய்நிகர் விசைப்பலகை</string>
+    <string name="floating_bitrate">பிட் வீதம்</string>
+    <string name="floating_resolution">தெளிவுத்திறன்</string>
+    <string name="floating_fps">பிரேம் வீதம்</string>
+    <string name="floating_download">கோப்பைப் பதிவிறக்கு</string>
+    <string name="floating_apply">பயன்படுத்து</string>
+    <string name="floating_quality_reconnect">காணொளி சிறிது நேரம் மீண்டும் இணையும்.</string>
+    <string name="floating_quality_failed">தரத்தை மாற்ற முடியவில்லை</string>
+    <string name="floating_download_failed">பதிவிறக்கம் தோல்வி</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Vibeshine இல் இந்தக் கிளையண்டுக்கு கோப்புப் பதிவிறக்கங்களை அனுமதிக்கவும்.</string>
+</resources>

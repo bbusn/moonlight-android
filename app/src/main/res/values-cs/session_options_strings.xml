@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Virtuální klávesnice</string>
+    <string name="floating_bitrate">Datový tok</string>
+    <string name="floating_resolution">Rozlišení</string>
+    <string name="floating_fps">Snímková frekvence</string>
+    <string name="floating_download">Stáhnout soubor</string>
+    <string name="floating_apply">Použít</string>
+    <string name="floating_quality_reconnect">Krátké opětovné připojení videa.</string>
+    <string name="floating_quality_failed">Kvalitu nelze změnit</string>
+    <string name="floating_download_failed">Stahování selhalo</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Povolte tomuto klientovi stahování souborů ve Vibeshine.</string>
+</resources>

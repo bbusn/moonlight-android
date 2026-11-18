@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Teclado virtual</string>
+    <string name="floating_bitrate">Taxa de bits</string>
+    <string name="floating_resolution">Resolução</string>
+    <string name="floating_fps">Taxa de fotogramas</string>
+    <string name="floating_download">Transferir um ficheiro</string>
+    <string name="floating_apply">Aplicar</string>
+    <string name="floating_quality_reconnect">Breve reconexão do vídeo.</string>
+    <string name="floating_quality_failed">Não foi possível alterar a qualidade</string>
+    <string name="floating_download_failed">Falha na transferência</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Permita transferências para este cliente no Vibeshine.</string>
+</resources>

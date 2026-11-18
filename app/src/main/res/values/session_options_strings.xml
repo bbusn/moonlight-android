@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_copy">Copy</string>
+    <string name="floating_copy_failed">Unable to copy</string>
+    <string name="floating_copy_permission">Allow copying text for this client in Vibeshine.</string>
+    <string name="floating_paste">Paste</string>
+    <string name="floating_keyboard">Virtual keyboard</string>
+    <string name="floating_bitrate">Bitrate</string>
+    <string name="floating_resolution">Resolution</string>
+    <string name="floating_fps">Frame rate</string>
+    <string name="floating_download">Download a file</string>
+    <string name="floating_apply">Apply</string>
+    <string name="floating_quality_reconnect">Briefly reconnects the video.</string>
+    <string name="floating_fps_restart">Restarts the stream on the PC, which takes a few seconds.</string>
+    <string name="floating_quality_failed">Unable to change quality</string>
+    <string name="floating_download_failed">Download failed</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Allow file downloads for this client in Vibeshine.</string>
+    <string name="floating_control_click">Ctrl + click = right click</string>
+    <string name="floating_upload">Send a file</string>
+    <string name="floating_upload_permission">Allow file transfers for this client in Vibeshine.</string>
+    <string name="floating_upload_sending">Sending %1$s</string>
+    <string name="floating_upload_done">%1$s is in the PC’s Downloads folder</string>
+    <string name="floating_upload_failed">Sending failed</string>
+    <string name="floating_upload_picker_missing">No file picker is available on this device.</string>
+</resources>

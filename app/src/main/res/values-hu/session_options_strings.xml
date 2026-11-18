@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_keyboard">Virtuális billentyűzet</string>
+    <string name="floating_bitrate">Bitráta</string>
+    <string name="floating_resolution">Felbontás</string>
+    <string name="floating_fps">Képkockasebesség</string>
+    <string name="floating_download">Fájl letöltése</string>
+    <string name="floating_apply">Alkalmaz</string>
+    <string name="floating_quality_reconnect">A videó rövid újracsatlakozása.</string>
+    <string name="floating_quality_failed">A minőség nem módosítható</string>
+    <string name="floating_download_failed">Sikertelen letöltés</string>
+    <string name="floating_fps_value">%1$d FPS</string>
+    <string name="floating_download_permission">Engedélyezze a fájlletöltést ennél az ügyfélnél a Vibeshine-ban.</string>
+</resources>

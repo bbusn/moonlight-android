@@ -1,0 +1,11 @@
+<resources>
+    <string name="microphone_title">Microphone</string>
+    <string name="microphone_on">On</string>
+    <string name="microphone_off">Off</string>
+    <string name="microphone_reconnecting">Connecting…</string>
+    <string name="microphone_permission">Microphone permission required</string>
+    <string name="microphone_busy">Microphone in use</string>
+    <string name="microphone_unavailable">Apollo Microphone unavailable</string>
+    <string name="microphone_allow">Allow</string>
+    <string name="microphone_retry">Retry</string>
+</resources>

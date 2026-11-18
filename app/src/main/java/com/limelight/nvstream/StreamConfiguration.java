@@ -14,10 +14,12 @@ public class StreamConfiguration {
     private int width, height;
     private int refreshRate;
     private int launchRefreshRate;
+    private boolean freshSession;
     private int clientRefreshRateX100;
     private int bitrate;
     private boolean sops;
     private boolean enableAdaptiveResolution;
+    private int streamOptions;
     private boolean playLocalAudio;
     private int maxPacketSize;
     private int remote;
@@ -57,6 +59,16 @@ public class StreamConfiguration {
             config.launchRefreshRate = refreshRate;
             return this;
         }
+
+        /**
+         * This stream replaces one that has just been left to change its frame rate.
+         * The host sets its display and its frame limiter from the frame rate of a
+         * session when that session starts, not when a client comes back to it.
+         */
+        public StreamConfiguration.Builder setFreshSession(boolean freshSession) {
+            config.freshSession = freshSession;
+            return this;
+        }
         
         public StreamConfiguration.Builder setBitrate(int bitrate) {
             config.bitrate = bitrate;
@@ -70,6 +82,12 @@ public class StreamConfiguration {
         
         public StreamConfiguration.Builder enableAdaptiveResolution(boolean enable) {
             config.enableAdaptiveResolution = enable;
+            return this;
+        }
+
+        /** What this client can do for the stream beyond the protocol; see STREAM_OPTION_*. */
+        public StreamConfiguration.Builder setStreamOptions(int options) {
+            config.streamOptions = options;
             return this;
         }
         
@@ -165,6 +183,10 @@ public class StreamConfiguration {
     public int getLaunchRefreshRate() {
         return launchRefreshRate;
     }
+
+    public boolean getFreshSession() {
+        return freshSession;
+    }
     
     public int getBitrate() {
         return bitrate;
@@ -184,6 +206,32 @@ public class StreamConfiguration {
     
     public boolean getAdaptiveResolutionEnabled() {
         return enableAdaptiveResolution;
+    }
+
+    /**
+     * The decoder follows changes of the encoded size: the host may encode fewer
+     * pixels than negotiated while the stream is short of bits, and the picture is
+     * stretched back here. Sent as the streamOptions argument of the launch request.
+     */
+    public static final int STREAM_OPTION_ADAPTIVE_RESOLUTION = 0x1;
+
+    /**
+     * A data packet rebuilt from parity takes the length of the packets of its block
+     * rather than the negotiated one: the host may size each frame's packets evenly
+     * instead of zero-filling the last one. Always true of this client.
+     */
+    public static final int STREAM_OPTION_EQUAL_PACKETS = 0x2;
+
+    /**
+     * Quality cap asked of the host, 0 to 3 in bits 4 and 5: bits it would spend
+     * past the point where the picture stops improving are left unsent.
+     */
+    public static int streamOptionQualityCap(int level) {
+        return (Math.max(0, Math.min(3, level)) & 0x3) << 4;
+    }
+
+    public int getStreamOptions() {
+        return streamOptions;
     }
     
     public boolean getPlayLocalAudio() {

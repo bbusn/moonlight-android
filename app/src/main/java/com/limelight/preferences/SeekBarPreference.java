@@ -68,6 +68,12 @@ public class SeekBarPreference extends DialogPreference
     }
 
     @Override
+    protected void onBindView(View view) {
+        super.onBindView(view);
+        SettingEffects.bind(this, view);
+    }
+
+    @Override
     protected View onCreateDialogView() {
 
         LinearLayout.LayoutParams params;
@@ -170,6 +176,13 @@ public class SeekBarPreference extends DialogPreference
     }
     public int getProgress() {
         return currentValue;
+    }
+
+    /** The stored value as the dialog shows it, such as "2.0 Mbps". */
+    String valueText() {
+        String t = divisor != 1 ?
+                String.format((Locale) null, "%.1f", currentValue / (float) divisor) : String.valueOf(currentValue);
+        return suffix == null ? t : t.concat(suffix.length() > 1 ? " " + suffix : suffix);
     }
 
     @Override
