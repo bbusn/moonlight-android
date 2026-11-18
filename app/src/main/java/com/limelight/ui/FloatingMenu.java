@@ -1,0 +1,462 @@
+package com.limelight.ui;
+
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.provider.Settings;
+import android.util.AttributeSet;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.WindowInsets;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.Switch;
+import android.widget.TextView;
+
+import com.limelight.R;
+
+/** In-activity controls: no Android overlay permission, and no touch reaches the stream below. */
+public final class FloatingMenu extends FrameLayout {
+    public interface Listener {
+        void onMenuChanged(boolean open);
+        void onTaskManager();
+        void onCursorChanged(boolean visible);
+        void onTouchChanged(TouchMode mode);
+        void onDisconnect();
+        void onCloseSession();
+    }
+
+    private final SharedPreferences preferences;
+    private final ImageButton bubble;
+    private final View scrim;
+    private final LinearLayout sheet;
+    private final ScrollView scroll;
+    private final LinearLayout sessionActions;
+    private final LinearLayout content;
+    private Listener listener;
+    private boolean open;
+    private boolean available;
+    private boolean cursorSupported;
+    private boolean cursorVisible = true;
+    private TouchMode touchMode = TouchMode.TRACKPAD;
+    private boolean dragging;
+    private boolean touched;
+    private float downX, downY, originX, originY;
+    private int placedWidth, placedHeight;
+    private int leftInset, topInset, rightInset, bottomInset;
+
+    public FloatingMenu(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        preferences = context.getSharedPreferences("FloatingMenu", Context.MODE_PRIVATE);
+        setElevation(dp(16));
+
+        scrim = new View(context);
+        scrim.setBackgroundColor(0x66000000);
+        scrim.setOnClickListener(view -> close());
+        addView(scrim, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+
+        sheet = new LinearLayout(context);
+        sheet.setOrientation(LinearLayout.VERTICAL);
+        sheet.setElevation(dp(8));
+        sheet.setBackground(background(dp(4)));
+        sheet.setPadding(dp(16), dp(12), dp(16), dp(16));
+        sheet.setClickable(true);
+        LayoutParams sheetParams = new LayoutParams(dp(360), LayoutParams.WRAP_CONTENT,
+                Gravity.END | Gravity.CENTER_VERTICAL);
+        sheetParams.setMargins(dp(16), dp(16), dp(16), dp(16));
+        addView(sheet, sheetParams);
+        scroll = new ScrollView(context);
+        scroll.setFillViewport(false);
+        content = new LinearLayout(context);
+        content.setOrientation(LinearLayout.VERTICAL);
+        scroll.addView(content);
+        sheet.addView(scroll, new LinearLayout.LayoutParams(-1, -2, 1));
+        sessionActions = new LinearLayout(context);
+        sessionActions.setOrientation(LinearLayout.VERTICAL);
+        sessionActions.setVisibility(GONE);
+        sheet.addView(sessionActions, new LinearLayout.LayoutParams(-1, -2));
+
+        bubble = new ImageButton(context);
+        bubble.setId(R.id.floatingMenuButton);
+        bubble.setImageResource(R.drawable.ic_floating_menu);
+        bubble.setBackground(background(dp(28)));
+        bubble.setColorFilter(color(android.R.attr.textColorPrimary));
+        bubble.setPadding(dp(14), dp(14), dp(14), dp(14));
+        bubble.setAlpha(0.65f);
+        bubble.setElevation(dp(10));
+        bubble.setContentDescription(context.getString(R.string.floating_menu_open));
+        bubble.setOnClickListener(view -> {
+            if (open) {
+                close();
+            } else {
+                show();
+            }
+        });
+        bubble.setOnTouchListener(this::moveBubble);
+        addView(bubble, new LayoutParams(dp(52), dp(52)));
+        scrim.setVisibility(GONE);
+        sheet.setVisibility(GONE);
+    }
+
+    public void setListener(Listener listener) {
+        this.listener = listener;
+    }
+
+    public void update(boolean available, boolean cursorSupported, boolean cursorVisible, TouchMode mode) {
+        this.available = available;
+        this.cursorSupported = cursorSupported;
+        this.cursorVisible = cursorVisible;
+        this.touchMode = mode;
+        if (open) {
+            buildMenu();
+        }
+    }
+
+    public boolean isOpen() {
+        return open;
+    }
+
+    public void show() {
+        if (getVisibility() != VISIBLE || open) {
+            return;
+        }
+        open = true;
+        if (listener != null) {
+            listener.onMenuChanged(true);
+        }
+        buildMenu();
+        scrim.setVisibility(VISIBLE);
+        sheet.setVisibility(VISIBLE);
+        // Keep a saved position from covering an action or the title while the sheet is open.
+        bubble.setVisibility(INVISIBLE);
+        scroll.scrollTo(0, 0);
+        bubble.setContentDescription(getContext().getString(R.string.floating_menu_close));
+        boolean animate = Build.VERSION.SDK_INT >= 26 ? ValueAnimator.areAnimatorsEnabled() :
+                Settings.Global.getFloat(getContext().getContentResolver(),
+                        Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0;
+        if (animate) {
+            sheet.setAlpha(0f);
+            float direction = getLayoutDirection() == LAYOUT_DIRECTION_RTL ? -1 : 1;
+            sheet.setTranslationX(direction * dp(120));
+            sheet.animate().alpha(1f).translationX(0f).setDuration(250)
+                    .setInterpolator(new DecelerateInterpolator()).start();
+        }
+        content.getChildAt(0).requestFocus();
+    }
+
+    public void close() {
+        if (!open) {
+            return;
+        }
+        open = false;
+        sheet.animate().cancel();
+        sheet.setAlpha(1f);
+        sheet.setTranslationX(0f);
+        sheet.setVisibility(GONE);
+        scrim.setVisibility(GONE);
+        bubble.setVisibility(VISIBLE);
+        bubble.setContentDescription(getContext().getString(R.string.floating_menu_open));
+        if (listener != null) {
+            listener.onMenuChanged(false);
+        }
+    }
+
+    private void buildMenu() {
+        content.removeAllViews();
+        header(R.string.floating_menu_title, false);
+        Button task = action(R.string.floating_menu_task_manager);
+        task.setEnabled(available);
+        setIcon(task, R.drawable.ic_floating_task_manager);
+        task.setOnClickListener(view -> {
+            close();
+            if (listener != null) {
+                listener.onTaskManager();
+            }
+        });
+
+        Switch cursor = new Switch(getContext());
+        cursor.setId(R.id.floatingCursor);
+        cursor.setText(R.string.floating_menu_cursor);
+        cursor.setTextSize(16);
+        cursor.setPadding(dp(12), dp(8), dp(12), dp(8));
+        cursor.setMinHeight(dp(56));
+        cursor.setChecked(cursorVisible);
+        cursor.setEnabled(available && cursorSupported);
+        setIcon(cursor, R.drawable.ic_floating_cursor);
+        cursor.setOnCheckedChangeListener((view, checked) -> {
+            if (listener != null) {
+                listener.onCursorChanged(checked);
+            }
+        });
+        content.addView(cursor, new LinearLayout.LayoutParams(-1, -2));
+        if (!cursorSupported && available) {
+            TextView hint = new TextView(getContext());
+            hint.setText(R.string.floating_menu_cursor_unavailable);
+            hint.setPadding(dp(12), 0, dp(12), dp(8));
+            content.addView(hint);
+        }
+
+        Button touch = action(R.string.floating_menu_touch);
+        touch.setId(R.id.floatingTouch);
+        touch.setEnabled(available);
+        setIcon(touch, R.drawable.ic_floating_touch);
+        String label = getContext().getString(R.string.floating_menu_touch) + " · " +
+                getContext().getString(modeLabel(touchMode));
+        touch.setText(label);
+        touch.setOnClickListener(view -> buildModes());
+        buildSessionActions();
+    }
+
+    private void buildSessionActions() {
+        sessionActions.removeAllViews();
+        sessionActions.setVisibility(VISIBLE);
+        View divider = new View(getContext());
+        divider.setBackgroundColor(color(android.R.attr.textColorSecondary));
+        divider.setAlpha(0.25f);
+        LinearLayout.LayoutParams dividerParams = new LinearLayout.LayoutParams(-1, dp(1));
+        dividerParams.setMargins(dp(12), dp(8), dp(12), dp(4));
+        sessionActions.addView(divider, dividerParams);
+
+        LinearLayout actions = new LinearLayout(getContext());
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        Button disconnect = sessionAction(R.string.floating_menu_disconnect, Gravity.START);
+        disconnect.setEnabled(true); // Also allow cancelling a connection that is still starting.
+        disconnect.setId(R.id.floatingDisconnect);
+        disconnect.setOnClickListener(view -> {
+            if (listener != null) listener.onDisconnect();
+        });
+        actions.addView(disconnect, new LinearLayout.LayoutParams(0, -2, 1));
+        Button quit = sessionAction(R.string.floating_menu_close_session, Gravity.END);
+        quit.setId(R.id.floatingCloseSession);
+        quit.setOnClickListener(view -> {
+            if (listener != null) listener.onCloseSession();
+        });
+        actions.addView(quit, new LinearLayout.LayoutParams(0, -2, 1));
+        sessionActions.addView(actions, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    private Button sessionAction(int label, int gravity) {
+        Button button = new Button(getContext());
+        button.setText(label);
+        button.setAllCaps(false);
+        button.setTextSize(14);
+        button.setGravity(gravity | Gravity.CENTER_VERTICAL);
+        button.setMinWidth(0);
+        button.setMinHeight(dp(56));
+        button.setPadding(dp(12), dp(8), dp(12), dp(8));
+        button.setBackgroundResource(selectable());
+        button.setEnabled(available);
+        return button;
+    }
+
+    private void buildModes() {
+        content.removeAllViews();
+        sessionActions.setVisibility(GONE);
+        header(R.string.floating_menu_touch, true);
+        for (TouchMode mode : TouchMode.values()) {
+            Button choice = action(modeLabel(mode));
+            choice.setSelected(mode == touchMode);
+            choice.setOnClickListener(view -> {
+                touchMode = mode;
+                if (listener != null) {
+                    listener.onTouchChanged(mode);
+                }
+                buildMenu();
+            });
+        }
+    }
+
+    private void header(int title, boolean back) {
+        LinearLayout row = new LinearLayout(getContext());
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView label = new TextView(getContext());
+        label.setText(title);
+        label.setTextAppearance(getContext(), android.R.style.TextAppearance_Material_Title);
+        label.setPadding(dp(12), dp(8), 0, dp(8));
+        row.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
+        ImageButton close = new ImageButton(getContext());
+        close.setImageResource(back ? R.drawable.ic_floating_back : R.drawable.ic_floating_close);
+        close.setColorFilter(color(android.R.attr.textColorPrimary));
+        close.setBackgroundResource(selectable());
+        close.setContentDescription(getContext().getString(back ?
+                R.string.floating_menu_back : R.string.floating_menu_close));
+        close.setOnClickListener(view -> {
+            if (back) {
+                buildMenu();
+            } else {
+                close();
+            }
+        });
+        row.addView(close, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        content.addView(row, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    private Button action(int label) {
+        Button button = new Button(getContext());
+        button.setText(label);
+        button.setAllCaps(false);
+        button.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        button.setTextSize(16);
+        button.setMinHeight(dp(56));
+        button.setPadding(dp(12), dp(10), dp(12), dp(10));
+        button.setBackgroundResource(selectable());
+        content.addView(button, new LinearLayout.LayoutParams(-1, -2));
+        return button;
+    }
+
+    private void setIcon(TextView row, int resource) {
+        Drawable icon = getContext().getDrawable(resource).mutate();
+        android.content.res.TypedArray attributes = getContext().obtainStyledAttributes(
+                new int[] {android.R.attr.textColorPrimary});
+        icon.setTintList(attributes.getColorStateList(0));
+        attributes.recycle();
+        icon.setBounds(0, 0, dp(24), dp(24));
+        row.setCompoundDrawablesRelative(icon, null, null, null);
+        row.setCompoundDrawablePadding(dp(12));
+    }
+
+    public static int modeLabel(TouchMode mode) {
+        switch (mode) {
+            case MULTI_TOUCH: return R.string.floating_touch_multi;
+            case DIRECT: return R.string.floating_touch_direct;
+            case TRACKPAD: return R.string.floating_touch_trackpad;
+            case TRACKPAD_NATURAL: return R.string.floating_touch_natural;
+            case DISABLED: return R.string.floating_touch_disabled;
+            case DIRECT_SWAPPED: return R.string.floating_touch_swapped;
+            default: throw new IllegalArgumentException();
+        }
+    }
+
+    private boolean moveBubble(View view, MotionEvent event) {
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                touched = true;
+                dragging = false;
+                downX = event.getRawX();
+                downY = event.getRawY();
+                originX = bubble.getX();
+                originY = bubble.getY();
+                bubble.setAlpha(1f);
+                getParent().requestDisallowInterceptTouchEvent(true);
+                return true;
+            case MotionEvent.ACTION_MOVE:
+                int slop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
+                dragging |= Math.hypot(event.getRawX() - downX, event.getRawY() - downY) > slop;
+                if (dragging) {
+                    bubble.setX(leftInset + FloatingPosition.clamp(originX + event.getRawX() - downX - leftInset, roomX()));
+                    bubble.setY(topInset + FloatingPosition.clamp(originY + event.getRawY() - downY - topInset, roomY()));
+                }
+                return true;
+            case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_CANCEL:
+                boolean sizeChanged = placedWidth != getWidth() || placedHeight != getHeight();
+                if (dragging && !sizeChanged) {
+                    preferences.edit()
+                            .putFloat(spotKey("x"), FloatingPosition.fraction(bubble.getX() - leftInset, roomX()))
+                            .putFloat(spotKey("y"), FloatingPosition.fraction(bubble.getY() - topInset, roomY()))
+                            .apply();
+                } else if (!dragging && event.getActionMasked() == MotionEvent.ACTION_UP) {
+                    bubble.performClick();
+                }
+                touched = false;
+                dragging = false;
+                bubble.setAlpha(0.65f);
+                getParent().requestDisallowInterceptTouchEvent(false);
+                if (sizeChanged) {
+                    requestLayout();
+                }
+                return true;
+            default: return true;
+        }
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        requestApplyInsets();
+    }
+
+    @Override
+    protected void onMeasure(int widthSpec, int heightSpec) {
+        LayoutParams params = (LayoutParams) sheet.getLayoutParams();
+        params.width = Math.max(0, Math.min(dp(360), MeasureSpec.getSize(widthSpec) - dp(32) - leftInset - rightInset));
+        super.onMeasure(widthSpec, heightSpec);
+    }
+
+    @Override
+    protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+        super.onLayout(changed, left, top, right, bottom);
+        if (!touched && (placedWidth != getWidth() || placedHeight != getHeight())) {
+            placedWidth = getWidth();
+            placedHeight = getHeight();
+            bubble.setX(leftInset + FloatingPosition.pixels(preferences.getFloat(spotKey("x"), -1), roomX(), 0));
+            bubble.setY(topInset + FloatingPosition.pixels(preferences.getFloat(spotKey("y"), -1), roomY(), 0.25f));
+        }
+    }
+
+    @Override
+    public WindowInsets onApplyWindowInsets(WindowInsets insets) {
+        leftInset = insets.getStableInsetLeft();
+        topInset = insets.getStableInsetTop();
+        rightInset = insets.getStableInsetRight();
+        bottomInset = insets.getStableInsetBottom();
+        if (Build.VERSION.SDK_INT >= 28 && insets.getDisplayCutout() != null) {
+            leftInset = Math.max(leftInset, insets.getDisplayCutout().getSafeInsetLeft());
+            topInset = Math.max(topInset, insets.getDisplayCutout().getSafeInsetTop());
+            rightInset = Math.max(rightInset, insets.getDisplayCutout().getSafeInsetRight());
+            bottomInset = Math.max(bottomInset, insets.getDisplayCutout().getSafeInsetBottom());
+        }
+        LayoutParams params = (LayoutParams) sheet.getLayoutParams();
+        params.setMargins(leftInset + dp(16), topInset + dp(16), rightInset + dp(16), bottomInset + dp(16));
+        placedWidth = 0;
+        requestLayout();
+        return insets;
+    }
+
+    private String spotKey(String axis) {
+        return (getHeight() > getWidth() ? "portrait_" : "landscape_") + axis;
+    }
+
+    private float roomX() {
+        return Math.max(0, getWidth() - bubble.getWidth() - leftInset - rightInset);
+    }
+
+    private float roomY() {
+        return Math.max(0, getHeight() - bubble.getHeight() - topInset - bottomInset);
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private int color(int attribute) {
+        android.content.res.TypedArray attributes = getContext().getTheme()
+                .obtainStyledAttributes(new int[] {attribute});
+        int result = attributes.getColor(0, android.graphics.Color.WHITE);
+        attributes.recycle();
+        return result;
+    }
+
+    private int selectable() {
+        TypedValue value = new TypedValue();
+        getContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground, value, true);
+        return value.resourceId;
+    }
+
+    private GradientDrawable background(int radius) {
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setColor(color(android.R.attr.colorBackground));
+        drawable.setCornerRadius(radius);
+        return drawable;
+    }
+}

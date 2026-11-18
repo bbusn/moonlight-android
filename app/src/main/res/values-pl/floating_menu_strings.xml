@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Włącz pływające menu</string>
+    <string name="floating_menu_summary">Pokazuj przesuwane menu podczas strumieniowania.</string>
+    <string name="floating_menu_title">Menu</string>
+    <string name="floating_menu_open">Otwórz menu</string>
+    <string name="floating_menu_close">Zamknij menu</string>
+    <string name="floating_menu_back">Wstecz</string>
+    <string name="floating_menu_task_manager">Menedżer zadań</string>
+    <string name="floating_menu_cursor">Kursor</string>
+    <string name="floating_menu_touch">Dotyk</string>
+    <string name="floating_touch_multi">Wielodotyk</string>
+    <string name="floating_touch_direct">Dotyk bezpośredni</string>
+    <string name="floating_touch_trackpad">Gładzik (gry)</string>
+    <string name="floating_touch_natural">Gładzik (naturalny)</string>
+    <string name="floating_touch_disabled">Wyłączony</string>
+    <string name="floating_touch_swapped">Dotyk bezpośredni (zamienione przyciski)</string>
+    <string name="floating_touch_fallback">Ten host nie obsługuje wielodotyku. Używany jest dotyk bezpośredni.</string>
+    <string name="floating_menu_cursor_unavailable">Sterowanie kursorem wymaga Sunshine lub Apollo.</string>
+    <string name="floating_menu_disconnect">Rozłącz</string>
+    <string name="floating_menu_close_session">Zakończ sesję</string>
+</resources>

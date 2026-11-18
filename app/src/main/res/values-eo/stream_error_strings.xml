@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight ne povis komenci elsendadon de la komputilo. Kontrolu, ke la komputilo estas atingebla kaj Sunshine aŭ Apollo funkcias.</string>
+    <string name="stream_error_lost">La konekto al la komputilo estis interrompita. Kontrolu la reton kaj ke Sunshine aŭ Apollo ankoraŭ funkcias.</string>
+    <string name="stream_error_timeout">La komputilo ne respondis ĝustatempe. Kontrolu la reton kaj reprovu.</string>
+    <string name="stream_error_refused">La komputilo rifuzis la konekton. Certigu, ke Sunshine aŭ Apollo funkcias.</string>
+    <string name="stream_error_reset">La komputilo aŭ la reto fermis la konekton. Rekomencu la seancon.</string>
+    <string name="stream_error_unreachable">La komputilo ne estas atingebla el ĉi tiu reto. Kontrolu ĝian adreson kaj vian retkonekton.</string>
+    <string name="stream_error_audio">Moonlight ne povis komenci sonludadon sur ĉi tiu aparato. Kontrolu la soneligon kaj reprovu.</string>
+</resources>

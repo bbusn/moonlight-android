@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Activar menú flotante</string>
+    <string name="floating_menu_summary">Mostrar un menú móvil durante la transmisión.</string>
+    <string name="floating_menu_title">Menú</string>
+    <string name="floating_menu_open">Abrir menú</string>
+    <string name="floating_menu_close">Cerrar menú</string>
+    <string name="floating_menu_back">Atrás</string>
+    <string name="floating_menu_task_manager">Administrador de tareas</string>
+    <string name="floating_menu_cursor">Cursor</string>
+    <string name="floating_menu_touch">Táctil</string>
+    <string name="floating_touch_multi">Multitáctil</string>
+    <string name="floating_touch_direct">Toque directo</string>
+    <string name="floating_touch_trackpad">Panel táctil (juegos)</string>
+    <string name="floating_touch_natural">Panel táctil (natural)</string>
+    <string name="floating_touch_disabled">Desactivado</string>
+    <string name="floating_touch_swapped">Toque directo (botones invertidos)</string>
+    <string name="floating_touch_fallback">Este equipo no admite multitáctil. Se usará el toque directo.</string>
+    <string name="floating_menu_cursor_unavailable">El control del cursor requiere Sunshine o Apollo.</string>
+    <string name="floating_menu_disconnect">Desconectar</string>
+    <string name="floating_menu_close_session">Cerrar sesión</string>
+</resources>

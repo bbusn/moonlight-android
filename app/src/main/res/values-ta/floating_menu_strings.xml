@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">மிதக்கும் பட்டியை இயக்கு</string>
+    <string name="floating_menu_summary">ஸ்ட்ரீமிங்கின்போது நகர்த்தக்கூடிய பட்டியைக் காட்டு.</string>
+    <string name="floating_menu_title">பட்டியல்</string>
+    <string name="floating_menu_open">பட்டியலைத் திற</string>
+    <string name="floating_menu_close">பட்டியை மூடு</string>
+    <string name="floating_menu_back">பின்செல்</string>
+    <string name="floating_menu_task_manager">பணி மேலாளர்</string>
+    <string name="floating_menu_cursor">சுட்டி</string>
+    <string name="floating_menu_touch">தொடுதல்</string>
+    <string name="floating_touch_multi">பல்தொடுதல்</string>
+    <string name="floating_touch_direct">நேரடித் தொடுதல்</string>
+    <string name="floating_touch_trackpad">தொடுபலகை (விளையாட்டு)</string>
+    <string name="floating_touch_natural">தொடுபலகை (இயல்பானது)</string>
+    <string name="floating_touch_disabled">முடக்கப்பட்டது</string>
+    <string name="floating_touch_swapped">நேரடித் தொடுதல் (மாற்றிய பொத்தான்கள்)</string>
+    <string name="floating_touch_fallback">இந்தக் கணினி பல்தொடுதலை ஆதரிக்கவில்லை. நேரடித் தொடுதல் பயன்படுத்தப்படும்.</string>
+    <string name="floating_menu_cursor_unavailable">சுட்டிக் கட்டுப்பாட்டிற்கு Sunshine அல்லது Apollo தேவை.</string>
+    <string name="floating_menu_disconnect">இணைப்பைத் துண்டி</string>
+    <string name="floating_menu_close_session">அமர்வை மூடு</string>
+</resources>

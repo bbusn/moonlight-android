@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight نتوانست پخش از رایانه را آغاز کند. بررسی کنید که رایانه در دسترس باشد و Sunshine یا Apollo در حال اجرا باشد.</string>
+    <string name="stream_error_lost">اتصال به رایانه قطع شد. شبکه را بررسی کنید و مطمئن شوید Sunshine یا Apollo همچنان در حال اجراست.</string>
+    <string name="stream_error_timeout">رایانه به‌موقع پاسخ نداد. شبکه را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="stream_error_refused">رایانه اتصال را رد کرد. مطمئن شوید Sunshine یا Apollo در حال اجراست.</string>
+    <string name="stream_error_reset">اتصال توسط رایانه یا شبکه بسته شد. نشست را دوباره آغاز کنید.</string>
+    <string name="stream_error_unreachable">رایانه از این شبکه در دسترس نیست. نشانی آن و اتصال شبکه خود را بررسی کنید.</string>
+    <string name="stream_error_audio">Moonlight نتوانست پخش صدا را در این دستگاه آغاز کند. خروجی صدا را بررسی کنید و دوباره تلاش کنید.</string>
+</resources>

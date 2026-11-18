@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Ενεργοποίηση αιωρούμενου μενού</string>
+    <string name="floating_menu_summary">Εμφάνιση μετακινούμενου μενού κατά τη μετάδοση.</string>
+    <string name="floating_menu_title">Μενού</string>
+    <string name="floating_menu_open">Άνοιγμα μενού</string>
+    <string name="floating_menu_close">Κλείσιμο μενού</string>
+    <string name="floating_menu_back">Πίσω</string>
+    <string name="floating_menu_task_manager">Διαχείριση εργασιών</string>
+    <string name="floating_menu_cursor">Δείκτης</string>
+    <string name="floating_menu_touch">Αφή</string>
+    <string name="floating_touch_multi">Πολλαπλή αφή</string>
+    <string name="floating_touch_direct">Άμεση αφή</string>
+    <string name="floating_touch_trackpad">Επιφάνεια αφής (παιχνίδια)</string>
+    <string name="floating_touch_natural">Επιφάνεια αφής (φυσική)</string>
+    <string name="floating_touch_disabled">Ανενεργό</string>
+    <string name="floating_touch_swapped">Άμεση αφή (αντεστραμμένα κουμπιά)</string>
+    <string name="floating_touch_fallback">Ο υπολογιστής δεν υποστηρίζει πολλαπλή αφή. Χρησιμοποιείται άμεση αφή.</string>
+    <string name="floating_menu_cursor_unavailable">Ο έλεγχος δείκτη απαιτεί Sunshine ή Apollo.</string>
+    <string name="floating_menu_disconnect">Αποσύνδεση</string>
+    <string name="floating_menu_close_session">Τερματισμός συνεδρίας</string>
+</resources>

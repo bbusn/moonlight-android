@@ -45,7 +45,7 @@
 
     <!-- Don't forget to update locales_config.xml when you modify this! -->
     <string-array name="language_names" translatable="false">
-        <item>Default</item>
+        <item>@string/language_default</item>
         <item>English</item>
         <item>Italiano</item>
         <item>日本語</item>
@@ -136,5 +136,15 @@
         <item>none</item>
         <item>right</item>
         <item>left</item>
+    </string-array>
+    <string-array name="vsync_names">
+        <item>@string/vsync_auto</item>
+        <item>@string/vsync_on</item>
+        <item>@string/vsync_off</item>
+    </string-array>
+    <string-array name="vsync_values" translatable="false">
+        <item>auto</item>
+        <item>on</item>
+        <item>off</item>
     </string-array>
 </resources>

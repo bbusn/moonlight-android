@@ -30,6 +30,7 @@ public class RelativeTouchContext implements TouchContext {
     private final View targetView;
     private final PreferenceConfiguration prefConfig;
     private final Handler handler;
+    private final boolean natural;
 
     private final Runnable dragTimerRunnable = new Runnable() {
         @Override
@@ -95,6 +96,14 @@ public class RelativeTouchContext implements TouchContext {
                                 int referenceWidth, int referenceHeight,
                                 View view, PreferenceConfiguration prefConfig)
     {
+        this(conn, actionIndex, referenceWidth, referenceHeight, view, prefConfig, false);
+    }
+
+    public RelativeTouchContext(NvConnection conn, int actionIndex,
+                                int referenceWidth, int referenceHeight,
+                                View view, PreferenceConfiguration prefConfig, boolean natural)
+    {
+        this.natural = natural;
         this.conn = conn;
         this.actionIndex = actionIndex;
         this.referenceWidth = referenceWidth;
@@ -149,8 +158,8 @@ public class RelativeTouchContext implements TouchContext {
     public boolean touchDownEvent(int eventX, int eventY, long eventTime, boolean isNewFinger)
     {
         // Get the view dimensions to scale inputs on this touch
-        xFactor = referenceWidth / (double)targetView.getWidth();
-        yFactor = referenceHeight / (double)targetView.getHeight();
+        xFactor = natural ? 1 : referenceWidth / (double)targetView.getWidth();
+        yFactor = natural ? 1 : referenceHeight / (double)targetView.getHeight();
 
         originalTouchX = lastTouchX = eventX;
         originalTouchY = lastTouchY = eventY;
@@ -268,7 +277,7 @@ public class RelativeTouchContext implements TouchContext {
 
                 if (pointerCount == 2) {
                     if (confirmedScroll) {
-                        conn.sendMouseHighResScroll((short)(deltaY * SCROLL_SPEED_FACTOR));
+                        conn.sendMouseHighResScroll((short)(deltaY * SCROLL_SPEED_FACTOR * (natural ? -1 : 1)));
                     }
                 } else {
                     if (prefConfig.absoluteMouseMode) {

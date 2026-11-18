@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Lebegő menü engedélyezése</string>
+    <string name="floating_menu_summary">Mozgatható menü megjelenítése közvetítés közben.</string>
+    <string name="floating_menu_title">Menü</string>
+    <string name="floating_menu_open">Menü megnyitása</string>
+    <string name="floating_menu_close">Menü bezárása</string>
+    <string name="floating_menu_back">Vissza</string>
+    <string name="floating_menu_task_manager">Feladatkezelő</string>
+    <string name="floating_menu_cursor">Kurzor</string>
+    <string name="floating_menu_touch">Érintés</string>
+    <string name="floating_touch_multi">Többujjas érintés</string>
+    <string name="floating_touch_direct">Közvetlen érintés</string>
+    <string name="floating_touch_trackpad">Érintőpad (játék)</string>
+    <string name="floating_touch_natural">Érintőpad (természetes)</string>
+    <string name="floating_touch_disabled">Kikapcsolva</string>
+    <string name="floating_touch_swapped">Közvetlen érintés (felcserélt gombok)</string>
+    <string name="floating_touch_fallback">Ez a gép nem támogatja a többujjas érintést. Közvetlen érintés lesz használva.</string>
+    <string name="floating_menu_cursor_unavailable">A kurzor vezérléséhez Sunshine vagy Apollo szükséges.</string>
+    <string name="floating_menu_disconnect">Kapcsolat bontása</string>
+    <string name="floating_menu_close_session">Munkamenet bezárása</string>
+</resources>

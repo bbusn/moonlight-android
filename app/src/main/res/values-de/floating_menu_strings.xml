@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Schwebendes Menü aktivieren</string>
+    <string name="floating_menu_summary">Verschiebbares Menü während des Streamings anzeigen.</string>
+    <string name="floating_menu_title">Menü</string>
+    <string name="floating_menu_open">Menü öffnen</string>
+    <string name="floating_menu_close">Menü schließen</string>
+    <string name="floating_menu_back">Zurück</string>
+    <string name="floating_menu_task_manager">Task-Manager</string>
+    <string name="floating_menu_cursor">Mauszeiger</string>
+    <string name="floating_menu_touch">Touchsteuerung</string>
+    <string name="floating_touch_multi">Multitouch</string>
+    <string name="floating_touch_direct">Direkte Berührung</string>
+    <string name="floating_touch_trackpad">Touchpad (Gaming)</string>
+    <string name="floating_touch_natural">Touchpad (natürlich)</string>
+    <string name="floating_touch_disabled">Deaktiviert</string>
+    <string name="floating_touch_swapped">Direkte Berührung (vertauschte Tasten)</string>
+    <string name="floating_touch_fallback">Dieser Host unterstützt kein Multitouch. Direkte Berührung wird verwendet.</string>
+    <string name="floating_menu_cursor_unavailable">Die Mauszeigersteuerung erfordert Sunshine oder Apollo.</string>
+    <string name="floating_menu_disconnect">Verbindung trennen</string>
+    <string name="floating_menu_close_session">Sitzung beenden</string>
+</resources>

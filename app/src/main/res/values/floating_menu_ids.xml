@@ -1,0 +1,7 @@
+<resources>
+    <item name="floatingMenuButton" type="id" />
+    <item name="floatingCursor" type="id" />
+    <item name="floatingTouch" type="id" />
+    <item name="floatingDisconnect" type="id" />
+    <item name="floatingCloseSession" type="id" />
+</resources>

@@ -16,6 +16,7 @@ import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
 import android.preference.PreferenceFragment;
+import android.preference.PreferenceGroup;
 import android.preference.PreferenceManager;
 import android.preference.PreferenceScreen;
 import android.util.DisplayMetrics;
@@ -121,9 +122,52 @@ public class StreamSettings extends Activity {
         }
     }
 
-    public static class SettingsFragment extends PreferenceFragment {
+    public static class SettingsFragment extends PreferenceFragment implements SharedPreferences.OnSharedPreferenceChangeListener {
         private int nativeResolutionStartIndex = Integer.MAX_VALUE;
         private boolean nativeFramerateShown = false;
+
+        private void allowMultilineTitles(PreferenceGroup group) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                for (int i = 0; i < group.getPreferenceCount(); i++) {
+                    Preference preference = group.getPreference(i);
+                    preference.setSingleLineTitle(false);
+                    if (preference instanceof PreferenceGroup) {
+                        allowMultilineTitles((PreferenceGroup) preference);
+                    }
+                }
+            }
+        }
+
+        @Override
+        public void onResume() {
+            super.onResume();
+            PreferenceManager.getDefaultSharedPreferences(getActivity())
+                    .registerOnSharedPreferenceChangeListener(this);
+            updatePerformancePreferences();
+        }
+
+        @Override
+        public void onPause() {
+            PreferenceManager.getDefaultSharedPreferences(getActivity())
+                    .unregisterOnSharedPreferenceChangeListener(this);
+            super.onPause();
+        }
+
+        @Override
+        public void onSharedPreferenceChanged(SharedPreferences preferences, String key) {
+            updatePerformancePreferences();
+        }
+
+        private void updatePerformancePreferences() {
+            ((PerformancePreference) findPreference("performance_estimate")).refresh();
+            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
+            boolean automatic = "auto".equals(prefs.getString("list_vsync", "auto")) &&
+                    !(Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
+                            prefs.getBoolean("checkbox_async_lfr", false));
+            Preference pacing = findPreference("frame_pacing");
+            pacing.setEnabled(automatic);
+            pacing.setSummary(automatic ? R.string.summary_frame_pacing : R.string.summary_pacing_override);
+        }
 
         private void setValue(String preferenceKey, String value) {
             ListPreference pref = (ListPreference) findPreference(preferenceKey);
@@ -276,6 +320,13 @@ public class StreamSettings extends Activity {
 
             addPreferencesFromResource(R.xml.preferences);
             PreferenceScreen screen = getPreferenceScreen();
+            allowMultilineTitles(screen);
+
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+                Preference async = findPreference("checkbox_async_lfr");
+                async.setEnabled(false);
+                async.setSummary(R.string.summary_async_unavailable);
+            }
 
             // hide on-screen controls category on non touch screen devices
             if (!getActivity().getPackageManager().hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)) {
@@ -289,7 +340,7 @@ public class StreamSettings extends Activity {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
                     getActivity().getPackageManager().hasSystemFeature("com.nvidia.feature.shield")) {
                 PreferenceCategory category =
-                        (PreferenceCategory) findPreference("category_input_settings");
+                        (PreferenceCategory) findPreference("category_mouse_settings");
                 category.removePreference(findPreference("checkbox_absolute_mouse_mode"));
             }
 
@@ -576,7 +627,7 @@ public class StreamSettings extends Activity {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
                 LimeLog.info("Excluding HDR toggle based on OS");
                 PreferenceCategory category =
-                        (PreferenceCategory) findPreference("category_advanced_settings");
+                        (PreferenceCategory) findPreference("category_video_settings");
                 category.removePreference(findPreference("checkbox_enable_hdr"));
             }
             else {
@@ -597,17 +648,17 @@ public class StreamSettings extends Activity {
                 if (!foundHdr10) {
                     LimeLog.info("Excluding HDR toggle based on display capabilities");
                     PreferenceCategory category =
-                            (PreferenceCategory) findPreference("category_advanced_settings");
+                            (PreferenceCategory) findPreference("category_video_settings");
                     category.removePreference(findPreference("checkbox_enable_hdr"));
                 }
                 else if (PreferenceConfiguration.isShieldAtvFirmwareWithBrokenHdr()) {
                     LimeLog.info("Disabling HDR toggle on old broken SHIELD TV firmware");
                     PreferenceCategory category =
-                            (PreferenceCategory) findPreference("category_advanced_settings");
+                            (PreferenceCategory) findPreference("category_video_settings");
                     CheckBoxPreference hdrPref = (CheckBoxPreference) category.findPreference("checkbox_enable_hdr");
                     hdrPref.setEnabled(false);
                     hdrPref.setChecked(false);
-                    hdrPref.setSummary("Update the firmware on your NVIDIA SHIELD Android TV to enable HDR");
+                    hdrPref.setSummary(R.string.summary_hdr_firmware);
                 }
             }
 

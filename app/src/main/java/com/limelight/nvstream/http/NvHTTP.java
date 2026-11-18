@@ -801,10 +801,19 @@ public class NvHTTP {
         }
     }
     
+    public static boolean hasTaskManagerShortcut(String serverInfo) throws IOException, XmlPullParserException {
+        return "1".equals(getXmlString(serverInfo, "TaskManagerShortcut", false));
+    }
+
     public boolean quitApp() throws IOException, XmlPullParserException {
         String xmlStr = openHttpConnectionToString(httpClientLongConnectNoReadTimeout, getHttpsUrl(true), "cancel");
         if (getXmlString(xmlStr, "cancel", true).equals("0")) {
             return false;
+        }
+
+        // Apollo acknowledges this only after streams and app cleanup have completed.
+        if ("1".equals(getXmlString(xmlStr, "cancel_complete", false))) {
+            return true;
         }
 
         // Newer GFE versions will just return success even if quitting fails

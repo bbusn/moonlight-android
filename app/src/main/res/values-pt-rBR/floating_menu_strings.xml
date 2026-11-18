@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Ativar menu flutuante</string>
+    <string name="floating_menu_summary">Mostrar um menu móvel durante a transmissão.</string>
+    <string name="floating_menu_title">Menu</string>
+    <string name="floating_menu_open">Abrir menu</string>
+    <string name="floating_menu_close">Fechar menu</string>
+    <string name="floating_menu_back">Voltar</string>
+    <string name="floating_menu_task_manager">Gerenciador de Tarefas</string>
+    <string name="floating_menu_cursor">Cursor</string>
+    <string name="floating_menu_touch">Toque</string>
+    <string name="floating_touch_multi">Multitoque</string>
+    <string name="floating_touch_direct">Toque direto</string>
+    <string name="floating_touch_trackpad">Touchpad (jogos)</string>
+    <string name="floating_touch_natural">Touchpad (natural)</string>
+    <string name="floating_touch_disabled">Desativado</string>
+    <string name="floating_touch_swapped">Toque direto (botões invertidos)</string>
+    <string name="floating_touch_fallback">Este host não suporta multitoque. O toque direto será usado.</string>
+    <string name="floating_menu_cursor_unavailable">O controle do cursor requer Sunshine ou Apollo.</string>
+    <string name="floating_menu_disconnect">Desconectar</string>
+    <string name="floating_menu_close_session">Encerrar sessão</string>
+</resources>

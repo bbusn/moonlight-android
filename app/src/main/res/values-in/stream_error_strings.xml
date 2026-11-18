@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight tidak dapat memulai streaming dari PC. Pastikan PC dapat dijangkau dan Sunshine atau Apollo berjalan.</string>
+    <string name="stream_error_lost">Koneksi dengan PC terputus. Periksa jaringan dan pastikan Sunshine atau Apollo masih berjalan.</string>
+    <string name="stream_error_timeout">PC tidak merespons tepat waktu. Periksa jaringan dan coba lagi.</string>
+    <string name="stream_error_refused">PC menolak koneksi. Pastikan Sunshine atau Apollo berjalan.</string>
+    <string name="stream_error_reset">Koneksi ditutup oleh PC atau jaringan. Mulai sesi lagi.</string>
+    <string name="stream_error_unreachable">PC tidak dapat dijangkau dari jaringan ini. Periksa alamatnya dan koneksi jaringan Anda.</string>
+    <string name="stream_error_audio">Moonlight tidak dapat memulai pemutaran audio di perangkat ini. Periksa keluaran audio dan coba lagi.</string>
+</resources>

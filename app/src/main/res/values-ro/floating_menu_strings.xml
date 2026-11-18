@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Activează meniul plutitor</string>
+    <string name="floating_menu_summary">Afișează un meniu mobil în timpul transmisiunii.</string>
+    <string name="floating_menu_title">Meniu</string>
+    <string name="floating_menu_open">Deschide meniul</string>
+    <string name="floating_menu_close">Închide meniul</string>
+    <string name="floating_menu_back">Înapoi</string>
+    <string name="floating_menu_task_manager">Manager de activități</string>
+    <string name="floating_menu_cursor">Cursor</string>
+    <string name="floating_menu_touch">Atingere</string>
+    <string name="floating_touch_multi">Atingere multiplă</string>
+    <string name="floating_touch_direct">Atingere directă</string>
+    <string name="floating_touch_trackpad">Touchpad (jocuri)</string>
+    <string name="floating_touch_natural">Touchpad (natural)</string>
+    <string name="floating_touch_disabled">Dezactivat</string>
+    <string name="floating_touch_swapped">Atingere directă (butoane inversate)</string>
+    <string name="floating_touch_fallback">Această gazdă nu acceptă atingerea multiplă. Se folosește atingerea directă.</string>
+    <string name="floating_menu_cursor_unavailable">Controlul cursorului necesită Sunshine sau Apollo.</string>
+    <string name="floating_menu_disconnect">Deconectare</string>
+    <string name="floating_menu_close_session">Închide sesiunea</string>
+</resources>

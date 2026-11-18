@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">PCからのストリーミングを開始できませんでした。PCに接続できることと、SunshineまたはApolloが起動していることを確認してください。</string>
+    <string name="stream_error_lost">PCとの接続が切断されました。ネットワークを確認し、SunshineまたはApolloが起動していることを確認してください。</string>
+    <string name="stream_error_timeout">PCからの応答がタイムアウトしました。ネットワークを確認して再試行してください。</string>
+    <string name="stream_error_refused">PCが接続を拒否しました。SunshineまたはApolloが起動していることを確認してください。</string>
+    <string name="stream_error_reset">PCまたはネットワークによって接続が閉じられました。セッションを開始し直してください。</string>
+    <string name="stream_error_unreachable">このネットワークからPCに接続できません。PCのアドレスとネットワーク接続を確認してください。</string>
+    <string name="stream_error_audio">このデバイスで音声の再生を開始できませんでした。音声出力を確認して再試行してください。</string>
+</resources>

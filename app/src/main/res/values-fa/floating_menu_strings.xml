@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">فعال‌سازی منوی شناور</string>
+    <string name="floating_menu_summary">نمایش منوی قابل جابه‌جایی هنگام پخش.</string>
+    <string name="floating_menu_title">منو</string>
+    <string name="floating_menu_open">باز کردن منو</string>
+    <string name="floating_menu_close">بستن منو</string>
+    <string name="floating_menu_back">بازگشت</string>
+    <string name="floating_menu_task_manager">مدیر وظایف</string>
+    <string name="floating_menu_cursor">نشانگر</string>
+    <string name="floating_menu_touch">لمسی</string>
+    <string name="floating_touch_multi">چندلمسی</string>
+    <string name="floating_touch_direct">لمس مستقیم</string>
+    <string name="floating_touch_trackpad">صفحه لمسی (بازی)</string>
+    <string name="floating_touch_natural">صفحه لمسی (طبیعی)</string>
+    <string name="floating_touch_disabled">غیرفعال</string>
+    <string name="floating_touch_swapped">لمس مستقیم (دکمه‌های جابه‌جا)</string>
+    <string name="floating_touch_fallback">این میزبان از چندلمسی پشتیبانی نمی‌کند. لمس مستقیم استفاده می‌شود.</string>
+    <string name="floating_menu_cursor_unavailable">کنترل نشانگر به Sunshine یا Apollo نیاز دارد.</string>
+    <string name="floating_menu_disconnect">قطع اتصال</string>
+    <string name="floating_menu_close_session">پایان نشست</string>
+</resources>

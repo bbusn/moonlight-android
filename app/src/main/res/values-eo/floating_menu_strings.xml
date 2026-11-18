@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Ŝalti ŝveban menuon</string>
+    <string name="floating_menu_summary">Montri moveblan menuon dum fluigo.</string>
+    <string name="floating_menu_title">Menuo</string>
+    <string name="floating_menu_open">Malfermi menuon</string>
+    <string name="floating_menu_close">Fermi menuon</string>
+    <string name="floating_menu_back">Reen</string>
+    <string name="floating_menu_task_manager">Taskadministrilo</string>
+    <string name="floating_menu_cursor">Kursoro</string>
+    <string name="floating_menu_touch">Tuŝo</string>
+    <string name="floating_touch_multi">Plurtuŝo</string>
+    <string name="floating_touch_direct">Rekta tuŝo</string>
+    <string name="floating_touch_trackpad">Tuŝplato (ludado)</string>
+    <string name="floating_touch_natural">Tuŝplato (natura)</string>
+    <string name="floating_touch_disabled">Malŝaltita</string>
+    <string name="floating_touch_swapped">Rekta tuŝo (inversigitaj butonoj)</string>
+    <string name="floating_touch_fallback">Ĉi tiu gastiganto ne subtenas plurtuŝon. Rekta tuŝo estas uzata.</string>
+    <string name="floating_menu_cursor_unavailable">Kursorregado postulas Sunshine aŭ Apollo.</string>
+    <string name="floating_menu_disconnect">Malkonekti</string>
+    <string name="floating_menu_close_session">Fermi seancon</string>
+</resources>

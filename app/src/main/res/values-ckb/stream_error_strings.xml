@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_error_start">Moonlight نەیتوانی پەخشی ڕاستەوخۆ لە کۆمپیوتەرەکە دەست پێ بکات. دڵنیابە کۆمپیوتەرەکە بەردەستە و Sunshine یان Apollo کار دەکات.</string>
+    <string name="stream_error_lost">پەیوەندی بە کۆمپیوتەرەکە پچڕا. تۆڕەکە بپشکنە و دڵنیابە Sunshine یان Apollo هێشتا کار دەکات.</string>
+    <string name="stream_error_timeout">کۆمپیوتەرەکە لە کاتی دیاریکراودا وەڵامی نەدایەوە. تۆڕەکە بپشکنە و دووبارە هەوڵ بدەوە.</string>
+    <string name="stream_error_refused">کۆمپیوتەرەکە پەیوەندییەکەی ڕەت کردەوە. دڵنیابە Sunshine یان Apollo کار دەکات.</string>
+    <string name="stream_error_reset">کۆمپیوتەرەکە یان تۆڕەکە پەیوەندییەکەی داخست. دانیشتنەکە دووبارە دەست پێ بکەوە.</string>
+    <string name="stream_error_unreachable">کۆمپیوتەرەکە لەم تۆڕەوە بەردەست نییە. ناونیشانی کۆمپیوتەرەکە و پەیوەندی تۆڕەکەت بپشکنە.</string>
+    <string name="stream_error_audio">Moonlight نەیتوانی لەم ئامێرەدا دەنگ پەخش بکات. دەرچوونی دەنگ بپشکنە و دووبارە هەوڵ بدەوە.</string>
+</resources>

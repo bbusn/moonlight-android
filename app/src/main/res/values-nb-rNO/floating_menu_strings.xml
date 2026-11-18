@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_menu_enable">Aktiver flytende meny</string>
+    <string name="floating_menu_summary">Vis en flyttbar meny under strømming.</string>
+    <string name="floating_menu_title">Meny</string>
+    <string name="floating_menu_open">Åpne meny</string>
+    <string name="floating_menu_close">Lukk meny</string>
+    <string name="floating_menu_back">Tilbake</string>
+    <string name="floating_menu_task_manager">Oppgavebehandling</string>
+    <string name="floating_menu_cursor">Markør</string>
+    <string name="floating_menu_touch">Berøring</string>
+    <string name="floating_touch_multi">Flerberøring</string>
+    <string name="floating_touch_direct">Direkte berøring</string>
+    <string name="floating_touch_trackpad">Styreflate (spill)</string>
+    <string name="floating_touch_natural">Styreflate (naturlig)</string>
+    <string name="floating_touch_disabled">Deaktivert</string>
+    <string name="floating_touch_swapped">Direkte berøring (byttede knapper)</string>
+    <string name="floating_touch_fallback">Denne verten støtter ikke flerberøring. Direkte berøring brukes.</string>
+    <string name="floating_menu_cursor_unavailable">Markørstyring krever Sunshine eller Apollo.</string>
+    <string name="floating_menu_disconnect">Koble fra</string>
+    <string name="floating_menu_close_session">Avslutt økten</string>
+</resources>
