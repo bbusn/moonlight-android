@@ -1724,6 +1724,24 @@ bool isControlDataInTransit(void) {
     return ret;
 }
 
+int LiSendRuntimeBitrate(uint32_t bitrateKbps) {
+    uint32_t payload;
+
+    // Only a Sunshine-based host over a connected ENet control stream knows this message.
+    if (stopping || AppVersionQuad[0] < 5 || !IS_SUNSHINE() ||
+            peer == NULL || peer->state != ENET_PEER_STATE_CONNECTED) {
+        return -1;
+    }
+
+    payload = LE32(bitrateKbps);
+    return sendMessageAndForget(SS_RUNTIME_BITRATE_PTYPE,
+                                sizeof(payload),
+                                &payload,
+                                CTRL_CHANNEL_URGENT,
+                                ENET_PACKET_FLAG_RELIABLE,
+                                false) ? 0 : -1;
+}
+
 bool LiGetEstimatedRttInfo(uint32_t* estimatedRtt, uint32_t* estimatedRttVariance) {
     bool ret = false;
 

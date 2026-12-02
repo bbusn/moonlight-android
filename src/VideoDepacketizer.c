@@ -24,6 +24,8 @@ static uint64_t firstPacketPresentationTime;
 static uint32_t firstPacketRtpTimestamp;
 static bool dropStatePending;
 static bool idrFrameProcessed;
+static uint32_t framesLostToNetwork;
+static unsigned int lastFrameCountedLost;
 
 #define DR_CLEANUP -1000
 
@@ -58,12 +60,29 @@ typedef struct _LENTRY_INTERNAL {
 #define HEVC_NAL_TYPE_FILLER 38
 #define HEVC_NAL_TYPE_SEI 39
 
+// Counts frames first to last (inclusive) as lost to the network, skipping
+// those an earlier report already counted.
+static void countFramesLostToNetwork(unsigned int first, unsigned int last) {
+    unsigned int start = isBefore32(lastFrameCountedLost, first) ? first : lastFrameCountedLost + 1;
+
+    if ((int)(last - start) >= 0) {
+        framesLostToNetwork += last - start + 1;
+        lastFrameCountedLost = last;
+    }
+}
+
+uint32_t LiGetVideoFramesLostToNetwork(void) {
+    return framesLostToNetwork;
+}
+
 // Init
 void initializeVideoDepacketizer(int pktSize) {
     LbqInitializeLinkedBlockingQueue(&decodeUnitQueue, 15);
 
     nextFrameNumber = 1;
     startFrameNumber = 0;
+    framesLostToNetwork = 0;
+    lastFrameCountedLost = 0;
     waitingForNextSuccessfulFrame = false;
     waitingForIdrFrame = true;
     waitingForRefInvalFrame = false;
@@ -815,6 +834,7 @@ static void processRtpPayload(PNV_VIDEO_PACKET videoPacket, int length,
                         frameIndex - 1);
             }
 
+            countFramesLostToNetwork(nextFrameNumber, frameIndex - 1);
             nextFrameNumber = frameIndex;
 
             // Wait until next complete frame
@@ -1051,6 +1071,7 @@ static void processRtpPayload(PNV_VIDEO_PACKET videoPacket, int length,
 
                 // Skip to the next frame and tell the host we lost this one
                 decodingFrame = false;
+                countFramesLostToNetwork(frameIndex, frameIndex);
                 nextFrameNumber = frameIndex + 1;
                 dropFrameState();
                 if (waitingForIdrFrame) {
@@ -1132,6 +1153,8 @@ static void processRtpPayload(PNV_VIDEO_PACKET videoPacket, int length,
 void notifyFrameLost(unsigned int frameNumber, bool speculative) {
     // We may not invalidate frames that we've already received
     LC_ASSERT(frameNumber >= startFrameNumber);
+
+    countFramesLostToNetwork(frameNumber, frameNumber);
 
     // Drop state and determine if we need an IDR frame or if RFI is okay
     dropFrameState();

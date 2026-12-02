@@ -569,6 +569,14 @@ const char* LiGetStageName(int stage);
 // This function may only be called between LiStartConnection() and LiStopConnection().
 bool LiGetEstimatedRttInfo(uint32_t* estimatedRtt, uint32_t* estimatedRttVariance);
 
+// Fork extension: asks a Vibeshine host to change the stream bitrate (kbps) without
+// restarting the stream. Returns 0 if the request was sent, -1 otherwise.
+int LiSendRuntimeBitrate(uint32_t bitrateKbps);
+
+// Fork extension: total number of video frames lost to the network (never received
+// or unrecoverable) since the stream started. Each frame is counted once.
+uint32_t LiGetVideoFramesLostToNetwork(void);
+
 // This function queues a relative mouse move event to be sent to the remote server.
 int LiSendMouseMoveEvent(short deltaX, short deltaY);
 

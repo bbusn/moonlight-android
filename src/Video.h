@@ -70,6 +70,10 @@ typedef struct _SS_FRAME_FEC_STATUS {
 } SS_FRAME_FEC_STATUS, *PSS_FRAME_FEC_STATUS;
 
 // Fields are little-endian
+// Fork extension handled by Vibeshine: asks the host to change the stream
+// bitrate without restarting the stream. Payload: little-endian uint32 in kbps.
+#define SS_RUNTIME_BITRATE_PTYPE 0x5580
+
 #define SS_LTR_FRAME_ACK_PTYPE 0x0350
 typedef struct _SS_LTR_FRAME_ACK {
     uint32_t frameIndex;
