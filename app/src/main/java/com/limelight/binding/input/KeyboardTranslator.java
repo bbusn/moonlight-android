@@ -56,6 +56,11 @@ public class KeyboardTranslator implements InputManager.InputDeviceListener {
     public static final int VK_BACK_QUOTE = 192;
     public static final int VK_QUOTE = 222;
     public static final int VK_PAUSE = 19;
+    public static final int VK_OEM_102 = 0xE2;
+
+    // Linux KEY_102ND: the extra ISO key between left Shift and Z (W on AZERTY),
+    // which carries "< >" on most European layouts.
+    private static final int SCANCODE_KEY_102ND = 86;
 
     private static class KeyboardMapping {
         private final InputDevice device;
@@ -104,6 +109,31 @@ public class KeyboardTranslator implements InputManager.InputDeviceListener {
                 }
             }
         }
+    }
+
+    /**
+     * Whether this event comes from the ISO key next to left Shift. Android names
+     * that key after the layout (BACKSLASH by default, PLUS with the French layout...)
+     * and the QWERTY normalization folds it into the backslash key, so only its
+     * scancode tells it apart from the key next to Enter.
+     */
+    public static boolean isIso102ndKey(KeyEvent event) {
+        return event.getScanCode() == SCANCODE_KEY_102ND;
+    }
+
+    /**
+     * Translates a physical key event, sending the ISO key as VK_OEM_102 so that
+     * the host types the character its own layout puts there ("<" in AZERTY).
+     */
+    public short translate(KeyEvent event) {
+        if (isIso102ndKey(event)) {
+            return (short) ((KEY_PREFIX << 8) | VK_OEM_102);
+        }
+        return translate(event.getKeyCode(), event.getDeviceId());
+    }
+
+    public boolean hasNormalizedMapping(KeyEvent event) {
+        return isIso102ndKey(event) || hasNormalizedMapping(event.getKeyCode(), event.getDeviceId());
     }
 
     public boolean hasNormalizedMapping(int keycode, int deviceId) {

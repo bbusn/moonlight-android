@@ -83,11 +83,13 @@ import android.view.View.OnGenericMotionListener;
 import android.view.View.OnSystemUiVisibilityChangeListener;
 import android.view.View.OnTouchListener;
 import android.view.Window;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ToggleButton;
 
 import java.io.ByteArrayInputStream;
 import java.lang.reflect.InvocationTargetException;
@@ -167,10 +169,15 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
     private InputCaptureProvider inputCaptureProvider;
     private int modifierFlags = 0;
+    private volatile int virtualModifierFlags;
     private boolean grabbedInput = true;
     private boolean cursorVisible = false;
     private volatile HostCursorController hostCursorController;
     private FloatingMenu floatingMenu;
+    private View streamKeyboardBar;
+    private ToggleButton streamKeyboardAlt, streamKeyboardWindows;
+    private final Rect keyboardVisibleFrame = new Rect();
+    private final int[] keyboardContentLocation = new int[2];
     private MicrophoneStream microphone;
     private boolean microphoneEnabled;
     private int microphoneStatus = R.string.microphone_off;
@@ -702,6 +709,10 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                     floatingMenu.close();
                     floatingMenu.setVisibility(View.GONE);
                 }
+                if (streamKeyboardBar != null) {
+                    streamKeyboardBar.setVisibility(View.GONE);
+                }
+                releaseVirtualKeyboardModifiers();
 
                 // Disable sensors while in PiP mode
                 if (microphone != null) {
@@ -1183,6 +1194,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
     @Override
     protected void onPause() {
+        releaseVirtualKeyboardModifiers();
         if (floatingMenu != null) {
             floatingMenu.close();
         }
@@ -1494,17 +1506,93 @@ public class Game extends Activity implements SurfaceHolder.Callback,
             }
         });
         refreshFloatingMenu();
-        streamView.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
-            if (floatingMenu == null) return;
-            Rect frame = new Rect();
-            streamView.getWindowVisibleDisplayFrame(frame);
-            boolean visible;
-            if (Build.VERSION.SDK_INT >= 30 && streamView.getRootWindowInsets()!=null) {
-                visible=streamView.getRootWindowInsets().isVisible(android.view.WindowInsets.Type.ime());
+        streamKeyboardBar = findViewById(R.id.streamKeyboardBar);
+        streamKeyboardAlt = findViewById(R.id.streamKeyboardAlt);
+        streamKeyboardWindows = findViewById(R.id.streamKeyboardWindows);
+        findViewById(R.id.streamKeyboardTab).setOnClickListener(view -> {
+            if (!canSendStreamKeyboardKey()) return;
+            short tab = keyboardTranslator.translate(KeyEvent.KEYCODE_TAB, -1);
+            byte modifiers = getModifierState();
+            conn.sendKeyboardInput(tab, KeyboardPacket.KEY_DOWN, modifiers, (byte) 0);
+            conn.sendKeyboardInput(tab, KeyboardPacket.KEY_UP, modifiers, (byte) 0);
+        });
+        streamKeyboardAlt.setOnClickListener(view -> toggleVirtualKeyboardModifier(
+                streamKeyboardAlt, KeyEvent.KEYCODE_ALT_LEFT, KeyboardPacket.MODIFIER_ALT));
+        streamKeyboardWindows.setOnClickListener(view -> toggleVirtualKeyboardModifier(
+                streamKeyboardWindows, KeyEvent.KEYCODE_META_LEFT, KeyboardPacket.MODIFIER_META));
+        streamView.getViewTreeObserver().addOnGlobalLayoutListener(this::updateStreamKeyboard);
+        streamView.setOnApplyWindowInsetsListener((view, insets) -> {
+            view.post(this::updateStreamKeyboard);
+            return view.onApplyWindowInsets(insets);
+        });
+    }
+
+    private void updateStreamKeyboard() {
+        View content = (View) streamKeyboardBar.getParent();
+        if (content == null || !content.isLaidOut()) return;
+
+        boolean visible;
+        int overlap;
+        WindowInsets insets = Build.VERSION.SDK_INT >= 30 ? content.getRootWindowInsets() : null;
+        if (Build.VERSION.SDK_INT >= 30 && insets != null) {
+            visible = insets.isVisible(WindowInsets.Type.ime());
+            content.getLocationInWindow(keyboardContentLocation);
+            int bottomGap = content.getRootView().getHeight() - keyboardContentLocation[1] - content.getHeight();
+            overlap = Math.max(0, insets.getInsets(WindowInsets.Type.ime()).bottom - Math.max(0, bottomGap));
+        } else {
+            content.getWindowVisibleDisplayFrame(keyboardVisibleFrame);
+            View root = content.getRootView();
+            root.getLocationOnScreen(keyboardContentLocation);
+            int obscured = keyboardContentLocation[1] + root.getHeight() - keyboardVisibleFrame.bottom;
+            visible = obscured > 120 * getResources().getDisplayMetrics().density;
+            content.getLocationOnScreen(keyboardContentLocation);
+            overlap = Math.max(0, keyboardContentLocation[1] + content.getHeight() - keyboardVisibleFrame.bottom);
+        }
+
+        floatingMenu.setKeyboardVisible(visible, visible ? overlap : 0);
+        boolean showKeys = visible && connected && !isHidingOverlays;
+        if (showKeys) {
+            streamKeyboardBar.setTranslationY(-overlap);
+        } else {
+            releaseVirtualKeyboardModifiers();
+        }
+        streamKeyboardBar.setVisibility(showKeys ? View.VISIBLE : View.GONE);
+    }
+
+    private boolean canSendStreamKeyboardKey() {
+        return connected && grabbedInput && hasWindowFocus() && !floatingMenu.isOpen();
+    }
+
+    private void toggleVirtualKeyboardModifier(ToggleButton button, int keyCode, byte modifier) {
+        if (canSendStreamKeyboardKey()) {
+            setVirtualKeyboardModifier(keyCode, modifier, button.isChecked());
+        }
+        button.setChecked((virtualModifierFlags & modifier) != 0);
+    }
+
+    private void setVirtualKeyboardModifier(int keyCode, byte modifier, boolean down) {
+        synchronized (clientModifiers) {
+            if (((virtualModifierFlags & modifier) != 0) == down) return;
+            if (down) {
+                virtualModifierFlags |= modifier;
             } else {
-                visible=streamView.getRootView().getHeight()-frame.bottom > 120*getResources().getDisplayMetrics().density;
+                virtualModifierFlags &= ~modifier;
             }
-            floatingMenu.setKeyboardVisible(visible);
+            short key = keyboardTranslator.translate(keyCode, -1);
+            if (conn != null && !clientModifiers.containsKey(key)) {
+                conn.sendKeyboardInput(key, down ? KeyboardPacket.KEY_DOWN : KeyboardPacket.KEY_UP,
+                        getModifierState(), (byte) 0);
+            }
+        }
+    }
+
+    private void releaseVirtualKeyboardModifiers() {
+        if (virtualModifierFlags == 0) return;
+        setVirtualKeyboardModifier(KeyEvent.KEYCODE_ALT_LEFT, KeyboardPacket.MODIFIER_ALT, false);
+        setVirtualKeyboardModifier(KeyEvent.KEYCODE_META_LEFT, KeyboardPacket.MODIFIER_META, false);
+        runOnUiThread(() -> {
+            streamKeyboardAlt.setChecked((virtualModifierFlags & KeyboardPacket.MODIFIER_ALT) != 0);
+            streamKeyboardWindows.setChecked((virtualModifierFlags & KeyboardPacket.MODIFIER_META) != 0);
         });
     }
 
@@ -1712,6 +1800,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
     private void resetClientShortcuts() {
         modifierFlags=0;
+        releaseVirtualKeyboardModifiers();
         synchronized(clientModifiers) {
             if(conn!=null)for(java.util.Map.Entry<Short,Byte> key:clientModifiers.entrySet())
                 conn.sendKeyboardInput(key.getKey(),KeyboardPacket.KEY_UP,(byte)0,key.getValue());
@@ -1745,6 +1834,10 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         if(KeyEvent.isModifierKey(androidKey)) {
             synchronized(clientModifiers) {
                 if(direction==KeyboardPacket.KEY_DOWN)clientModifiers.put(key,flags);else clientModifiers.remove(key);
+                if ((androidKey == KeyEvent.KEYCODE_ALT_LEFT && (virtualModifierFlags & KeyboardPacket.MODIFIER_ALT) != 0) ||
+                        (androidKey == KeyEvent.KEYCODE_META_LEFT && (virtualModifierFlags & KeyboardPacket.MODIFIER_META) != 0)) {
+                    return;
+                }
             }
         }
         conn.sendKeyboardInput(key,direction,modifiers,flags);
@@ -1904,6 +1997,10 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         if (event.isMetaPressed()) {
             modifier |= KeyboardPacket.MODIFIER_META;
         }
+        if (KeyboardTranslator.isIso102ndKey(event)) {
+            // Sent as VK_OEM_102, not as plus: Shift stays the user's own.
+            return modifier;
+        }
         return applyKeySpecificModifiers(event.getKeyCode(), modifier);
     }
 
@@ -1920,7 +2017,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
     }
 
     private byte getModifierState() {
-        return (byte) modifierFlags;
+        return (byte) (modifierFlags | virtualModifierFlags);
     }
 
     @Override
@@ -1994,7 +2091,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
 
             // We'll send it as a raw key event if we have a key mapping, otherwise we'll send it
             // as UTF-8 text (if it's a printable character).
-            short translated = keyboardTranslator.translate(event.getKeyCode(), event.getDeviceId());
+            short translated = keyboardTranslator.translate(event);
             if (translated == 0) {
                 // Make sure it has a valid Unicode representation and it's not a dead character
                 // (which we don't support). If those are true, we can send it as UTF-8 text.
@@ -2016,7 +2113,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
             }
 
             sendPhysicalKeyboardInput(event.getKeyCode(),translated, KeyboardPacket.KEY_DOWN, getModifierState(event),
-                    keyboardTranslator.hasNormalizedMapping(event.getKeyCode(), event.getDeviceId()) ? 0 : MoonBridge.SS_KBE_FLAG_NON_NORMALIZED);
+                    keyboardTranslator.hasNormalizedMapping(event) ? 0 : MoonBridge.SS_KBE_FLAG_NON_NORMALIZED);
         }
 
         return true;
@@ -2080,7 +2177,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                 return false;
             }
 
-            short translated = keyboardTranslator.translate(event.getKeyCode(), event.getDeviceId());
+            short translated = keyboardTranslator.translate(event);
             if (translated == 0) {
                 // If we sent this event as UTF-8 on key down, also report that it was handled
                 // when we get the key up event for it.
@@ -2089,7 +2186,7 @@ public class Game extends Activity implements SurfaceHolder.Callback,
             }
 
             sendPhysicalKeyboardInput(event.getKeyCode(),translated, KeyboardPacket.KEY_UP, getModifierState(event),
-                    keyboardTranslator.hasNormalizedMapping(event.getKeyCode(), event.getDeviceId()) ? 0 : MoonBridge.SS_KBE_FLAG_NON_NORMALIZED);
+                    keyboardTranslator.hasNormalizedMapping(event) ? 0 : MoonBridge.SS_KBE_FLAG_NON_NORMALIZED);
             inputShortcuts.flushPaste();
         }
 
@@ -2144,7 +2241,10 @@ public class Game extends Activity implements SurfaceHolder.Callback,
             if (Build.VERSION.SDK_INT>=30 && streamView.getWindowInsetsController()!=null)
                 streamView.getWindowInsetsController().show(android.view.WindowInsets.Type.ime());
             else manager.showSoftInput(streamView, InputMethodManager.SHOW_IMPLICIT);
-        } else manager.hideSoftInputFromWindow(streamView.getWindowToken(),0);
+        } else {
+            releaseVirtualKeyboardModifiers();
+            manager.hideSoftInputFromWindow(streamView.getWindowToken(), 0);
+        }
     }
 
     private byte getLiTouchTypeFromEvent(MotionEvent event) {
@@ -3011,17 +3111,6 @@ public class Game extends Activity implements SurfaceHolder.Callback,
             default:
                 return starting ? R.string.stream_error_start : R.string.stream_error_lost;
         }
-    }
-
-    private int connectionStageErrorDescription(String stage, int errorCode) {
-        if ("video stream establishment".equals(stage) &&
-                (errorCode == -1 || errorCode == -2 || errorCode == -3 || errorCode == -5)) {
-            return R.string.video_decoder_init_failed;
-        }
-        if ("audio stream establishment".equals(stage) && (errorCode == -1 || errorCode == -2)) {
-            return R.string.stream_error_audio;
-        }
-        return connectionErrorDescription(errorCode, true);
     }
 
     private int connectionStageErrorDescription(String stage, int errorCode) {

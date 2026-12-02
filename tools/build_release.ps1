@@ -12,7 +12,7 @@
 # it over the existing app and the pairing with the PC would be lost.
 $ErrorActionPreference='Stop'
 $project=Split-Path -Parent $PSScriptRoot
-$workspace=Split-Path -Parent (Split-Path -Parent $project)
+$workspace=Split-Path -Parent $project
 if(!$Keystore){$Keystore=Join-Path $workspace '.signing\moonlight-release.p12'}
 if(!(Test-Path -LiteralPath $Keystore)){throw "Keystore introuvable : $Keystore"}
 

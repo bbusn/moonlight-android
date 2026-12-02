@@ -9,7 +9,7 @@
 # with the exit code of the build, or 3 if no password came.
 $ErrorActionPreference='Continue'
 $project=Split-Path -Parent $PSScriptRoot
-$workspace=Split-Path -Parent (Split-Path -Parent $project)
+$workspace=Split-Path -Parent $project
 if(!$Keystore){$Keystore=Join-Path $workspace '.signing\moonlight-release.p12'}
 $stored=[IO.Path]::ChangeExtension($Keystore,'.password.dpapi')
 $log=Join-Path $project 'build\release-build.log'

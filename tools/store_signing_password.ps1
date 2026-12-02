@@ -8,7 +8,7 @@ param([string]$Keystore,[switch]$Forget)
 # it from there. -Forget deletes it.
 $ErrorActionPreference='Stop'
 $project=Split-Path -Parent $PSScriptRoot
-$workspace=Split-Path -Parent (Split-Path -Parent $project)
+$workspace=Split-Path -Parent $project
 if(!$Keystore){$Keystore=Join-Path $workspace '.signing\moonlight-release.p12'}
 $stored=[IO.Path]::ChangeExtension($Keystore,'.password.dpapi')
 if($Forget) {

@@ -53,7 +53,7 @@ public final class FloatingMenuPreview extends Activity implements FloatingMenu.
     public void onDisconnect() { disconnects++; }
     public void onCloseSession() { quits++; }
     public void onDownloadFile() { downloads++; }
-    public void onKeyboardChanged(boolean visible) {keyboard=visible;menu.setKeyboardVisible(visible);}
+    public void onKeyboardChanged(boolean visible) {keyboard=visible;menu.setKeyboardVisible(visible, 0);}
     public void onQualityChanged(com.limelight.ui.StreamQuality selected) {quality=selected;menu.setSessionOptions(selected,true,true,120);}
     public void onCursorChanged(boolean visible) {
         cursor = visible;

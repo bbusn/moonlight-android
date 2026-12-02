@@ -3,8 +3,12 @@ package com.limelight.ui;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.graphics.PointF;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
 import android.provider.Settings;
 import android.util.AttributeSet;
@@ -23,7 +27,10 @@ import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.SeekBar;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Locale;
+import java.util.function.Consumer;
 
 import com.limelight.R;
 
@@ -54,6 +61,9 @@ public final class FloatingMenu extends FrameLayout {
     private final ScrollView scroll;
     private final LinearLayout sessionActions;
     private final LinearLayout content;
+    private final ImageButton quickCopy, quickPaste, quickMicrophone, quickDownload, quickUpload, quickKeyboard;
+    private final ImageButton[] quickActions;
+    private final Runnable openOnHold;
     private Listener listener;
     private StreamQuality quality = new StreamQuality(1280, 720, 60, 10000);
     private boolean keyboardVisible, fileDownloadSupported, runtimeBitrateSupported;
@@ -64,6 +74,7 @@ public final class FloatingMenu extends FrameLayout {
     private boolean fileUploadSupported;
     private int maxFps = 60;
     private boolean open;
+    private boolean quickOpen;
     private boolean available;
     private boolean cursorSupported;
     private boolean cursorVisible = true;
@@ -76,9 +87,11 @@ public final class FloatingMenu extends FrameLayout {
     private TouchMode touchMode = TouchMode.TRACKPAD;
     private boolean dragging;
     private boolean touched;
+    private boolean longPressed;
     private float downX, downY, originX, originY;
     private int placedWidth, placedHeight;
     private int leftInset, topInset, rightInset, bottomInset;
+    private int keyboardOverlap;
 
     public FloatingMenu(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -111,6 +124,16 @@ public final class FloatingMenu extends FrameLayout {
         sessionActions.setVisibility(GONE);
         sheet.addView(sessionActions, new LinearLayout.LayoutParams(-1, -2));
 
+        quickCopy = quickAction(R.string.floating_copy, R.drawable.ic_floating_copy, Listener::onCopy);
+        quickPaste = quickAction(R.string.floating_paste, R.drawable.ic_floating_paste, Listener::onPaste);
+        quickMicrophone = quickAction(R.string.microphone_title, R.drawable.ic_floating_microphone,
+                action -> action.onMicrophoneChanged(!microphoneEnabled));
+        quickDownload = quickAction(R.string.floating_download, R.drawable.ic_floating_download, Listener::onDownloadFile);
+        quickUpload = quickAction(R.string.floating_upload, R.drawable.ic_floating_upload, Listener::onSendFile);
+        quickKeyboard = quickAction(R.string.floating_keyboard_show, R.drawable.ic_floating_keyboard,
+                action -> action.onKeyboardChanged(!keyboardVisible));
+        quickActions = new ImageButton[] {quickCopy, quickPaste, quickMicrophone, quickDownload, quickUpload, quickKeyboard};
+
         bubble = new ImageButton(context);
         bubble.setId(R.id.floatingMenuButton);
         bubble.setImageResource(R.drawable.ic_floating_menu);
@@ -121,12 +144,14 @@ public final class FloatingMenu extends FrameLayout {
         bubble.setElevation(dp(10));
         bubble.setContentDescription(context.getString(R.string.floating_menu_open));
         bubble.setOnClickListener(view -> {
-            if (open) {
+            if (isOpen()) {
                 close();
             } else {
                 show();
             }
         });
+        bubble.setOnLongClickListener(view -> showQuickActions());
+        openOnHold = () -> longPressed = bubble.performLongClick();
         bubble.setOnTouchListener(this::moveBubble);
         addView(bubble, new LayoutParams(dp(52), dp(52)));
         scrim.setVisibility(GONE);
@@ -145,10 +170,11 @@ public final class FloatingMenu extends FrameLayout {
         if (open) {
             buildMenu();
         }
+        updateQuickActions();
     }
 
     public boolean isOpen() {
-        return open;
+        return open || quickOpen;
     }
 
     public void setSessionOptions(StreamQuality quality, boolean runtimeBitrate, boolean downloads, int maxFps) {
@@ -176,11 +202,24 @@ public final class FloatingMenu extends FrameLayout {
         }
     }
 
-    public void setKeyboardVisible(boolean visible) {
+    public void setKeyboardVisible(boolean visible, int overlap) {
+        if (keyboardOverlap != overlap) {
+            keyboardOverlap = overlap;
+            placedWidth = 0;
+            updateSheetMargins();
+        }
+        if (keyboardVisible == visible) return;
         keyboardVisible = visible;
+        quickKeyboard.setSelected(visible);
+        quickKeyboard.setContentDescription(getContext().getString(visible ?
+                R.string.floating_keyboard_hide : R.string.floating_keyboard_show));
+        updateKeyboardSwitch();
+    }
+
+    private void updateKeyboardSwitch() {
         if (keyboardSwitch != null) {
             keyboardSwitch.setOnCheckedChangeListener(null);
-            keyboardSwitch.setChecked(visible);
+            keyboardSwitch.setChecked(keyboardVisible);
             keyboardSwitch.setOnCheckedChangeListener((button, checked) -> {
                 close();
                 if (listener != null) listener.onKeyboardChanged(checked);
@@ -193,6 +232,10 @@ public final class FloatingMenu extends FrameLayout {
         microphoneSupported = supported;
         microphoneEnabled = enabled;
         microphoneStatus = status;
+        quickMicrophone.setSelected(enabled);
+        quickMicrophone.setContentDescription(getContext().getString(enabled ?
+                R.string.floating_microphone_disable : R.string.floating_microphone_enable));
+        updateQuickActions();
         if (changed && open) {
             buildMenu();
         }
@@ -215,7 +258,7 @@ public final class FloatingMenu extends FrameLayout {
     }
 
     public void show() {
-        if (getVisibility() != VISIBLE || open) {
+        if (getVisibility() != VISIBLE || isOpen()) {
             return;
         }
         open = true;
@@ -243,20 +286,125 @@ public final class FloatingMenu extends FrameLayout {
     }
 
     public void close() {
-        if (!open) {
+        bubble.removeCallbacks(openOnHold);
+        if (!isOpen()) {
             return;
         }
         open = false;
+        quickOpen = false;
+        for (ImageButton action : quickActions) {
+            action.setVisibility(GONE);
+        }
         sheet.animate().cancel();
         sheet.setAlpha(1f);
         sheet.setTranslationX(0f);
         sheet.setVisibility(GONE);
         scrim.setVisibility(GONE);
         bubble.setVisibility(VISIBLE);
+        bubble.setAlpha(0.65f);
         bubble.setContentDescription(getContext().getString(R.string.floating_menu_open));
         if (listener != null) {
             listener.onMenuChanged(false);
         }
+    }
+
+    private ImageButton quickAction(int title, int icon, Consumer<Listener> action) {
+        ImageButton button = new ImageButton(getContext());
+        button.setImageResource(icon);
+        button.setImageTintList(ColorStateList.valueOf(color(android.R.attr.textColorPrimary)));
+        button.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
+        button.setPadding(dp(12), dp(12), dp(12), dp(12));
+        button.setElevation(dp(8));
+        button.setContentDescription(getContext().getString(title));
+        if (Build.VERSION.SDK_INT >= 26) {
+            button.setTooltipText(getContext().getString(title));
+        }
+        GradientDrawable selected = background(dp(26));
+        selected.setStroke(dp(3), color(android.R.attr.colorAccent));
+        StateListDrawable fill = new StateListDrawable();
+        fill.addState(new int[] {android.R.attr.state_selected}, selected);
+        fill.addState(new int[0], background(dp(26)));
+        button.setBackground(new RippleDrawable(ColorStateList.valueOf(
+                color(android.R.attr.colorControlHighlight)), fill, null));
+        button.setOnClickListener(view -> {
+            close();
+            if (listener != null) {
+                action.accept(listener);
+            }
+        });
+        addView(button, new LayoutParams(dp(52), dp(52), Gravity.TOP | Gravity.LEFT));
+        button.setVisibility(GONE);
+        return button;
+    }
+
+    private void updateQuickActions() {
+        setQuickEnabled(quickCopy, available && clipboardCopySupported);
+        setQuickEnabled(quickPaste, available);
+        setQuickEnabled(quickMicrophone, available && microphoneSupported);
+        setQuickEnabled(quickDownload, available && fileDownloadSupported);
+        setQuickEnabled(quickUpload, available && fileUploadSupported);
+        setQuickEnabled(quickKeyboard, available);
+    }
+
+    private void setQuickEnabled(ImageButton button, boolean enabled) {
+        button.setEnabled(enabled);
+        button.setAlpha(enabled ? 1f : 0.45f);
+    }
+
+    private boolean showQuickActions() {
+        if (getVisibility() != VISIBLE || isOpen() || !available) {
+            return false;
+        }
+        if (!placeQuickActions()) {
+            show();
+            return true;
+        }
+        quickOpen = true;
+        if (listener != null) {
+            listener.onMenuChanged(true);
+        }
+        updateQuickActions();
+        scrim.setVisibility(VISIBLE);
+        bubble.setAlpha(1f);
+        bubble.setContentDescription(getContext().getString(R.string.floating_menu_close));
+        for (ImageButton action : quickActions) {
+            action.setVisibility(VISIBLE);
+        }
+        return true;
+    }
+
+    private boolean placeQuickActions() {
+        int size = dp(52);
+        float spacing = size + dp(9);
+        float rowHeight = spacing * (float) Math.sqrt(3) / 2;
+        float x = bubble.getX();
+        float y = bubble.getY();
+        int maxX = getWidth() - rightInset - size;
+        int maxY = getHeight() - visibleBottomInset() - size;
+        // Use the nearest six positions on a hexagonal grid around the anchor.
+        // At an edge, the next row supplies the positions that would be off-screen.
+        ArrayList<PointF> positions = new ArrayList<>();
+        for (int row = -5; row <= 5; row++) {
+            float top = y + row * rowHeight;
+            if (top < topInset || top > maxY) continue;
+            for (int column = -6; column <= 6; column++) {
+                if (row == 0 && column == 0) continue;
+                float left = x + (column + (row & 1) * 0.5f) * spacing;
+                if (left >= leftInset && left <= maxX) {
+                    positions.add(new PointF(left, top));
+                }
+            }
+        }
+        if (positions.size() < quickActions.length) {
+            return false;
+        }
+        positions.sort(Comparator.comparingDouble(point -> Math.hypot(point.x - x, point.y - y)));
+        for (int i = 0; i < quickActions.length; i++) {
+            // These children are laid out at the physical top-left.
+            quickActions[i].setTranslationX(positions.get(i).x);
+            quickActions[i].setTranslationY(positions.get(i).y);
+        }
+        return true;
     }
 
     private void buildMenu() {
@@ -303,7 +451,7 @@ public final class FloatingMenu extends FrameLayout {
         keyboardSwitch.setEnabled(available);
         setIcon(keyboardSwitch, R.drawable.ic_floating_keyboard);
         content.addView(keyboardSwitch, new LinearLayout.LayoutParams(-1, -2));
-        setKeyboardVisible(keyboardVisible);
+        updateKeyboardSwitch();
         controlClickSwitch = new Switch(getContext());
         controlClickSwitch.setId(R.id.floatingControlClick);
         controlClickSwitch.setText(R.string.floating_control_click);
@@ -588,35 +736,42 @@ public final class FloatingMenu extends FrameLayout {
             case MotionEvent.ACTION_DOWN:
                 touched = true;
                 dragging = false;
+                longPressed = false;
                 downX = event.getRawX();
                 downY = event.getRawY();
                 originX = bubble.getX();
                 originY = bubble.getY();
                 bubble.setAlpha(1f);
+                if (!isOpen()) {
+                    bubble.postDelayed(openOnHold, ViewConfiguration.getLongPressTimeout());
+                }
                 getParent().requestDisallowInterceptTouchEvent(true);
                 return true;
             case MotionEvent.ACTION_MOVE:
+                if (longPressed || quickOpen) return true;
                 int slop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
                 dragging |= Math.hypot(event.getRawX() - downX, event.getRawY() - downY) > slop;
                 if (dragging) {
+                    bubble.removeCallbacks(openOnHold);
                     bubble.setX(leftInset + FloatingPosition.clamp(originX + event.getRawX() - downX - leftInset, roomX()));
                     bubble.setY(topInset + FloatingPosition.clamp(originY + event.getRawY() - downY - topInset, roomY()));
                 }
                 return true;
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
+                bubble.removeCallbacks(openOnHold);
                 boolean sizeChanged = placedWidth != getWidth() || placedHeight != getHeight();
                 if (dragging && !sizeChanged) {
                     preferences.edit()
                             .putFloat(spotKey("x"), FloatingPosition.fraction(bubble.getX() - leftInset, roomX()))
                             .putFloat(spotKey("y"), FloatingPosition.fraction(bubble.getY() - topInset, roomY()))
                             .apply();
-                } else if (!dragging && event.getActionMasked() == MotionEvent.ACTION_UP) {
+                } else if (!dragging && !longPressed && event.getActionMasked() == MotionEvent.ACTION_UP) {
                     bubble.performClick();
                 }
                 touched = false;
                 dragging = false;
-                bubble.setAlpha(0.65f);
+                bubble.setAlpha(quickOpen ? 1f : 0.65f);
                 getParent().requestDisallowInterceptTouchEvent(false);
                 if (sizeChanged) {
                     requestLayout();
@@ -630,6 +785,12 @@ public final class FloatingMenu extends FrameLayout {
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         requestApplyInsets();
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        bubble.removeCallbacks(openOnHold);
+        super.onDetachedFromWindow();
     }
 
     @Override
@@ -648,6 +809,9 @@ public final class FloatingMenu extends FrameLayout {
             bubble.setX(leftInset + FloatingPosition.pixels(preferences.getFloat(spotKey("x"), -1), roomX(), 0));
             bubble.setY(topInset + FloatingPosition.pixels(preferences.getFloat(spotKey("y"), -1), roomY(), 0.25f));
         }
+        if (quickOpen && !placeQuickActions()) {
+            close();
+        }
     }
 
     @Override
@@ -662,11 +826,15 @@ public final class FloatingMenu extends FrameLayout {
             rightInset = Math.max(rightInset, insets.getDisplayCutout().getSafeInsetRight());
             bottomInset = Math.max(bottomInset, insets.getDisplayCutout().getSafeInsetBottom());
         }
-        LayoutParams params = (LayoutParams) sheet.getLayoutParams();
-        params.setMargins(leftInset + dp(16), topInset + dp(16), rightInset + dp(16), bottomInset + dp(16));
         placedWidth = 0;
-        requestLayout();
+        updateSheetMargins();
         return insets;
+    }
+
+    private void updateSheetMargins() {
+        LayoutParams params = (LayoutParams) sheet.getLayoutParams();
+        params.setMargins(leftInset + dp(16), topInset + dp(16), rightInset + dp(16), visibleBottomInset() + dp(16));
+        sheet.setLayoutParams(params);
     }
 
     private String spotKey(String axis) {
@@ -678,7 +846,11 @@ public final class FloatingMenu extends FrameLayout {
     }
 
     private float roomY() {
-        return Math.max(0, getHeight() - bubble.getHeight() - topInset - bottomInset);
+        return Math.max(0, getHeight() - bubble.getHeight() - topInset - visibleBottomInset());
+    }
+
+    private int visibleBottomInset() {
+        return Math.max(bottomInset, keyboardOverlap);
     }
 
     private int dp(int value) {

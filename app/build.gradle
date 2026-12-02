@@ -12,7 +12,7 @@ android {
         targetSdk 36
 
         versionName "12.2"
-        versionCode = 325
+        versionCode = 326
 
         testInstrumentationRunner "com.limelight.binding.video.DecoderInstrumentation"
 

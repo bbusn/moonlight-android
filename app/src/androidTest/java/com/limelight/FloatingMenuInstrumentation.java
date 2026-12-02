@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -18,6 +19,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.util.ArrayList;
 import java.util.Map;
 
 /** Real Android input dispatch and rendering, without a remote streaming fixture. */
@@ -45,7 +47,7 @@ public class FloatingMenuInstrumentation extends Instrumentation {
             activity = (FloatingMenuPreview) startActivitySync(intent);
             waitForIdleSync();
             exercise();
-            result.putString("stream", "PASS: drag/tap separation, persistence, input isolation, cursor toggle, six touch modes, task action, unsupported cursor, translations, real rendering.\n");
+            result.putString("stream", "PASS: drag/tap/hold separation, quick keyboard toggle, persistence, input isolation, cursor toggle, six touch modes, task action, unsupported cursor, translations, real rendering.\n");
         } catch (Throwable error) {
             StringWriter trace = new StringWriter();
             error.printStackTrace(new PrintWriter(trace));
@@ -148,7 +150,52 @@ public class FloatingMenuInstrumentation extends Instrumentation {
         });
         check(!activity.findViewById(R.id.floatingCursor).isEnabled(), "Unsupported cursor is disabled");
         runOnMainSync(() -> activity.menu.close());
+        exerciseQuickActions(restoredBubble);
         check(activity.streamTouches == 0, "Menu interactions never reach the stream");
+    }
+
+    private void exerciseQuickActions(View bubble) throws Exception {
+        int[] location = new int[2];
+        runOnMainSync(() -> {
+            activity.menu.setFileUploadSupported(true);
+            activity.menu.setMicrophone(true, false, R.string.microphone_off);
+            bubble.getLocationOnScreen(location);
+        });
+        float x = location[0] + bubble.getWidth() / 2f;
+        float y = location[1] + bubble.getHeight() / 2f;
+        hold(x, y);
+        check(activity.menu.isOpen() && bubble.isShown(), "Hold opens the shortcuts and leaves the anchor visible");
+        for (int label : new int[] {R.string.floating_copy, R.string.floating_paste,
+                R.string.floating_microphone_enable, R.string.floating_download, R.string.floating_upload}) {
+            check(quickAction(label).isEnabled(), "Expected a shortcut for " + activity.getString(label));
+        }
+        View hideKeyboard = quickAction(R.string.floating_keyboard_hide);
+        check(hideKeyboard.isSelected(), "The shortcut reflects the shown keyboard");
+        screenshot("floating-quick-actions");
+        runOnMainSync(hideKeyboard::performClick);
+        check(!activity.keyboard && !activity.menu.isOpen(), "Keyboard shortcut hides the keyboard and closes the shortcuts");
+        hold(x, y);
+        View showKeyboard = quickAction(R.string.floating_keyboard_show);
+        runOnMainSync(showKeyboard::performClick);
+        check(activity.keyboard && !activity.menu.isOpen(), "Keyboard shortcut shows the keyboard again");
+    }
+
+    private View quickAction(int label) {
+        ArrayList<View> views = new ArrayList<>();
+        runOnMainSync(() -> activity.menu.findViewsWithText(views, activity.getString(label),
+                View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION));
+        for (View view : views) {
+            if (view.isShown()) return view;
+        }
+        throw new AssertionError("Missing shortcut for " + activity.getString(label));
+    }
+
+    private void hold(float x, float y) {
+        long down = SystemClock.uptimeMillis();
+        sendPointerSync(MotionEvent.obtain(down, down, MotionEvent.ACTION_DOWN, x, y, 0));
+        SystemClock.sleep(ViewConfiguration.getLongPressTimeout() + 100);
+        sendPointerSync(MotionEvent.obtain(down, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, x, y, 0));
+        waitForIdleSync();
     }
 
     private void gesture(float x, float y, float endX, float endY) {

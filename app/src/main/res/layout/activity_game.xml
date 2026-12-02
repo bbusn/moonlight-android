@@ -64,6 +64,45 @@
 
     </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/streamKeyboardBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:background="?android:attr/colorBackground"
+        android:elevation="8dp"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/streamKeyboardTab"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:focusable="false"
+            android:minWidth="64dp"
+            android:text="@string/stream_key_tab"
+            android:textAllCaps="false" />
+
+        <ToggleButton
+            android:id="@+id/streamKeyboardAlt"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:focusable="false"
+            android:minWidth="64dp"
+            android:textAllCaps="false"
+            android:textOff="@string/stream_key_alt"
+            android:textOn="@string/stream_key_alt" />
+
+        <ToggleButton
+            android:id="@+id/streamKeyboardWindows"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:focusable="false"
+            android:textAllCaps="false"
+            android:textOff="@string/stream_key_windows"
+            android:textOn="@string/stream_key_windows" />
+    </LinearLayout>
+
     <com.limelight.ui.FloatingMenu
         android:id="@+id/floatingMenu"
         android:layout_width="match_parent"

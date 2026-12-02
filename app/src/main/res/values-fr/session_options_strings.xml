@@ -5,6 +5,10 @@
     <string name="floating_copy_permission">Autoriser la copie de texte pour ce client dans Vibeshine.</string>
     <string name="floating_paste">Coller</string>
     <string name="floating_keyboard">Clavier virtuel</string>
+    <string name="floating_keyboard_show">Afficher le clavier virtuel</string>
+    <string name="floating_keyboard_hide">Masquer le clavier virtuel</string>
+    <string name="floating_microphone_enable">Activer le microphone</string>
+    <string name="floating_microphone_disable">Désactiver le microphone</string>
     <string name="floating_bitrate">Débit</string>
     <string name="floating_resolution">Résolution</string>
     <string name="floating_fps">Fréquence d’images</string>
