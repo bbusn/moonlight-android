@@ -72,6 +72,7 @@ public class NvConnection {
         sessionHostKey = HostSessionLifecycle.hostKey(hostUuid, host.address);
         this.cryptoProvider = cryptoProvider;
         this.uniqueId = uniqueId;
+        sessionHostKey = HostSessionLifecycle.hostKey(hostUuid, host.address);
 
         this.context = new ConnectionContext();
         this.context.serverAddress = host;

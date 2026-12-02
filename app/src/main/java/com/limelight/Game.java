@@ -3024,6 +3024,17 @@ public class Game extends Activity implements SurfaceHolder.Callback,
         return connectionErrorDescription(errorCode, true);
     }
 
+    private int connectionStageErrorDescription(String stage, int errorCode) {
+        if ("video stream establishment".equals(stage) &&
+                (errorCode == -1 || errorCode == -2 || errorCode == -3 || errorCode == -5)) {
+            return R.string.video_decoder_init_failed;
+        }
+        if ("audio stream establishment".equals(stage) && (errorCode == -1 || errorCode == -2)) {
+            return R.string.stream_error_audio;
+        }
+        return connectionErrorDescription(errorCode, true);
+    }
+
     @Override
     public void stageFailed(final String stage, final int portFlags, final int errorCode) {
         // Perform a connection test if the failure could be due to a blocked port
